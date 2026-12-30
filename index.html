@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>العاتي | لعبة أسئلة كرة القدم</title>
+  <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="ball" aria-hidden="true">⚽</div>
+      <div>
+        <h1>العاتي: أسئلة كرة القدم</h1>
+        <p>فريقان • كل فريق يختار 3 فئات • 200 سهل، 400 متوسط، 600 صعب</p>
+      </div>
+    </header>
+
+    <section id="setupScreen" class="card">
+      <h2>أسماء الفرق</h2>
+      <div class="team-inputs">
+        <label>الفريق الأول
+          <input id="team1Input" type="text" value="الفريق الأول" maxlength="30">
+        </label>
+        <label>الفريق الثاني
+          <input id="team2Input" type="text" value="الفريق الثاني" maxlength="30">
+        </label>
+      </div>
+      <p class="muted">كل فريق بيختار ثلاث فئات مختلفة، وبالمجموع تصير عندنا ست فئات. في كل فئة سؤالان بـ200، وسؤالان بـ400، وسؤالان بـ600. الفريق اللي يجمع نقاط أكثر هو الفائز.</p>
+      <button id="toPickBtn" class="primary" type="button">ابدأ اختيار الفئات</button>
+    </section>
+
+    <section id="pickScreen" class="card" hidden>
+      <h2 id="pickTitle"></h2>
+      <p id="pickHint" class="muted"></p>
+      <div id="categoryChoices" class="category-choices"></div>
+      <div class="actions">
+        <span id="pickCount" class="muted"></span>
+        <button id="confirmPickBtn" class="primary" type="button" disabled>تأكيد الاختيار</button>
+      </div>
+    </section>
+
+    <section id="boardScreen" hidden>
+      <div class="scoreboard">
+        <div class="team-score team-one">
+          <span id="team1Name"></span>
+          <strong id="team1Score">0</strong>
+        </div>
+        <div id="turnText" class="turn"></div>
+        <div class="team-score team-two">
+          <span id="team2Name"></span>
+          <strong id="team2Score">0</strong>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="لوحة الأسئلة"></div>
+      </div>
+
+      <div class="actions board-actions">
+        <span id="remainingText" class="muted"></span>
+        <button id="finishBtn" class="secondary" type="button">إنهاء اللعبة وعرض النتيجة</button>
+      </div>
+    </section>
+
+    <section id="questionScreen" class="card" hidden>
+      <p id="questionMeta" class="category"></p>
+      <h2 id="questionText" class="question"></h2>
+      <div id="answerBox" class="answer-box" hidden>
+        <span>الإجابة</span>
+        <strong id="answerText"></strong>
+      </div>
+      <div class="actions">
+        <button id="showAnswerBtn" class="primary" type="button">إظهار الإجابة</button>
+        <div id="judgeActions" class="judge" hidden>
+          <button id="correctBtn" class="correct" type="button">إجابة صحيحة</button>
+          <button id="wrongBtn" class="wrong" type="button">إجابة خاطئة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText" class="muted"></p>
+      <div class="final-scores">
+        <div><span id="finalTeam1Name"></span><strong id="finalTeam1Score"></strong></div>
+        <div><span id="finalTeam2Name"></span><strong id="finalTeam2Score"></strong></div>
+      </div>
+      <button id="restartBtn" class="primary" type="button">لعبة جديدة</button>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
