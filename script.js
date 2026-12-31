@@ -236,46 +236,43 @@ document.querySelector("#confirmJudgeBtn").addEventListener("click", judgeAnswer
 document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
 
-// ---------- الاتصال المباشر بين الشاشة والتلفونات ----------
-function peerHost(id, onData) {
-  const peer = new Peer(id);
-  const conns = new Set();
-  peer.on("connection", (conn) => {
-    conns.add(conn);
-    conn.on("data", (data) => onData(data, conn));
-    conn.on("close", () => conns.delete(conn));
-    conn.on("error", () => conns.delete(conn));
-  });
+// ---------- الاتصال بين الشاشة والتلفونات ----------
+function ntfyChannel(topic, onData) {
+  const senderId = Math.random().toString(36).slice(2, 10);
+  const url = `https://ntfy.sh/${topic}`;
+  let source = null;
+  try {
+    source = new EventSource(`${url}/sse`);
+    source.onmessage = (event) => {
+      try {
+        const envelope = JSON.parse(event.data);
+        if (!envelope.message) return;
+        const data = JSON.parse(envelope.message);
+        if (data._sender === senderId) return;
+        onData(data);
+      } catch {}
+    };
+  } catch {}
+  function send(msg) {
+    fetch(url, {
+      method: "POST",
+      body: JSON.stringify({ ...msg, _sender: senderId }),
+      keepalive: true
+    }).catch(() => {});
+  }
   return {
-    broadcast(msg) { conns.forEach((c) => { try { if (c.open) c.send(msg); } catch {} }); },
-    destroy() { try { peer.destroy(); } catch {} }
+    send,
+    broadcast: send,
+    destroy() { try { source && source.close(); } catch {} }
   };
 }
 
+function peerHost(id, onData) { return ntfyChannel(id, onData); }
+
 function peerClient(hostId, onData, onOpen) {
-  const peer = new Peer();
-  let conn = null;
-  let closed = false;
-  let retryTimer = null;
-  function scheduleRetry() {
-    if (closed || retryTimer) return;
-    retryTimer = setTimeout(() => { retryTimer = null; connect(); }, 1800);
-  }
-  function connect() {
-    if (closed) return;
-    try { conn = peer.connect(hostId, { reliable: true }); } catch { scheduleRetry(); return; }
-    conn.on("open", () => { if (onOpen) onOpen(); });
-    conn.on("data", onData);
-    conn.on("close", scheduleRetry);
-    conn.on("error", scheduleRetry);
-  }
-  peer.on("open", connect);
-  peer.on("error", scheduleRetry);
-  peer.on("disconnected", () => { try { peer.reconnect(); } catch {} });
-  return {
-    send(msg) { try { if (conn && conn.open) conn.send(msg); } catch {} },
-    destroy() { closed = true; try { peer.destroy(); } catch {} }
-  };
+  const channel = ntfyChannel(hostId, onData);
+  setTimeout(() => { if (onOpen) onOpen(); }, 600);
+  return channel;
 }
 
 // ---------- فئة الجرس: باركود + جرس على تلفونات الكابتنين ----------
@@ -318,7 +315,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-12`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-13`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 فك قفل كابتن ${teams[0].name}`;
@@ -326,7 +323,7 @@ function setupBuzzerQuestion(item) {
   document.querySelector("#manualBuzz1Btn").textContent = `🔔 ${teams[0].name}`;
   document.querySelector("#manualBuzz2Btn").textContent = `🔔 ${teams[1].name}`;
 
-  if (typeof Peer === "undefined") {
+  if (false) {
     document.querySelector("#buzzerJoined").textContent = "تعذر تحميل خدمة الجرس، استخدموا الجرس اليدوي تحت.";
     return;
   }
@@ -512,7 +509,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     else if (state.phase === "done") status.textContent = "خلص السؤال ✅";
   }
 
-  if (typeof Peer !== "undefined") {
+  if (true) {
     client = peerClient(`alabi-buzz-${room}`, (data) => {
       if (!data || data.type !== "state") return;
       state = data;
@@ -562,7 +559,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   if (judgeRoom) {
     Object.values(screens).forEach((el) => { el.hidden = true; });
     document.querySelector("#judgePhoneScreen").hidden = false;
-    if (typeof Peer === "undefined") {
+    if (false) {
       document.querySelector("#judgePhoneHint").textContent = "تعذر تحميل خدمة التحكم، حدّث الصفحة.";
       return;
     }
@@ -586,19 +583,25 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
         btn.addEventListener("click", () => client.send({ type: "cmd", action: action.id, at: Date.now() }));
         list.append(btn);
       });
-    }, () => client.send({ type: "join" }));
+    }, () => {
+      client.send({ type: "join" });
+      const joinTimer = setInterval(() => {
+        if (document.querySelector("#judgeActionsList").children.length) { clearInterval(joinTimer); return; }
+        client.send({ type: "join" });
+      }, 3000);
+    });
     return;
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-12`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-13`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
   if (qrImg) {
     qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(judgeUrl)}`;
   }
-  if (typeof Peer === "undefined") return;
+  if (false) return;
 
   const ACTION_IDS = [
     "toPickBtn", "confirmPickBtn", "showAnswerBtn",
@@ -625,7 +628,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     const headers = [...document.querySelectorAll(".board-header")].map((h) => h.textContent.trim());
     document.querySelectorAll(".cell").forEach((btn, i) => {
       if (isVisible(btn) && !btn.disabled) {
-        actions.push({ id: `cell-${i}`, label: `${headers[i % 6] || ""} — ${btn.textContent.trim()}`, disabled: false });
+        actions.push({ id: `cell-${i}`, label: `${boardCategories[i % 6]?.name || ""} ${btn.textContent.trim()}`, disabled: false });
       }
     });
     ACTION_IDS.forEach((id) => {
@@ -668,7 +671,12 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
       title = text("#resultTitle");
       meta = `${text("#finalTeam1Name")}: ${text("#finalTeam1Score")} — ${text("#finalTeam2Name")}: ${text("#finalTeam2Score")}`;
     }
-    host.broadcast({ type: "state", title, meta, question, answer, status, actions: collectActions() });
+    const payload = { type: "state", title, meta, question, answer, status, actions: collectActions() };
+    const serialized = JSON.stringify(payload);
+    if (serialized === publishState.lastSent && Date.now() - (publishState.lastAt || 0) < 8000) return;
+    publishState.lastSent = serialized;
+    publishState.lastAt = Date.now();
+    host.broadcast(payload);
   }
 
   host = peerHost(`alabi-judge-${room}`, (data) => {
