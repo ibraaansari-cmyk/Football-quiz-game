@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-9">
+  <link rel="stylesheet" href="styles.css?v=20270101-10">
 </head>
 <body>
   <main class="app">
@@ -32,6 +32,7 @@
         <p class="buzzer-title">🧑‍⚖️ باركود الحكم</p>
         <img id="judgeQr" class="buzzer-qr" alt="باركود الحكم">
         <p class="muted">الحكم يصوّر الباركود بتلفونه قبل ما تبدأ اللعبة، وتصير كل أزرار التحكم عنده: إظهار الإجابة، من جاوب صح، فك قفل الكابتن، ومن ضغط الجرس أول. الشاشة الكبيرة تعرض السؤال والإجابة بس.</p>
+        <p class="muted">رمز غرفة الحكم: <strong id="judgeRoomCode"></strong></p>
         <p id="judgeConnected" class="muted">بانتظار دخول الحكم…</p>
       </div>
       <button id="toPickBtn" class="primary" type="button">ابدأ اختيار الفئات</button>
@@ -155,8 +156,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-9"></script>
+  <script src="questions.js?v=20270101-10"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-9"></script>
+  <script src="script.js?v=20270101-10"></script>
 </body>
 </html>

@@ -573,6 +573,8 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   // الشاشة الكبيرة: توليد باركود الحكم ونشر الحالة واستقبال أوامره
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
   const judgeUrl = `${location.origin}${location.pathname}?judge=${room}`;
+  const roomCodeEl = document.querySelector("#judgeRoomCode");
+  if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
   if (qrImg) {
     qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(judgeUrl)}`;
