@@ -563,44 +563,52 @@ const CATEGORIES = [
     "name": "مقاطع أهداف",
     "questions": [
       {
-        "question": "شاهدوا مقطع الهدف: ما النتيجة النهائية لهذه المباراة؟",
-        "answer": "فاز برشلونة على خيتافي 5-2، في ذهاب نصف نهائي كأس ملك إسبانيا 2007",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "ليونيل ميسي، هدفه الشهير ضد خيتافي في كأس ملك إسبانيا 2007",
         "points": 200,
-        "video": "FtdoIg3Do-k"
+        "video": "FtdoIg3Do-k",
+        "playerName": "ليونيل ميسي",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
       },
       {
-        "question": "شاهدوا مقطع الهدف المقصي: من اللاعب الذي صنع هذا الهدف بالعرضية؟",
-        "answer": "داني كارفاخال، عرضيته لكريستيانو رونالدو ضد يوفنتوس في دوري أبطال أوروبا 2018",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "كريستيانو رونالدو، هدفه المقصي ضد يوفنتوس في دوري أبطال أوروبا 2018",
         "points": 200,
         "video": "BPgQTAJRzmw",
-        "playerName": "داني كارفاخال",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_%28cropped%29.jpg/500px-UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_%28cropped%29.jpg"
+        "playerName": "كريستيانو رونالدو",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg"
       },
       {
-        "question": "شاهدوا مقطع الهدف: ما النتيجة النهائية لهذه المباراة؟",
-        "answer": "فاز أرسنال على نيوكاسل يونايتد 2-0 في الدوري الإنجليزي عام 2002، وسجّل الهدفين دينيس بيركامب وسول كامبل",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "دينيس بيركامب، هدفه ضد نيوكاسل يونايتد في الدوري الإنجليزي 2002",
         "points": 400,
-        "video": "IicmCu47pMo"
+        "video": "IicmCu47pMo",
+        "playerName": "دينيس بيركامب",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/75/Dennis_Bergkamp_2014_%28cropped%29.jpg"
       },
       {
-        "question": "شاهدوا مقطع الهدف المقصي البعيد: كم هدفًا سجّل صاحب هذا الهدف في تلك المباراة كلها؟",
-        "answer": "أربعة أهداف، سجّلها زلاتان إبراهيموفيتش كلها في فوز السويد على إنجلترا 4-2 عام 2012",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "زلاتان إبراهيموفيتش، هدفه المقصي البعيد ضد إنجلترا عام 2012",
         "points": 400,
-        "video": "RM_5tJncHww"
+        "video": "RM_5tJncHww",
+        "playerName": "زلاتان إبراهيموفيتش",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Zlatan_Ibrahimovi%C4%87_nyc.jpg/500px-Zlatan_Ibrahimovi%C4%87_nyc.jpg"
       },
       {
-        "question": "شاهدوا مقطع الهدف: من اللاعب الذي صنع هذا الهدف بالعرضية الطويلة؟",
-        "answer": "أرنولد موهرن، عرضيته لماركو فان باستن في نهائي يورو 1988 ضد الاتحاد السوفيتي",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "ماركو فان باستن، هدفه الطائر في نهائي يورو 1988 ضد الاتحاد السوفيتي",
         "points": 600,
         "video": "D0U3pT-icnk",
-        "playerName": "أرنولد موهرن",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Arnold_M%C3%BChren.jpg/500px-Arnold_M%C3%BChren.jpg"
+        "playerName": "ماركو فان باستن",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Marco_van_Basten_%282%29_%28cropped%29.jpg"
       },
       {
-        "question": "شاهدوا مقطع الركلة الحرة: ما النتيجة النهائية لهذه المباراة؟",
-        "answer": "تعادلت البرازيل وفرنسا 1-1 في بطولة فرنسا الودية عام 1997، وسجّل روبرتو كارلوس من هذه الركلة",
+        "question": "شاهدوا مقطع الهدف، واللاعب مغبّش ما يبين: من سجّل هذا الهدف؟",
+        "answer": "روبرتو كارلوس، ركلته الحرة الشهيرة ضد فرنسا عام 1997",
         "points": 600,
-        "video": "crKwlbwvr88"
+        "video": "crKwlbwvr88",
+        "playerName": "روبرتو كارلوس",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/LS3_1288_%2853332367864%29_%28cropped%29.jpg/500px-LS3_1288_%2853332367864%29_%28cropped%29.jpg"
       }
     ]
   },

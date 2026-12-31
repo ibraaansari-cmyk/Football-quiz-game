@@ -183,3 +183,7 @@ body.judge-connected #auctionControls { display: none !important; }
 .answer-box { justify-items: center; text-align: center; }
 .answer-player-img { width: min(280px, 70vw); aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 20px; }
 .answer-player-name { font-size: clamp(26px, 5vw, 40px); }
+
+/* مقاطع الأهداف: اللاعب مغبّش لين تطلع الإجابة */
+.video-wrap iframe { filter: blur(14px) saturate(1.2); transform: scale(1.06); }
+.video-wrap.revealed iframe { filter: none; transform: none; }

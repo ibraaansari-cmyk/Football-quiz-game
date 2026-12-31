@@ -162,6 +162,7 @@ function openQuestion(categoryIndex, rowIndex) {
   }
   const videoWrap = document.querySelector("#videoWrap");
   const videoFrame = document.querySelector("#videoFrame");
+  videoWrap.classList.remove("revealed");
   if (item.video) {
     videoFrame.src = `https://www.youtube-nocookie.com/embed/${item.video}?rel=0`;
     videoWrap.hidden = false;
@@ -239,6 +240,7 @@ function showResult() {
 document.querySelector("#toPickBtn").addEventListener("click", startPicking);
 document.querySelector("#confirmPickBtn").addEventListener("click", confirmPick);
 document.querySelector("#showAnswerBtn").addEventListener("click", () => {
+  document.querySelector("#videoWrap").classList.add("revealed");
   document.querySelector("#answerBox").hidden = false;
   document.querySelector("#judgeActions").hidden = false;
   document.querySelector("#answerHint").hidden = true;
@@ -445,7 +447,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-22`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-23`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -721,7 +723,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-22`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-23`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
