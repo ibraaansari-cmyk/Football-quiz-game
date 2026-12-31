@@ -178,3 +178,8 @@ body.judge-connected #questionMeta { text-align: center; }
 .auction-controls { display: grid; gap: 12px; justify-items: center; }
 .auction-controls button { padding: 14px 22px; font-weight: 900; }
 body.judge-connected #auctionControls { display: none !important; }
+
+/* صورة اللاعب مع الإجابة */
+.answer-box { justify-items: center; text-align: center; }
+.answer-player-img { width: min(280px, 70vw); aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 20px; }
+.answer-player-name { font-size: clamp(26px, 5vw, 40px); }

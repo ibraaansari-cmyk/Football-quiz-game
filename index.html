@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-21">
+  <link rel="stylesheet" href="styles.css?v=20270101-22">
 </head>
 <body>
   <main class="app">
@@ -80,6 +80,8 @@
       </div>
       <div id="answerBox" class="answer-box" hidden>
         <span>الإجابة</span>
+        <img id="answerPlayerImg" class="answer-player-img" alt="" hidden>
+        <strong id="answerPlayerName" class="answer-player-name" hidden></strong>
         <strong id="answerText"></strong>
       </div>
       <div id="buzzerPanel" class="buzzer-panel" hidden>
@@ -176,8 +178,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-21"></script>
+  <script src="questions.js?v=20270101-22"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-21"></script>
+  <script src="script.js?v=20270101-22"></script>
 </body>
 </html>
