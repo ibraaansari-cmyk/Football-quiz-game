@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20261231-3">
+  <link rel="stylesheet" href="styles.css?v=20270101-1">
 </head>
 <body>
   <main class="app">
@@ -67,6 +67,10 @@
     <section id="questionScreen" class="card" hidden>
       <p id="questionMeta" class="category"></p>
       <h2 id="questionText" class="question"></h2>
+      <div id="videoWrap" class="video-wrap" hidden>
+        <iframe id="videoFrame" title="مقطع الهدف" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-cover" aria-hidden="true">🎬 مقطع الهدف</div>
+      </div>
       <div id="answerBox" class="answer-box" hidden>
         <span>الإجابة</span>
         <strong id="answerText"></strong>
@@ -91,7 +95,7 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20261231-3"></script>
-  <script src="script.js?v=20261231-3"></script>
+  <script src="questions.js?v=20270101-1"></script>
+  <script src="script.js?v=20270101-1"></script>
 </body>
 </html>

@@ -146,6 +146,15 @@ function openQuestion(categoryIndex, rowIndex) {
     `${category.icon} ${category.name} • ${item.points} نقطة • ${difficultyFor(item.points)} • الدور على ${teams[currentTeamIndex].name}`;
   document.querySelector("#questionText").textContent = item.question;
   document.querySelector("#answerText").textContent = item.answer;
+  const videoWrap = document.querySelector("#videoWrap");
+  const videoFrame = document.querySelector("#videoFrame");
+  if (item.video) {
+    videoFrame.src = `https://www.youtube-nocookie.com/embed/${item.video}?rel=0`;
+    videoWrap.hidden = false;
+  } else {
+    videoFrame.removeAttribute("src");
+    videoWrap.hidden = true;
+  }
   document.querySelector("#answerBox").hidden = true;
   document.querySelector("#judgeActions").hidden = true;
   document.querySelector("#showAnswerBtn").hidden = false;
@@ -154,6 +163,8 @@ function openQuestion(categoryIndex, rowIndex) {
 
 function judgeAnswer(isCorrect) {
   if (!activeCell) return;
+  document.querySelector("#videoFrame").removeAttribute("src");
+  document.querySelector("#videoWrap").hidden = true;
   if (isCorrect) teams[currentTeamIndex].score += activeCell.item.points;
   usedCells.add(`${activeCell.categoryIndex}-${activeCell.rowIndex}`);
   activeCell = null;
