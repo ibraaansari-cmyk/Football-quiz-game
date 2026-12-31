@@ -158,3 +158,12 @@ body.judge-connected #buzzerResumeBtn,
 body.judge-connected #buzzerFinishBtn,
 body.judge-connected #buzzerNoWinnerBtn,
 body.judge-connected #finishBtn { display: none !important; }
+
+/* الشاشة الكبيرة نظيفة إذا الحكم متصل: سؤال وباركود وإجابة بس */
+body.judge-connected .buzzer-title,
+body.judge-connected #buzzerJoined,
+body.judge-connected #buzzerRoomLine,
+body.judge-connected #answerHint { display: none !important; }
+body.judge-connected .question { font-size: clamp(34px, 6vw, 56px); text-align: center; }
+body.judge-connected #questionMeta { text-align: center; }
+.buzzer-panel { gap: 10px; }

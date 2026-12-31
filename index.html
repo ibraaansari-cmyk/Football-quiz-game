@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-14">
+  <link rel="stylesheet" href="styles.css?v=20270101-15">
 </head>
 <body>
   <main class="app">
@@ -84,14 +84,14 @@
       </div>
       <div id="buzzerPanel" class="buzzer-panel" hidden>
         <div id="buzzerJoin">
-          <p class="buzzer-title">🔔 سؤال جرس: كابتن كل فريق يصوّر الباركود بتلفونه ويختار فريقه، وبعدها الحكم يضغط «ابدأ السؤال».</p>
+          <p class="buzzer-title">🔔 كابتن كل فريق يصوّر الباركود ويختار فريقه</p>
           <img id="buzzerQr" class="buzzer-qr" alt="باركود الجرس">
-          <p class="muted">رمز الغرفة: <strong id="buzzerRoomCode"></strong></p>
+          <p class="muted" id="buzzerRoomLine">رمز الغرفة: <strong id="buzzerRoomCode"></strong></p>
           <p id="buzzerJoined" class="muted">بانتظار دخول الكابتنين…</p>
           <button id="buzzerStartBtn" class="primary" type="button">ابدأ السؤال ▶️</button>
         </div>
         <div id="buzzerUnlock" class="judge-row">
-          <span>إذا كابتن اختار فريق مو فريقه بالغلط، الحكم يقدر يفك قفله:</span>
+          <span>فك قفل كابتن:</span>
           <button id="unlockTeam1Btn" class="secondary" type="button"></button>
           <button id="unlockTeam2Btn" class="secondary" type="button"></button>
         </div>
@@ -156,8 +156,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-14"></script>
+  <script src="questions.js?v=20270101-15"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-14"></script>
+  <script src="script.js?v=20270101-15"></script>
 </body>
 </html>
