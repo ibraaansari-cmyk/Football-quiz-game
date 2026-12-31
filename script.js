@@ -314,14 +314,18 @@ function setBuzzerStatus(text) {
 }
 
 function setupBuzzerQuestion(item) {
-  teardownBuzzer();
-  const room = Math.random().toString(36).slice(2, 8).toUpperCase();
+  // نفس غرفة الجرس ونفس الباركود طول اللعبة: الكابتنان يصورانه مرة وحدة بس.
+  const previous = buzzer;
+  if (previous && previous.timer) clearInterval(previous.timer);
+  const room = previous ? previous.room : Math.random().toString(36).slice(2, 8).toUpperCase();
   const words = item.question.replace(/^جرس:\s*/, "").split(/\s+/).filter(Boolean);
   buzzer = {
     room, words, shown: 0, phase: "waiting",
-    lockedTeam: null, buzzedTeam: null, joined: new Set(),
-    unlockTeam: null, unlockNonce: 0, buzzLog: [],
-    timer: null, host: null
+    lockedTeam: null, buzzedTeam: null,
+    joined: previous ? previous.joined : new Set(),
+    unlockTeam: previous ? previous.unlockTeam : null,
+    unlockNonce: previous ? previous.unlockNonce : 0, buzzLog: [],
+    timer: null, host: previous ? previous.host : null
   };
   document.querySelector("#buzzerPanel").hidden = false;
   document.querySelector("#normalActions").hidden = true;
@@ -334,11 +338,13 @@ function setupBuzzerQuestion(item) {
   document.querySelector("#buzzerNoWinnerBtn").hidden = true;
   document.querySelector("#questionText").textContent = "🔔 استعدوا… السؤال بيظهر كلمة كلمة بعد ما الحكم يبدأ.";
   document.querySelector("#buzzerRoomCode").textContent = room;
-  document.querySelector("#buzzerJoined").textContent = "بانتظار دخول الكابتنين…";
+  document.querySelector("#buzzerJoined").textContent = buzzer.joined.size >= 2
+    ? "الكابتنان داخلين من قبل ✅ الحكم يقدر يبدأ."
+    : "بانتظار دخول الكابتنين…";
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-17`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-18`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -350,7 +356,7 @@ function setupBuzzerQuestion(item) {
     document.querySelector("#buzzerJoined").textContent = "تعذر تحميل خدمة الجرس، استخدموا الجرس اليدوي تحت.";
     return;
   }
-  buzzer.host = peerHost(`alabi-buzz-${room}`, (data) => {
+  if (!buzzer.host) buzzer.host = peerHost(`alabi-buzz-${room}`, (data) => {
     if (!buzzer || !data) return;
     if (data.type === "join" && (data.team === 0 || data.team === 1)) {
       buzzer.joined.add(data.team);
@@ -361,6 +367,7 @@ function setupBuzzerQuestion(item) {
     }
     if (data.type === "buzz") handleBuzz(data.team);
   });
+  publishBuzzerState();
 }
 
 function teardownBuzzer() {
@@ -371,14 +378,10 @@ function teardownBuzzer() {
     if (normal) normal.hidden = false;
     return;
   }
-  if (buzzer.timer) clearInterval(buzzer.timer);
-  if (buzzer.host) {
-    buzzer.phase = "done";
-    publishBuzzerState();
-    const host = buzzer.host;
-    setTimeout(() => host.destroy(), 400);
-  }
-  buzzer = null;
+  if (buzzer.timer) { clearInterval(buzzer.timer); buzzer.timer = null; }
+  // ما نسكر الغرفة: الكابتنان يبقون داخلين للسؤال الجاي بنفس الباركود.
+  buzzer.phase = "done";
+  publishBuzzerState();
   document.querySelector("#buzzerPanel").hidden = true;
   document.querySelector("#normalActions").hidden = false;
 }
@@ -617,7 +620,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-17`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-18`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
