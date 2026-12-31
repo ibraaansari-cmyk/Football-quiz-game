@@ -457,7 +457,7 @@ const CATEGORIES = [
         "points": 200,
         "question": "شاهدوا مقطع الهدف: من سجّل هذا الهدف؟",
         "answer": "ليونيل ميسي، ضد خيتافي في كأس ملك إسبانيا عام 2007",
-        "video": "gwoKBi3FHvo"
+        "video": "FtdoIg3Do-k"
       },
       {
         "points": 200,
