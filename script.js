@@ -236,21 +236,57 @@ document.querySelector("#confirmJudgeBtn").addEventListener("click", judgeAnswer
 document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
 
-// ---------- فئة الجرس: باركود + جرس على تلفونات الكابتنين ----------
-const BUZZER_BROKER = "wss://broker.emqx.io:8084/mqtt";
-let buzzer = null;
-
-function buzzerTopic(room, kind) {
-  return `alabi-buzzer-v1/${room}/${kind}`;
+// ---------- الاتصال المباشر بين الشاشة والتلفونات ----------
+function peerHost(id, onData) {
+  const peer = new Peer(id);
+  const conns = new Set();
+  peer.on("connection", (conn) => {
+    conns.add(conn);
+    conn.on("data", (data) => onData(data, conn));
+    conn.on("close", () => conns.delete(conn));
+    conn.on("error", () => conns.delete(conn));
+  });
+  return {
+    broadcast(msg) { conns.forEach((c) => { try { if (c.open) c.send(msg); } catch {} }); },
+    destroy() { try { peer.destroy(); } catch {} }
+  };
 }
 
+function peerClient(hostId, onData, onOpen) {
+  const peer = new Peer();
+  let conn = null;
+  let closed = false;
+  let retryTimer = null;
+  function scheduleRetry() {
+    if (closed || retryTimer) return;
+    retryTimer = setTimeout(() => { retryTimer = null; connect(); }, 1800);
+  }
+  function connect() {
+    if (closed) return;
+    try { conn = peer.connect(hostId, { reliable: true }); } catch { scheduleRetry(); return; }
+    conn.on("open", () => { if (onOpen) onOpen(); });
+    conn.on("data", onData);
+    conn.on("close", scheduleRetry);
+    conn.on("error", scheduleRetry);
+  }
+  peer.on("open", connect);
+  peer.on("error", scheduleRetry);
+  peer.on("disconnected", () => { try { peer.reconnect(); } catch {} });
+  return {
+    send(msg) { try { if (conn && conn.open) conn.send(msg); } catch {} },
+    destroy() { closed = true; try { peer.destroy(); } catch {} }
+  };
+}
+
+// ---------- فئة الجرس: باركود + جرس على تلفونات الكابتنين ----------
+let buzzer = null;
+
 function publishBuzzerState() {
-  if (!buzzer || !buzzer.client || !buzzer.client.connected) return;
-  buzzer.client.publish(
-    buzzerTopic(buzzer.room, "state"),
-    JSON.stringify({ phase: buzzer.phase, lockedTeam: buzzer.lockedTeam, buzzedTeam: buzzer.buzzedTeam, unlockTeam: buzzer.unlockTeam, unlockNonce: buzzer.unlockNonce }),
-    { retain: true }
-  );
+  if (!buzzer || !buzzer.host) return;
+  buzzer.host.broadcast({
+    type: "state", phase: buzzer.phase, lockedTeam: buzzer.lockedTeam,
+    buzzedTeam: buzzer.buzzedTeam, unlockTeam: buzzer.unlockTeam, unlockNonce: buzzer.unlockNonce
+  });
 }
 
 function setBuzzerStatus(text) {
@@ -263,8 +299,9 @@ function setupBuzzerQuestion(item) {
   const words = item.question.replace(/^جرس:\s*/, "").split(/\s+/).filter(Boolean);
   buzzer = {
     room, words, shown: 0, phase: "waiting",
-    lockedTeam: null, buzzedTeam: null, joined: new Set(), unlockTeam: null, unlockNonce: 0, buzzLog: [],
-    timer: null, client: null
+    lockedTeam: null, buzzedTeam: null, joined: new Set(),
+    unlockTeam: null, unlockNonce: 0, buzzLog: [],
+    timer: null, host: null
   };
   document.querySelector("#buzzerPanel").hidden = false;
   document.querySelector("#normalActions").hidden = true;
@@ -289,30 +326,20 @@ function setupBuzzerQuestion(item) {
   document.querySelector("#manualBuzz1Btn").textContent = `🔔 ${teams[0].name}`;
   document.querySelector("#manualBuzz2Btn").textContent = `🔔 ${teams[1].name}`;
 
-  if (typeof mqtt === "undefined") {
+  if (typeof Peer === "undefined") {
     document.querySelector("#buzzerJoined").textContent = "تعذر تحميل خدمة الجرس، استخدموا الجرس اليدوي تحت.";
     return;
   }
-  const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
-  buzzer.client = client;
-  client.on("connect", () => {
-    client.subscribe([buzzerTopic(room, "buzz"), buzzerTopic(room, "join")]);
-    publishBuzzerState();
-  });
-  client.on("message", (topic, payload) => {
-    if (!buzzer || buzzer.client !== client) return;
-    let data;
-    try { data = JSON.parse(payload.toString()); } catch { return; }
-    if (topic.endsWith("/join") && (data.team === 0 || data.team === 1)) {
+  buzzer.host = peerHost(`alabi-buzz-${room}`, (data) => {
+    if (!buzzer || !data) return;
+    if (data.type === "join" && (data.team === 0 || data.team === 1)) {
       buzzer.joined.add(data.team);
       const names = [...buzzer.joined].map((i) => teams[i].name).join(" و");
       document.querySelector("#buzzerJoined").textContent =
         buzzer.joined.size >= 2 ? `دخل الكابتنان: ${names} ✅ الحكم يقدر يبدأ.` : `دخل: ${names}… بانتظار الكابتن الثاني.`;
+      publishBuzzerState();
     }
-    if (topic.endsWith("/buzz")) handleBuzz(data.team);
-  });
-  client.on("error", () => {
-    document.querySelector("#buzzerJoined").textContent = "مشكلة اتصال بخدمة الجرس، تقدرون تستخدمون الجرس اليدوي تحت.";
+    if (data.type === "buzz") handleBuzz(data.team);
   });
 }
 
@@ -325,10 +352,11 @@ function teardownBuzzer() {
     return;
   }
   if (buzzer.timer) clearInterval(buzzer.timer);
-  if (buzzer.client) {
+  if (buzzer.host) {
     buzzer.phase = "done";
     publishBuzzerState();
-    buzzer.client.end(true);
+    const host = buzzer.host;
+    setTimeout(() => host.destroy(), 400);
   }
   buzzer = null;
   document.querySelector("#buzzerPanel").hidden = true;
@@ -373,7 +401,6 @@ function handleBuzz(team) {
   if (team === buzzer.lockedTeam) return;
   const now = performance.now();
   if (buzzer.phase === "buzzed") {
-    // ضغطة الفريق الثاني بعد الأول: نسجلها عشان الحكم يشوف الفرق
     if (team !== buzzer.buzzedTeam && !buzzer.buzzLog.some((entry) => entry.team === team)) {
       buzzer.buzzLog.push({ team, at: now });
       const diffMs = Math.round(now - buzzer.buzzLog[0].at);
@@ -485,11 +512,10 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     else if (state.phase === "done") status.textContent = "خلص السؤال ✅";
   }
 
-  if (typeof mqtt !== "undefined") {
-    client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
-    client.on("connect", () => client.subscribe(buzzerTopic(room, "state")));
-    client.on("message", (topic, payload) => {
-      try { state = JSON.parse(payload.toString()); } catch { return; }
+  if (typeof Peer !== "undefined") {
+    client = peerClient(`alabi-buzz-${room}`, (data) => {
+      if (!data || data.type !== "state") return;
+      state = data;
       if (seenUnlockNonce === null) {
         seenUnlockNonce = state.unlockNonce || 0;
       } else if (state.unlockNonce && state.unlockNonce !== seenUnlockNonce) {
@@ -501,6 +527,8 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
         }
       }
       renderPhone();
+    }, () => {
+      if (myTeam !== null) client.send({ type: "join", team: myTeam });
     });
   } else {
     status.textContent = "تعذر تحميل خدمة الجرس، حدّث الصفحة.";
@@ -511,13 +539,13 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     myTeam = team;
     teamBtns.forEach((b, i) => { b.classList.toggle("selected", i === team); b.disabled = true; });
     document.querySelector("#buzzerPhoneHint").textContent = `أنت كابتن ${names[team]} 🔒 فريقك مقفل، ما تقدر تغيّره إلا إذا الحكم فك القفل.`;
-    if (client) client.publish(buzzerTopic(room, "join"), JSON.stringify({ team }));
+    if (client) client.send({ type: "join", team });
     renderPhone();
   }));
 
   buzzBtn.addEventListener("click", () => {
     if (myTeam === null || !client) return;
-    client.publish(buzzerTopic(room, "buzz"), JSON.stringify({ team: myTeam, at: Date.now() }));
+    client.send({ type: "buzz", team: myTeam, at: Date.now() });
     buzzBtn.disabled = true;
     try { navigator.vibrate && navigator.vibrate(150); } catch {}
   });
@@ -530,29 +558,23 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   const params = new URLSearchParams(location.search);
   if (params.get("buzzer")) return;
   const judgeRoom = params.get("judge");
-  const topic = (room, kind) => `alabi-judge-v1/${room}/${kind}`;
 
   if (judgeRoom) {
-    // صفحة الحكم على التلفون
     Object.values(screens).forEach((el) => { el.hidden = true; });
     document.querySelector("#judgePhoneScreen").hidden = false;
-    if (typeof mqtt === "undefined") {
+    if (typeof Peer === "undefined") {
       document.querySelector("#judgePhoneHint").textContent = "تعذر تحميل خدمة التحكم، حدّث الصفحة.";
       return;
     }
-    const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
-    client.on("connect", () => {
-      client.subscribe(topic(judgeRoom, "state"));
-      client.publish(topic(judgeRoom, "join"), JSON.stringify({ judge: true }));
-    });
-    client.on("message", (t, payload) => {
-      let state;
-      try { state = JSON.parse(payload.toString()); } catch { return; }
+    let client = null;
+    client = peerClient(`alabi-judge-${judgeRoom}`, (state) => {
+      if (!state || state.type !== "state") return;
       document.querySelector("#judgeStateTitle").textContent = state.title || "";
       document.querySelector("#judgeStateMeta").textContent = state.meta || "";
       document.querySelector("#judgeStateQuestion").textContent = state.question || "";
       document.querySelector("#judgeStateAnswer").textContent = state.answer || "—";
       document.querySelector("#judgeStateStatus").textContent = state.status || "";
+      document.querySelector("#judgePhoneHint").textContent = "متصل بالشاشة ✅";
       const list = document.querySelector("#judgeActionsList");
       list.replaceChildren();
       (state.actions || []).forEach((action) => {
@@ -561,16 +583,13 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
         btn.textContent = action.label;
         if (action.primary) btn.className = "primary-action";
         btn.disabled = Boolean(action.disabled);
-        btn.addEventListener("click", () => {
-          client.publish(topic(judgeRoom, "cmd"), JSON.stringify({ action: action.id, at: Date.now() }));
-        });
+        btn.addEventListener("click", () => client.send({ type: "cmd", action: action.id, at: Date.now() }));
         list.append(btn);
       });
-    });
+    }, () => client.send({ type: "join" }));
     return;
   }
 
-  // الشاشة الكبيرة: توليد باركود الحكم ونشر الحالة واستقبال أوامره
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
   const judgeUrl = `${location.origin}${location.pathname}?judge=${room}`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
@@ -579,8 +598,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   if (qrImg) {
     qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(judgeUrl)}`;
   }
-  if (typeof mqtt === "undefined") return;
-  const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
+  if (typeof Peer === "undefined") return;
 
   const ACTION_IDS = [
     "toPickBtn", "confirmPickBtn", "showAnswerBtn",
@@ -607,8 +625,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     const headers = [...document.querySelectorAll(".board-header")].map((h) => h.textContent.trim());
     document.querySelectorAll(".cell").forEach((btn, i) => {
       if (isVisible(btn) && !btn.disabled) {
-        const col = i % 6;
-        actions.push({ id: `cell-${i}`, label: `${headers[col] || ""} — ${btn.textContent.trim()}`, disabled: false });
+        actions.push({ id: `cell-${i}`, label: `${headers[i % 6] || ""} — ${btn.textContent.trim()}`, disabled: false });
       }
     });
     ACTION_IDS.forEach((id) => {
@@ -624,8 +641,9 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     return Object.entries(screens).find(([, el]) => !el.hidden)?.[0] || "";
   }
 
+  let host = null;
   function publishState() {
-    if (!client.connected) return;
+    if (!host) return;
     const screen = currentScreen();
     const text = (sel) => document.querySelector(sel)?.textContent.trim() || "";
     let title = "العابي";
@@ -650,26 +668,19 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
       title = text("#resultTitle");
       meta = `${text("#finalTeam1Name")}: ${text("#finalTeam1Score")} — ${text("#finalTeam2Name")}: ${text("#finalTeam2Score")}`;
     }
-    client.publish(topic(room, "state"), JSON.stringify({
-      title, meta, question, answer, status, actions: collectActions()
-    }), { retain: true });
+    host.broadcast({ type: "state", title, meta, question, answer, status, actions: collectActions() });
   }
 
-  client.on("connect", () => {
-    client.subscribe([topic(room, "cmd"), topic(room, "join")]);
-    publishState();
-  });
-  client.on("message", (t, payload) => {
-    let data;
-    try { data = JSON.parse(payload.toString()); } catch { return; }
-    if (t.endsWith("/join")) {
+  host = peerHost(`alabi-judge-${room}`, (data) => {
+    if (!data) return;
+    if (data.type === "join") {
       document.body.classList.add("judge-connected");
       const note = document.querySelector("#judgeConnected");
       if (note) note.textContent = "الحكم دخل ✅ التحكم صار من تلفونه، والشاشة تعرض السؤال والإجابة بس.";
       publishState();
       return;
     }
-    if (!t.endsWith("/cmd") || !data.action) return;
+    if (data.type !== "cmd" || !data.action) return;
     if (data.action.startsWith("cat-")) {
       document.querySelectorAll(".category-choice")[Number(data.action.slice(4))]?.click();
     } else if (data.action.startsWith("cell-")) {
