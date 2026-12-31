@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-3">
+  <link rel="stylesheet" href="styles.css?v=20270101-4">
 </head>
 <body>
   <main class="app">
@@ -27,7 +27,7 @@
           <input id="team2Input" type="text" value="الفريق الثاني" maxlength="30">
         </label>
       </div>
-      <p class="muted">كل فريق بيختار ثلاث فئات مختلفة، وبالمجموع تصير عندنا ست فئات. في كل فئة سؤالان بـ200، وسؤالان بـ400، وسؤالان بـ600. الفريقان يجاوبان على كل سؤال: الفريق صاحب الدور يجاوب أول، وبعده الفريق الثاني، وبعدها الحكم يضغط «إظهار الإجابة» ويحدد من جاوب صح، وكل فريق جاوب صح ياخذ نقاط السؤال. الفريق اللي يجمع نقاط أكثر هو الفائز.</p>
+      <p class="muted">كل فريق بيختار ثلاث فئات مختلفة، وبالمجموع تصير عندنا ست فئات. في كل فئة سؤالان بـ200، وسؤالان بـ400، وسؤالان بـ600. الفريقان يجاوبان على كل سؤال: الفريق صاحب الدور يجاوب أول، وبعده الفريق الثاني، وبعدها الحكم يضغط «إظهار الإجابة» ويحدد من جاوب صح، والفريق الثاني ما يقدر يكرر إجابة الفريق الأول، وفريق واحد بس ياخذ نقاط السؤال. الفريق اللي يجمع نقاط أكثر هو الفائز.</p>
       <button id="toPickBtn" class="primary" type="button">ابدأ اختيار الفئات</button>
     </section>
 
@@ -79,17 +79,10 @@
       <div class="actions">
         <button id="showAnswerBtn" class="primary" type="button">إظهار الإجابة</button>
         <div id="judgeActions" class="judge" hidden>
-          <p class="judge-title">من جاوب صح؟ حدّد نتيجة كل فريق:</p>
-          <div class="judge-row">
-            <span id="judgeTeam1Name"></span>
-            <button id="team1CorrectBtn" class="correct" type="button">صح ✅</button>
-            <button id="team1WrongBtn" class="wrong" type="button">خطأ ❌</button>
-          </div>
-          <div class="judge-row">
-            <span id="judgeTeam2Name"></span>
-            <button id="team2CorrectBtn" class="correct" type="button">صح ✅</button>
-            <button id="team2WrongBtn" class="wrong" type="button">خطأ ❌</button>
-          </div>
+          <p class="judge-title">من أخذ نقاط السؤال؟ الفريق الثاني ما يقدر يكرر إجابة الفريق الأول، وفريق واحد بس ياخذ النقاط:</p>
+          <button id="team1WinsBtn" class="correct" type="button"></button>
+          <button id="team2WinsBtn" class="correct" type="button"></button>
+          <button id="noWinnerBtn" class="wrong" type="button">ولا فريق، الإجابتان خطأ ❌</button>
           <button id="confirmJudgeBtn" class="primary" type="button" disabled>تأكيد النقاط والسؤال التالي</button>
         </div>
       </div>
@@ -106,7 +99,7 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-3"></script>
-  <script src="script.js?v=20270101-3"></script>
+  <script src="questions.js?v=20270101-4"></script>
+  <script src="script.js?v=20270101-4"></script>
 </body>
 </html>

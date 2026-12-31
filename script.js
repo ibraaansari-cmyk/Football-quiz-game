@@ -18,7 +18,7 @@ let boardCategories = [];
 let usedCells = new Set();
 let currentTeamIndex = 0;
 let activeCell = null;
-let judgeMarks = [null, null];
+let judgeWinner = undefined; // 0 أو 1 للفريق الفائز بالنقاط، وnull إذا لم يفز أحد
 
 function showScreen(name) {
   Object.entries(screens).forEach(([key, element]) => {
@@ -156,43 +156,40 @@ function openQuestion(categoryIndex, rowIndex) {
     videoFrame.removeAttribute("src");
     videoWrap.hidden = true;
   }
-  judgeMarks = [null, null];
+  judgeWinner = undefined;
   document.querySelector("#answerBox").hidden = true;
   document.querySelector("#judgeActions").hidden = true;
   document.querySelector("#answerHint").hidden = false;
   document.querySelector("#showAnswerBtn").hidden = false;
-  document.querySelector("#judgeTeam1Name").textContent = teams[0].name;
-  document.querySelector("#judgeTeam2Name").textContent = teams[1].name;
-  renderJudgeMarks();
+  document.querySelector("#team1WinsBtn").textContent = `${teams[0].name} جاوب صح ✅`;
+  document.querySelector("#team2WinsBtn").textContent = `${teams[1].name} جاوب صح ✅`;
+  renderJudgeWinner();
   showScreen("question");
 }
 
-function renderJudgeMarks() {
+function renderJudgeWinner() {
   const buttons = [
-    [document.querySelector("#team1CorrectBtn"), document.querySelector("#team1WrongBtn")],
-    [document.querySelector("#team2CorrectBtn"), document.querySelector("#team2WrongBtn")]
+    [document.querySelector("#team1WinsBtn"), 0],
+    [document.querySelector("#team2WinsBtn"), 1],
+    [document.querySelector("#noWinnerBtn"), null]
   ];
-  buttons.forEach(([correctBtn, wrongBtn], teamIndex) => {
-    correctBtn.classList.toggle("selected", judgeMarks[teamIndex] === true);
-    wrongBtn.classList.toggle("selected", judgeMarks[teamIndex] === false);
-    correctBtn.setAttribute("aria-pressed", String(judgeMarks[teamIndex] === true));
-    wrongBtn.setAttribute("aria-pressed", String(judgeMarks[teamIndex] === false));
+  buttons.forEach(([button, value]) => {
+    button.classList.toggle("selected", judgeWinner === value);
+    button.setAttribute("aria-pressed", String(judgeWinner === value));
   });
-  document.querySelector("#confirmJudgeBtn").disabled = judgeMarks.includes(null);
+  document.querySelector("#confirmJudgeBtn").disabled = judgeWinner === undefined;
 }
 
-function markTeam(teamIndex, isCorrect) {
-  judgeMarks[teamIndex] = isCorrect;
-  renderJudgeMarks();
+function markWinner(teamIndex) {
+  judgeWinner = teamIndex;
+  renderJudgeWinner();
 }
 
 function judgeAnswer() {
-  if (!activeCell || judgeMarks.includes(null)) return;
+  if (!activeCell || judgeWinner === undefined) return;
   document.querySelector("#videoFrame").removeAttribute("src");
   document.querySelector("#videoWrap").hidden = true;
-  judgeMarks.forEach((isCorrect, teamIndex) => {
-    if (isCorrect) teams[teamIndex].score += activeCell.item.points;
-  });
+  if (judgeWinner !== null) teams[judgeWinner].score += activeCell.item.points;
   usedCells.add(`${activeCell.categoryIndex}-${activeCell.rowIndex}`);
   activeCell = null;
   currentTeamIndex = currentTeamIndex === 0 ? 1 : 0;
@@ -229,10 +226,9 @@ document.querySelector("#showAnswerBtn").addEventListener("click", () => {
   document.querySelector("#answerHint").hidden = true;
   document.querySelector("#showAnswerBtn").hidden = true;
 });
-document.querySelector("#team1CorrectBtn").addEventListener("click", () => markTeam(0, true));
-document.querySelector("#team1WrongBtn").addEventListener("click", () => markTeam(0, false));
-document.querySelector("#team2CorrectBtn").addEventListener("click", () => markTeam(1, true));
-document.querySelector("#team2WrongBtn").addEventListener("click", () => markTeam(1, false));
+document.querySelector("#team1WinsBtn").addEventListener("click", () => markWinner(0));
+document.querySelector("#team2WinsBtn").addEventListener("click", () => markWinner(1));
+document.querySelector("#noWinnerBtn").addEventListener("click", () => markWinner(null));
 document.querySelector("#confirmJudgeBtn").addEventListener("click", judgeAnswer);
 document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
