@@ -237,28 +237,51 @@ document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
 
 // ---------- الاتصال بين الشاشة والتلفونات ----------
-function ntfyChannel(topic, onData) {
+// نرسل نفس الرسالة عبر أكثر من قناة، وأول قناة توصل تكفي، والباقي يتجاهل كمكرر.
+function multiChannel(topic, onData) {
   const senderId = Math.random().toString(36).slice(2, 10);
-  const url = `https://ntfy.sh/${topic}`;
+  const seen = new Set();
+  const senders = [];
+  function receive(raw) {
+    try {
+      const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (!data || data._sender === senderId) return;
+      if (data._mid) {
+        if (seen.has(data._mid)) return;
+        seen.add(data._mid);
+        if (seen.size > 300) seen.clear();
+      }
+      onData(data);
+    } catch {}
+  }
+  // قناة 1: ntfy عبر HTTPS
   let source = null;
   try {
-    source = new EventSource(`${url}/sse`);
+    source = new EventSource(`https://ntfy.sh/${topic}/sse`);
     source.onmessage = (event) => {
       try {
         const envelope = JSON.parse(event.data);
-        if (!envelope.message) return;
-        const data = JSON.parse(envelope.message);
-        if (data._sender === senderId) return;
-        onData(data);
+        if (envelope.message) receive(envelope.message);
       } catch {}
     };
+    senders.push((body) => {
+      fetch(`https://ntfy.sh/${topic}`, { method: "POST", body, keepalive: true }).catch(() => {});
+    });
   } catch {}
+  // قناة 2 و3: خوادم رسائل فورية عامة
+  if (typeof mqtt !== "undefined") {
+    ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"].forEach((url) => {
+      try {
+        const client = mqtt.connect(url, { connectTimeout: 8000, reconnectPeriod: 4000 });
+        client.on("connect", () => client.subscribe(topic));
+        client.on("message", (t, payload) => receive(payload.toString()));
+        senders.push((body) => { try { if (client.connected) client.publish(topic, body); } catch {} });
+      } catch {}
+    });
+  }
   function send(msg) {
-    fetch(url, {
-      method: "POST",
-      body: JSON.stringify({ ...msg, _sender: senderId }),
-      keepalive: true
-    }).catch(() => {});
+    const body = JSON.stringify({ ...msg, _sender: senderId, _mid: Math.random().toString(36).slice(2, 12) });
+    senders.forEach((fn) => { try { fn(body); } catch {} });
   }
   return {
     send,
@@ -267,11 +290,11 @@ function ntfyChannel(topic, onData) {
   };
 }
 
-function peerHost(id, onData) { return ntfyChannel(id, onData); }
+function peerHost(id, onData) { return multiChannel(id, onData); }
 
 function peerClient(hostId, onData, onOpen) {
-  const channel = ntfyChannel(hostId, onData);
-  setTimeout(() => { if (onOpen) onOpen(); }, 600);
+  const channel = multiChannel(hostId, onData);
+  setTimeout(() => { if (onOpen) onOpen(); }, 800);
   return channel;
 }
 
@@ -315,7 +338,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-13`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-14`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 فك قفل كابتن ${teams[0].name}`;
@@ -594,7 +617,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-13`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-14`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
@@ -645,7 +668,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   let host = null;
-  function publishState() {
+  function publishState(force) {
     if (!host) return;
     const screen = currentScreen();
     const text = (sel) => document.querySelector(sel)?.textContent.trim() || "";
@@ -673,7 +696,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     }
     const payload = { type: "state", title, meta, question, answer, status, actions: collectActions() };
     const serialized = JSON.stringify(payload);
-    if (serialized === publishState.lastSent && Date.now() - (publishState.lastAt || 0) < 8000) return;
+    if (!force && serialized === publishState.lastSent && Date.now() - (publishState.lastAt || 0) < 8000) return;
     publishState.lastSent = serialized;
     publishState.lastAt = Date.now();
     host.broadcast(payload);
@@ -685,7 +708,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
       document.body.classList.add("judge-connected");
       const note = document.querySelector("#judgeConnected");
       if (note) note.textContent = "الحكم دخل ✅ التحكم صار من تلفونه، والشاشة تعرض السؤال والإجابة بس.";
-      publishState();
+      publishState(true);
       return;
     }
     if (data.type !== "cmd" || !data.action) return;
