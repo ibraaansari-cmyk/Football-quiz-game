@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-19">
+  <link rel="stylesheet" href="styles.css?v=20270101-20">
 </head>
 <body>
   <main class="app">
@@ -115,9 +115,19 @@
         <div id="auctionTimer" class="auction-timer">30</div>
         <p id="auctionProgress" class="buzzer-order"></p>
         <div id="auctionControls" class="auction-controls">
+          <div class="judge-row">
+            <span>الفريق اللي زايد:</span>
+            <button id="auctionTeam1Btn" class="secondary" type="button"></button>
+            <button id="auctionTeam2Btn" class="secondary" type="button"></button>
+          </div>
+          <div class="judge-row">
+            <span id="auctionBidLabel"></span>
+            <button id="auctionBidMinusBtn" class="secondary" type="button">−</button>
+            <button id="auctionBidPlusBtn" class="secondary" type="button">+</button>
+          </div>
           <button id="auctionStartBtn" class="primary" type="button">ابدأ 30 ثانية ⏱️</button>
           <button id="auctionCorrectBtn" class="correct" type="button" hidden>+1 ✅</button>
-          <button id="auctionFinishBtn" class="secondary" type="button" hidden>إنهاء الدور</button>
+          <button id="auctionFinishBtn" class="secondary" type="button" hidden>إنهاء المزاد</button>
         </div>
       </div>
       <p id="answerHint" class="muted">يجاوب الفريق صاحب الدور أول، وبعده الفريق الثاني. بعد ما يجاوب الفريقان، الحكم يضغط «إظهار الإجابة».</p>
@@ -166,8 +176,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-19"></script>
+  <script src="questions.js?v=20270101-20"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-19"></script>
+  <script src="script.js?v=20270101-20"></script>
 </body>
 </html>

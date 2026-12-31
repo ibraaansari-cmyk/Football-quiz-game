@@ -239,31 +239,29 @@ document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
 
 
-// ---------- فئة المزاد: كل فريق عنده 30 ثانية يعدّد، والأكثر ياخذ النقاط ----------
+// ---------- فئة المزاد: فريق واحد يزايد ويعدّد في 30 ثانية ----------
 let auction = null;
 
 function renderAuction() {
   if (!auction) return;
-  const first = auction.order[0], second = auction.order[1];
+  document.querySelector("#auctionTeam1Btn").textContent = teams[0].name;
+  document.querySelector("#auctionTeam2Btn").textContent = teams[1].name;
+  document.querySelector("#auctionBidLabel").textContent = `المزايدة: ${auction.bid} إجابة`;
   const timer = document.querySelector("#auctionTimer");
   timer.textContent = Math.ceil(auction.timeLeft);
   timer.classList.toggle("low", auction.phase === "running" && auction.timeLeft <= 5);
   document.querySelector("#auctionStatus").textContent =
-    auction.phase === "ready" ? `🔨 دور ${teams[auction.order[auction.turn]].name}: 30 ثانية يعدّد أكبر عدد يقدر عليه`
-    : auction.phase === "running" ? `🔨 ${teams[auction.order[auction.turn]].name} يعدّد الحين…`
+    auction.phase === "bidding" ? `🔨 ${teams[auction.team].name} زايد على ${auction.bid} إجابة في 30 ثانية`
+    : auction.phase === "running" ? `🔨 ${teams[auction.team].name} يعدّد الحين…`
     : auction.resultText;
   document.querySelector("#auctionProgress").textContent =
-    `${teams[first].name}: ${auction.counts[first]} • ${teams[second].name}: ${auction.counts[second]}`;
-  document.querySelector("#auctionStartBtn").textContent =
-    `ابدأ دور ${teams[auction.order[auction.turn]].name} ⏱️`;
+    auction.phase === "bidding" ? "الفريقان يزايدون بالكلام، والحكم يثبّت الفريق والرقم الأعلى وبعدها يبدأ."
+    : `ذكر: ${auction.count} من ${auction.bid}`;
 }
 
 function setupAuctionQuestion(item) {
   teardownAuction();
-  auction = {
-    order: [currentTeamIndex, 1 - currentTeamIndex], turn: 0,
-    counts: [0, 0], timeLeft: 30, phase: "ready", timer: null, resultText: ""
-  };
+  auction = { team: currentTeamIndex, bid: 5, count: 0, timeLeft: 30, phase: "bidding", timer: null, resultText: "" };
   document.querySelector("#auctionPanel").hidden = false;
   document.querySelector("#normalActions").hidden = true;
   document.querySelector("#answerHint").hidden = true;
@@ -280,26 +278,17 @@ function teardownAuction() {
   if (panel) panel.hidden = true;
 }
 
-function endAuctionTurn() {
-  if (!auction || auction.phase !== "running") return;
+function finishAuction() {
+  if (!auction || auction.phase === "done") return;
   if (auction.timer) { clearInterval(auction.timer); auction.timer = null; }
+  const success = auction.count >= auction.bid;
+  const winner = success ? auction.team : 1 - auction.team;
+  auction.phase = "done";
+  auction.resultText = success
+    ? `🎉 ${teams[auction.team].name} وصل لـ${auction.bid} إجابة، ياخذ النقاط!`
+    : `⏰ خلص الوقت، ${teams[auction.team].name} ذكر ${auction.count} من ${auction.bid}، النقاط تروح لـ${teams[winner].name}.`;
   document.querySelector("#auctionCorrectBtn").hidden = true;
   document.querySelector("#auctionFinishBtn").hidden = true;
-  if (auction.turn === 0) {
-    auction.turn = 1;
-    auction.phase = "ready";
-    auction.timeLeft = 30;
-    document.querySelector("#auctionStartBtn").hidden = false;
-    renderAuction();
-    return;
-  }
-  const [first, second] = auction.order;
-  const winner = auction.counts[first] === auction.counts[second] ? null
-    : (auction.counts[first] > auction.counts[second] ? first : second);
-  auction.phase = "done";
-  auction.resultText = winner === null
-    ? `🤝 تعادل ${auction.counts[first]} مقابل ${auction.counts[second]}، ولا فريق ياخذ النقاط.`
-    : `🎉 ${teams[winner].name} ذكر أكثر (${auction.counts[winner]} مقابل ${auction.counts[1 - winner]})، ياخذ النقاط!`;
   document.querySelector("#answerBox").hidden = false;
   document.querySelector("#normalActions").hidden = false;
   document.querySelector("#showAnswerBtn").hidden = true;
@@ -309,8 +298,12 @@ function endAuctionTurn() {
   renderAuction();
 }
 
+document.querySelector("#auctionTeam1Btn").addEventListener("click", () => { if (auction && auction.phase === "bidding") { auction.team = 0; renderAuction(); } });
+document.querySelector("#auctionTeam2Btn").addEventListener("click", () => { if (auction && auction.phase === "bidding") { auction.team = 1; renderAuction(); } });
+document.querySelector("#auctionBidMinusBtn").addEventListener("click", () => { if (auction && auction.phase === "bidding") { auction.bid = Math.max(1, auction.bid - 1); renderAuction(); } });
+document.querySelector("#auctionBidPlusBtn").addEventListener("click", () => { if (auction && auction.phase === "bidding") { auction.bid += 1; renderAuction(); } });
 document.querySelector("#auctionStartBtn").addEventListener("click", () => {
-  if (!auction || auction.phase !== "ready") return;
+  if (!auction || auction.phase !== "bidding") return;
   auction.phase = "running";
   auction.timeLeft = 30;
   document.querySelector("#auctionStartBtn").hidden = true;
@@ -320,15 +313,16 @@ document.querySelector("#auctionStartBtn").addEventListener("click", () => {
   auction.timer = setInterval(() => {
     auction.timeLeft = Math.max(0, auction.timeLeft - 0.1);
     renderAuction();
-    if (auction.timeLeft <= 0) endAuctionTurn();
+    if (auction.timeLeft <= 0) finishAuction();
   }, 100);
 });
 document.querySelector("#auctionCorrectBtn").addEventListener("click", () => {
   if (!auction || auction.phase !== "running") return;
-  auction.counts[auction.order[auction.turn]] += 1;
+  auction.count += 1;
   renderAuction();
+  if (auction.count >= auction.bid) finishAuction();
 });
-document.querySelector("#auctionFinishBtn").addEventListener("click", endAuctionTurn);
+document.querySelector("#auctionFinishBtn").addEventListener("click", finishAuction);
 
 // ---------- الاتصال بين الشاشة والتلفونات ----------
 // نرسل نفس الرسالة عبر أكثر من قناة، وأول قناة توصل تكفي، والباقي يتجاهل كمكرر.
@@ -438,7 +432,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-19`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-20`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -714,7 +708,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-19`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-20`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
@@ -730,7 +724,8 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     "manualBuzz1Btn", "manualBuzz2Btn",
     "buzzerCorrectBtn", "buzzerWrongBtn", "buzzerResumeBtn",
     "buzzerFinishBtn", "buzzerNoWinnerBtn", "finishBtn", "restartBtn",
-"auctionStartBtn", "auctionCorrectBtn", "auctionFinishBtn"
+"auctionTeam1Btn", "auctionTeam2Btn", "auctionBidMinusBtn", "auctionBidPlusBtn",
+    "auctionStartBtn", "auctionCorrectBtn", "auctionFinishBtn"
   ];
   const isVisible = (el) => {
     let node = el;
