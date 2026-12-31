@@ -167,6 +167,8 @@ function openQuestion(categoryIndex, rowIndex) {
   showScreen("question");
   if (category.id === "buzzer") setupBuzzerQuestion(item);
   else teardownBuzzer();
+  if (category.id === "auction") setupAuctionQuestion(item);
+  else teardownAuction();
 }
 
 function renderJudgeWinner() {
@@ -235,6 +237,98 @@ document.querySelector("#noWinnerBtn").addEventListener("click", () => markWinne
 document.querySelector("#confirmJudgeBtn").addEventListener("click", judgeAnswer);
 document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
+
+
+// ---------- فئة المزاد: كل فريق عنده 30 ثانية يعدّد، والأكثر ياخذ النقاط ----------
+let auction = null;
+
+function renderAuction() {
+  if (!auction) return;
+  const first = auction.order[0], second = auction.order[1];
+  const timer = document.querySelector("#auctionTimer");
+  timer.textContent = Math.ceil(auction.timeLeft);
+  timer.classList.toggle("low", auction.phase === "running" && auction.timeLeft <= 5);
+  document.querySelector("#auctionStatus").textContent =
+    auction.phase === "ready" ? `🔨 دور ${teams[auction.order[auction.turn]].name}: 30 ثانية يعدّد أكبر عدد يقدر عليه`
+    : auction.phase === "running" ? `🔨 ${teams[auction.order[auction.turn]].name} يعدّد الحين…`
+    : auction.resultText;
+  document.querySelector("#auctionProgress").textContent =
+    `${teams[first].name}: ${auction.counts[first]} • ${teams[second].name}: ${auction.counts[second]}`;
+  document.querySelector("#auctionStartBtn").textContent =
+    `ابدأ دور ${teams[auction.order[auction.turn]].name} ⏱️`;
+}
+
+function setupAuctionQuestion(item) {
+  teardownAuction();
+  auction = {
+    order: [currentTeamIndex, 1 - currentTeamIndex], turn: 0,
+    counts: [0, 0], timeLeft: 30, phase: "ready", timer: null, resultText: ""
+  };
+  document.querySelector("#auctionPanel").hidden = false;
+  document.querySelector("#normalActions").hidden = true;
+  document.querySelector("#answerHint").hidden = true;
+  document.querySelector("#auctionStartBtn").hidden = false;
+  document.querySelector("#auctionCorrectBtn").hidden = true;
+  document.querySelector("#auctionFinishBtn").hidden = true;
+  renderAuction();
+}
+
+function teardownAuction() {
+  if (auction && auction.timer) clearInterval(auction.timer);
+  auction = null;
+  const panel = document.querySelector("#auctionPanel");
+  if (panel) panel.hidden = true;
+}
+
+function endAuctionTurn() {
+  if (!auction || auction.phase !== "running") return;
+  if (auction.timer) { clearInterval(auction.timer); auction.timer = null; }
+  document.querySelector("#auctionCorrectBtn").hidden = true;
+  document.querySelector("#auctionFinishBtn").hidden = true;
+  if (auction.turn === 0) {
+    auction.turn = 1;
+    auction.phase = "ready";
+    auction.timeLeft = 30;
+    document.querySelector("#auctionStartBtn").hidden = false;
+    renderAuction();
+    return;
+  }
+  const [first, second] = auction.order;
+  const winner = auction.counts[first] === auction.counts[second] ? null
+    : (auction.counts[first] > auction.counts[second] ? first : second);
+  auction.phase = "done";
+  auction.resultText = winner === null
+    ? `🤝 تعادل ${auction.counts[first]} مقابل ${auction.counts[second]}، ولا فريق ياخذ النقاط.`
+    : `🎉 ${teams[winner].name} ذكر أكثر (${auction.counts[winner]} مقابل ${auction.counts[1 - winner]})، ياخذ النقاط!`;
+  document.querySelector("#answerBox").hidden = false;
+  document.querySelector("#normalActions").hidden = false;
+  document.querySelector("#showAnswerBtn").hidden = true;
+  document.querySelector("#judgeActions").hidden = false;
+  judgeWinner = winner;
+  renderJudgeWinner();
+  renderAuction();
+}
+
+document.querySelector("#auctionStartBtn").addEventListener("click", () => {
+  if (!auction || auction.phase !== "ready") return;
+  auction.phase = "running";
+  auction.timeLeft = 30;
+  document.querySelector("#auctionStartBtn").hidden = true;
+  document.querySelector("#auctionCorrectBtn").hidden = false;
+  document.querySelector("#auctionFinishBtn").hidden = false;
+  renderAuction();
+  auction.timer = setInterval(() => {
+    auction.timeLeft = Math.max(0, auction.timeLeft - 0.1);
+    renderAuction();
+    if (auction.timeLeft <= 0) endAuctionTurn();
+  }, 100);
+});
+document.querySelector("#auctionCorrectBtn").addEventListener("click", () => {
+  if (!auction || auction.phase !== "running") return;
+  auction.counts[auction.order[auction.turn]] += 1;
+  renderAuction();
+});
+document.querySelector("#auctionFinishBtn").addEventListener("click", endAuctionTurn);
 
 // ---------- الاتصال بين الشاشة والتلفونات ----------
 // نرسل نفس الرسالة عبر أكثر من قناة، وأول قناة توصل تكفي، والباقي يتجاهل كمكرر.
@@ -344,7 +438,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-18`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-19`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -620,7 +714,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-18`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-19`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
@@ -635,7 +729,8 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     "buzzerStartBtn", "unlockTeam1Btn", "unlockTeam2Btn",
     "manualBuzz1Btn", "manualBuzz2Btn",
     "buzzerCorrectBtn", "buzzerWrongBtn", "buzzerResumeBtn",
-    "buzzerFinishBtn", "buzzerNoWinnerBtn", "finishBtn", "restartBtn"
+    "buzzerFinishBtn", "buzzerNoWinnerBtn", "finishBtn", "restartBtn",
+"auctionStartBtn", "auctionCorrectBtn", "auctionFinishBtn"
   ];
   const isVisible = (el) => {
     let node = el;
@@ -691,7 +786,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
       meta = text("#questionMeta");
       question = text("#questionText");
       answer = text("#answerText");
-      status = [text("#buzzerStatus"), text("#buzzerOrder"), text("#buzzerJoined")].filter(Boolean).join(" • ");
+      status = [text("#buzzerStatus"), text("#buzzerOrder"), text("#buzzerJoined"), text("#auctionStatus"), text("#auctionProgress")].filter(Boolean).join(" • ");
     }
     if (screen === "result") {
       title = text("#resultTitle");
