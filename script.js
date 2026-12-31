@@ -248,7 +248,7 @@ function publishBuzzerState() {
   if (!buzzer || !buzzer.client || !buzzer.client.connected) return;
   buzzer.client.publish(
     buzzerTopic(buzzer.room, "state"),
-    JSON.stringify({ phase: buzzer.phase, lockedTeam: buzzer.lockedTeam, buzzedTeam: buzzer.buzzedTeam }),
+    JSON.stringify({ phase: buzzer.phase, lockedTeam: buzzer.lockedTeam, buzzedTeam: buzzer.buzzedTeam, unlockTeam: buzzer.unlockTeam, unlockNonce: buzzer.unlockNonce }),
     { retain: true }
   );
 }
@@ -263,7 +263,7 @@ function setupBuzzerQuestion(item) {
   const words = item.question.replace(/^جرس:\s*/, "").split(/\s+/).filter(Boolean);
   buzzer = {
     room, words, shown: 0, phase: "waiting",
-    lockedTeam: null, buzzedTeam: null, joined: new Set(),
+    lockedTeam: null, buzzedTeam: null, joined: new Set(), unlockTeam: null, unlockNonce: 0,
     timer: null, client: null
   };
   document.querySelector("#buzzerPanel").hidden = false;
@@ -283,6 +283,8 @@ function setupBuzzerQuestion(item) {
     `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
+  document.querySelector("#unlockTeam1Btn").textContent = `🔓 فك قفل كابتن ${teams[0].name}`;
+  document.querySelector("#unlockTeam2Btn").textContent = `🔓 فك قفل كابتن ${teams[1].name}`;
   document.querySelector("#manualBuzz1Btn").textContent = `🔔 ${teams[0].name}`;
   document.querySelector("#manualBuzz2Btn").textContent = `🔔 ${teams[1].name}`;
 
@@ -405,6 +407,20 @@ function buzzerJudged(isCorrect) {
   publishBuzzerState();
 }
 
+function unlockCaptain(team) {
+  if (!buzzer) return;
+  buzzer.unlockTeam = team;
+  buzzer.unlockNonce = Date.now();
+  buzzer.joined.delete(team);
+  const names = [...buzzer.joined].map((i) => teams[i].name).join(" و");
+  document.querySelector("#buzzerJoined").textContent = buzzer.joined.size
+    ? `دخل: ${names}… بانتظار الكابتن الثاني يختار فريقه.`
+    : "بانتظار دخول الكابتنين…";
+  setBuzzerStatus(`🔓 الحكم فك قفل كابتن ${teams[team].name}، يقدر يختار فريقه من جديد.`);
+  publishBuzzerState();
+}
+document.querySelector("#unlockTeam1Btn").addEventListener("click", () => unlockCaptain(0));
+document.querySelector("#unlockTeam2Btn").addEventListener("click", () => unlockCaptain(1));
 document.querySelector("#buzzerStartBtn").addEventListener("click", startRevealing);
 document.querySelector("#buzzerResumeBtn").addEventListener("click", startRevealing);
 document.querySelector("#manualBuzz1Btn").addEventListener("click", () => handleBuzz(0));
@@ -438,7 +454,8 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   teamBtns[1].textContent = names[1];
   let myTeam = null;
   let client = null;
-  let state = { phase: "waiting", lockedTeam: null, buzzedTeam: null };
+  let state = { phase: "waiting", lockedTeam: null, buzzedTeam: null, unlockTeam: null, unlockNonce: 0 };
+  let seenUnlockNonce = null;
 
   function renderPhone() {
     const canBuzz = myTeam !== null && state.phase === "revealing" && state.lockedTeam !== myTeam;
@@ -456,6 +473,16 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
     client.on("connect", () => client.subscribe(buzzerTopic(room, "state")));
     client.on("message", (topic, payload) => {
       try { state = JSON.parse(payload.toString()); } catch { return; }
+      if (seenUnlockNonce === null) {
+        seenUnlockNonce = state.unlockNonce || 0;
+      } else if (state.unlockNonce && state.unlockNonce !== seenUnlockNonce) {
+        seenUnlockNonce = state.unlockNonce;
+        if (myTeam !== null && state.unlockTeam === myTeam) {
+          myTeam = null;
+          teamBtns.forEach((b) => { b.disabled = false; b.classList.remove("selected"); });
+          document.querySelector("#buzzerPhoneHint").textContent = "الحكم فك قفلك 🔓 اختر فريقك الصح:";
+        }
+      }
       renderPhone();
     });
   } else {
@@ -463,9 +490,10 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   teamBtns.forEach((btn, team) => btn.addEventListener("click", () => {
+    if (myTeam !== null) return;
     myTeam = team;
-    teamBtns.forEach((b, i) => b.classList.toggle("selected", i === team));
-    document.querySelector("#buzzerPhoneHint").textContent = `أنت كابتن ${names[team]} 🔔`;
+    teamBtns.forEach((b, i) => { b.classList.toggle("selected", i === team); b.disabled = true; });
+    document.querySelector("#buzzerPhoneHint").textContent = `أنت كابتن ${names[team]} 🔒 فريقك مقفل، ما تقدر تغيّره إلا إذا الحكم فك القفل.`;
     if (client) client.publish(buzzerTopic(room, "join"), JSON.stringify({ team }));
     renderPhone();
   }));
