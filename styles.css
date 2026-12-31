@@ -143,3 +143,18 @@ input {
 
 .buzzer-order { font-weight: 900; font-size: clamp(18px, 3vw, 24px); margin: 0; color: var(--muted); }
 .buzzer-order:empty { display: none; }
+
+.judge-qr-box { display: grid; gap: 10px; justify-items: center; text-align: center; margin: 22px 0 6px; padding-top: 18px; border-top: 1px solid var(--border); }
+.judge-actions-list { display: grid; gap: 10px; margin: 18px 0; }
+.judge-actions-list button { padding: 16px; font-weight: 900; font-size: 19px; background: #f4fbf6; color: var(--text); }
+.judge-actions-list button.primary-action { background: var(--team-one); color: #fff; border: 0; }
+body.judge-connected #normalActions,
+body.judge-connected #judgeActions,
+body.judge-connected #buzzerUnlock,
+body.judge-connected #buzzerManual,
+body.judge-connected #buzzerJudge,
+body.judge-connected #buzzerStartBtn,
+body.judge-connected #buzzerResumeBtn,
+body.judge-connected #buzzerFinishBtn,
+body.judge-connected #buzzerNoWinnerBtn,
+body.judge-connected #finishBtn { display: none !important; }

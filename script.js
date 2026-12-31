@@ -524,3 +524,159 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
 
   renderPhone();
 })();
+
+// ---------- باركود الحكم: التحكم من تلفون الحكم ----------
+(function initJudgeRemote() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("buzzer")) return;
+  const judgeRoom = params.get("judge");
+  const topic = (room, kind) => `alabi-judge-v1/${room}/${kind}`;
+
+  if (judgeRoom) {
+    // صفحة الحكم على التلفون
+    Object.values(screens).forEach((el) => { el.hidden = true; });
+    document.querySelector("#judgePhoneScreen").hidden = false;
+    if (typeof mqtt === "undefined") {
+      document.querySelector("#judgePhoneHint").textContent = "تعذر تحميل خدمة التحكم، حدّث الصفحة.";
+      return;
+    }
+    const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
+    client.on("connect", () => {
+      client.subscribe(topic(judgeRoom, "state"));
+      client.publish(topic(judgeRoom, "join"), JSON.stringify({ judge: true }));
+    });
+    client.on("message", (t, payload) => {
+      let state;
+      try { state = JSON.parse(payload.toString()); } catch { return; }
+      document.querySelector("#judgeStateTitle").textContent = state.title || "";
+      document.querySelector("#judgeStateMeta").textContent = state.meta || "";
+      document.querySelector("#judgeStateQuestion").textContent = state.question || "";
+      document.querySelector("#judgeStateAnswer").textContent = state.answer || "—";
+      document.querySelector("#judgeStateStatus").textContent = state.status || "";
+      const list = document.querySelector("#judgeActionsList");
+      list.replaceChildren();
+      (state.actions || []).forEach((action) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = action.label;
+        if (action.primary) btn.className = "primary-action";
+        btn.disabled = Boolean(action.disabled);
+        btn.addEventListener("click", () => {
+          client.publish(topic(judgeRoom, "cmd"), JSON.stringify({ action: action.id, at: Date.now() }));
+        });
+        list.append(btn);
+      });
+    });
+    return;
+  }
+
+  // الشاشة الكبيرة: توليد باركود الحكم ونشر الحالة واستقبال أوامره
+  const room = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}`;
+  const qrImg = document.querySelector("#judgeQr");
+  if (qrImg) {
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(judgeUrl)}`;
+  }
+  if (typeof mqtt === "undefined") return;
+  const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
+
+  const ACTION_IDS = [
+    "toPickBtn", "confirmPickBtn", "showAnswerBtn",
+    "team1WinsBtn", "team2WinsBtn", "noWinnerBtn", "confirmJudgeBtn",
+    "buzzerStartBtn", "unlockTeam1Btn", "unlockTeam2Btn",
+    "manualBuzz1Btn", "manualBuzz2Btn",
+    "buzzerCorrectBtn", "buzzerWrongBtn", "buzzerResumeBtn",
+    "buzzerFinishBtn", "buzzerNoWinnerBtn", "finishBtn", "restartBtn"
+  ];
+  const isVisible = (el) => {
+    let node = el;
+    while (node && node !== document.body) {
+      if (node.hidden) return false;
+      node = node.parentElement;
+    }
+    return Boolean(el);
+  };
+
+  function collectActions() {
+    const actions = [];
+    document.querySelectorAll(".category-choice").forEach((btn, i) => {
+      if (isVisible(btn)) actions.push({ id: `cat-${i}`, label: btn.textContent.trim(), disabled: btn.disabled, primary: btn.classList.contains("selected") });
+    });
+    const headers = [...document.querySelectorAll(".board-header")].map((h) => h.textContent.trim());
+    document.querySelectorAll(".cell").forEach((btn, i) => {
+      if (isVisible(btn) && !btn.disabled) {
+        const col = i % 6;
+        actions.push({ id: `cell-${i}`, label: `${headers[col] || ""} — ${btn.textContent.trim()}`, disabled: false });
+      }
+    });
+    ACTION_IDS.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (isVisible(btn)) {
+        actions.push({ id, label: btn.textContent.trim(), disabled: btn.disabled, primary: btn.classList.contains("primary") });
+      }
+    });
+    return actions;
+  }
+
+  function currentScreen() {
+    return Object.entries(screens).find(([, el]) => !el.hidden)?.[0] || "";
+  }
+
+  function publishState() {
+    if (!client.connected) return;
+    const screen = currentScreen();
+    const text = (sel) => document.querySelector(sel)?.textContent.trim() || "";
+    let title = "العابي";
+    let meta = "";
+    let question = "";
+    let answer = "";
+    let status = "";
+    if (screen === "setup") { title = "إعداد اللعبة"; meta = "اكتب أسماء الفرق على الشاشة، وبعدها ابدأ اختيار الفئات من عندك."; }
+    if (screen === "pick") { title = text("#pickTitle"); meta = `${text("#pickHint")} (${text("#pickCount")})`; }
+    if (screen === "board") {
+      title = text("#turnText");
+      meta = `${text("#team1Name")}: ${text("#team1Score")} — ${text("#team2Name")}: ${text("#team2Score")} • ${text("#remainingText")}. اختر سؤالًا من عندك.`;
+    }
+    if (screen === "question") {
+      title = "سؤال";
+      meta = text("#questionMeta");
+      question = text("#questionText");
+      answer = text("#answerText");
+      status = [text("#buzzerStatus"), text("#buzzerOrder"), text("#buzzerJoined")].filter(Boolean).join(" • ");
+    }
+    if (screen === "result") {
+      title = text("#resultTitle");
+      meta = `${text("#finalTeam1Name")}: ${text("#finalTeam1Score")} — ${text("#finalTeam2Name")}: ${text("#finalTeam2Score")}`;
+    }
+    client.publish(topic(room, "state"), JSON.stringify({
+      title, meta, question, answer, status, actions: collectActions()
+    }), { retain: true });
+  }
+
+  client.on("connect", () => {
+    client.subscribe([topic(room, "cmd"), topic(room, "join")]);
+    publishState();
+  });
+  client.on("message", (t, payload) => {
+    let data;
+    try { data = JSON.parse(payload.toString()); } catch { return; }
+    if (t.endsWith("/join")) {
+      document.body.classList.add("judge-connected");
+      const note = document.querySelector("#judgeConnected");
+      if (note) note.textContent = "الحكم دخل ✅ التحكم صار من تلفونه، والشاشة تعرض السؤال والإجابة بس.";
+      publishState();
+      return;
+    }
+    if (!t.endsWith("/cmd") || !data.action) return;
+    if (data.action.startsWith("cat-")) {
+      document.querySelectorAll(".category-choice")[Number(data.action.slice(4))]?.click();
+    } else if (data.action.startsWith("cell-")) {
+      document.querySelectorAll(".cell")[Number(data.action.slice(5))]?.click();
+    } else {
+      document.getElementById(data.action)?.click();
+    }
+    setTimeout(publishState, 80);
+  });
+  document.addEventListener("click", () => setTimeout(publishState, 80));
+  setInterval(publishState, 1000);
+})();

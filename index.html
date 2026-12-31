@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-8">
+  <link rel="stylesheet" href="styles.css?v=20270101-9">
 </head>
 <body>
   <main class="app">
@@ -28,6 +28,12 @@
         </label>
       </div>
       <p class="muted">كل فريق بيختار ثلاث فئات مختلفة، وبالمجموع تصير عندنا ست فئات. في كل فئة سؤالان بـ200، وسؤالان بـ400، وسؤالان بـ600. الفريقان يجاوبان على كل سؤال: الفريق صاحب الدور يجاوب أول، وبعده الفريق الثاني، وبعدها الحكم يضغط «إظهار الإجابة» ويحدد من جاوب صح، والفريق الثاني ما يقدر يكرر إجابة الفريق الأول، وفريق واحد بس ياخذ نقاط السؤال. الفريق اللي يجمع نقاط أكثر هو الفائز.</p>
+<div id="judgeQrBox" class="judge-qr-box">
+        <p class="buzzer-title">🧑‍⚖️ باركود الحكم</p>
+        <img id="judgeQr" class="buzzer-qr" alt="باركود الحكم">
+        <p class="muted">الحكم يصوّر الباركود بتلفونه قبل ما تبدأ اللعبة، وتصير كل أزرار التحكم عنده: إظهار الإجابة، من جاوب صح، فك قفل الكابتن، ومن ضغط الجرس أول. الشاشة الكبيرة تعرض السؤال والإجابة بس.</p>
+        <p id="judgeConnected" class="muted">بانتظار دخول الحكم…</p>
+      </div>
       <button id="toPickBtn" class="primary" type="button">ابدأ اختيار الفئات</button>
     </section>
 
@@ -127,6 +133,17 @@
       <p id="buzzerPhoneStatus" class="buzzer-status">بانتظار الحكم يبدأ السؤال…</p>
     </section>
 
+    <section id="judgePhoneScreen" class="card" hidden>
+      <h2>🧑‍⚖️ تحكم الحكم</h2>
+      <p id="judgeStateTitle" class="buzzer-status"></p>
+      <p id="judgeStateMeta" class="muted"></p>
+      <p id="judgeStateQuestion" class="question"></p>
+      <div class="answer-box"><span>الإجابة (عندك بس يا حكم)</span><strong id="judgeStateAnswer"></strong></div>
+      <p id="judgeStateStatus" class="buzzer-order"></p>
+      <div id="judgeActionsList" class="judge-actions-list"></div>
+      <p id="judgePhoneHint" class="muted">متصل بالشاشة ✅</p>
+    </section>
+
     <section id="resultScreen" class="card" hidden>
       <h2 id="resultTitle"></h2>
       <p id="resultText" class="muted"></p>
@@ -138,8 +155,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-8"></script>
+  <script src="questions.js?v=20270101-9"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-8"></script>
+  <script src="script.js?v=20270101-9"></script>
 </body>
 </html>
