@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   color-scheme: dark;
   --bg: #07130d;
@@ -121,3 +122,11 @@ input {
   background: rgba(4, 18, 12, .96); color: var(--team-two);
   font-weight: 900; font-size: 19px; pointer-events: none;
 }
+.judge { flex-direction: column; align-items: stretch; width: min(560px, 100%); }
+.judge-title { margin: 0; font-weight: 900; }
+.judge-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.judge-row span { flex: 1 1 140px; font-weight: 900; font-size: 20px; }
+.judge button { opacity: .55; }
+.judge button.selected { opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
+#confirmJudgeBtn { opacity: 1; }
+#confirmJudgeBtn:disabled { opacity: .45; cursor: not-allowed; }
