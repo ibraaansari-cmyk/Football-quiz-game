@@ -263,7 +263,7 @@ function setupBuzzerQuestion(item) {
   const words = item.question.replace(/^جرس:\s*/, "").split(/\s+/).filter(Boolean);
   buzzer = {
     room, words, shown: 0, phase: "waiting",
-    lockedTeam: null, buzzedTeam: null, joined: new Set(), unlockTeam: null, unlockNonce: 0,
+    lockedTeam: null, buzzedTeam: null, joined: new Set(), unlockTeam: null, unlockNonce: 0, buzzLog: [],
     timer: null, client: null
   };
   document.querySelector("#buzzerPanel").hidden = false;
@@ -279,6 +279,7 @@ function setupBuzzerQuestion(item) {
   document.querySelector("#buzzerRoomCode").textContent = room;
   document.querySelector("#buzzerJoined").textContent = "بانتظار دخول الكابتنين…";
   setBuzzerStatus("");
+  document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
     `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}`;
   document.querySelector("#buzzerQr").src =
@@ -350,6 +351,8 @@ function startRevealing() {
   if (!buzzer) return;
   buzzer.phase = "revealing";
   buzzer.buzzedTeam = null;
+  buzzer.buzzLog = [];
+  document.querySelector("#buzzerOrder").textContent = "";
   document.querySelector("#buzzerJoin").hidden = true;
   document.querySelector("#buzzerManual").hidden = false;
   document.querySelector("#buzzerJudge").hidden = true;
@@ -365,13 +368,27 @@ function startRevealing() {
 }
 
 function handleBuzz(team) {
-  if (!buzzer || buzzer.phase !== "revealing") return;
+  if (!buzzer) return;
   if (team !== 0 && team !== 1) return;
   if (team === buzzer.lockedTeam) return;
+  const now = performance.now();
+  if (buzzer.phase === "buzzed") {
+    // ضغطة الفريق الثاني بعد الأول: نسجلها عشان الحكم يشوف الفرق
+    if (team !== buzzer.buzzedTeam && !buzzer.buzzLog.some((entry) => entry.team === team)) {
+      buzzer.buzzLog.push({ team, at: now });
+      const diffMs = Math.round(now - buzzer.buzzLog[0].at);
+      document.querySelector("#buzzerOrder").textContent =
+        `🥇 ${teams[buzzer.buzzedTeam].name} ضغط أول، و${teams[team].name} ضغط بعده بـ${diffMs} مللي ثانية.`;
+    }
+    return;
+  }
+  if (buzzer.phase !== "revealing") return;
   buzzer.phase = "buzzed";
   buzzer.buzzedTeam = team;
+  buzzer.buzzLog = [{ team, at: now }];
   if (buzzer.timer) { clearInterval(buzzer.timer); buzzer.timer = null; }
-  setBuzzerStatus(`🔔 ${teams[team].name} ضغط الجرس! يجاوب الحين.`);
+  setBuzzerStatus(`🔔 ${teams[team].name} ضغط أول! يجاوب الحين.`);
+  document.querySelector("#buzzerOrder").textContent = `🥇 ${teams[team].name} ضغط أول.`;
   document.querySelector("#buzzerJudge").hidden = false;
   document.querySelector("#buzzerNoWinnerBtn").hidden = true;
   publishBuzzerState();
