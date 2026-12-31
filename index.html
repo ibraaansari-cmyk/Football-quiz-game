@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-4">
+  <link rel="stylesheet" href="styles.css?v=20270101-5">
 </head>
 <body>
   <main class="app">
@@ -75,8 +75,30 @@
         <span>الإجابة</span>
         <strong id="answerText"></strong>
       </div>
+      <div id="buzzerPanel" class="buzzer-panel" hidden>
+        <div id="buzzerJoin">
+          <p class="buzzer-title">🔔 سؤال جرس: كابتن كل فريق يصوّر الباركود بتلفونه ويختار فريقه، وبعدها الحكم يضغط «ابدأ السؤال».</p>
+          <img id="buzzerQr" class="buzzer-qr" alt="باركود الجرس">
+          <p class="muted">رمز الغرفة: <strong id="buzzerRoomCode"></strong></p>
+          <p id="buzzerJoined" class="muted">بانتظار دخول الكابتنين…</p>
+          <button id="buzzerStartBtn" class="primary" type="button">ابدأ السؤال ▶️</button>
+        </div>
+        <p id="buzzerStatus" class="buzzer-status"></p>
+        <div id="buzzerManual" class="judge-row" hidden>
+          <span>جرس يدوي (إذا ما اشتغلت التلفونات):</span>
+          <button id="manualBuzz1Btn" class="secondary" type="button"></button>
+          <button id="manualBuzz2Btn" class="secondary" type="button"></button>
+        </div>
+        <div id="buzzerJudge" class="judge-row" hidden>
+          <button id="buzzerCorrectBtn" class="correct" type="button">جاوب صح ✅ ياخذ النقاط</button>
+          <button id="buzzerWrongBtn" class="wrong" type="button">جاوب خطأ ❌</button>
+        </div>
+        <button id="buzzerResumeBtn" class="primary" type="button" hidden>أكمل السؤال للفريق الثاني ▶️</button>
+        <button id="buzzerFinishBtn" class="primary" type="button" hidden>تأكيد النقاط والسؤال التالي</button>
+        <button id="buzzerNoWinnerBtn" class="secondary" type="button" hidden>إنهاء السؤال بدون نقاط</button>
+      </div>
       <p id="answerHint" class="muted">يجاوب الفريق صاحب الدور أول، وبعده الفريق الثاني. بعد ما يجاوب الفريقان، الحكم يضغط «إظهار الإجابة».</p>
-      <div class="actions">
+      <div class="actions" id="normalActions">
         <button id="showAnswerBtn" class="primary" type="button">إظهار الإجابة</button>
         <div id="judgeActions" class="judge" hidden>
           <p class="judge-title">من أخذ نقاط السؤال؟ الفريق الثاني ما يقدر يكرر إجابة الفريق الأول، وفريق واحد بس ياخذ النقاط:</p>
@@ -86,6 +108,17 @@
           <button id="confirmJudgeBtn" class="primary" type="button" disabled>تأكيد النقاط والسؤال التالي</button>
         </div>
       </div>
+    </section>
+
+    <section id="buzzerPhoneScreen" class="card" hidden>
+      <h2>🔔 جرس العابي</h2>
+      <p id="buzzerPhoneHint" class="muted">اختر فريقك أول:</p>
+      <div class="judge-row">
+        <button id="phoneTeam1Btn" class="primary" type="button"></button>
+        <button id="phoneTeam2Btn" class="primary" type="button"></button>
+      </div>
+      <button id="phoneBuzzBtn" class="phone-buzz" type="button" disabled>🔔</button>
+      <p id="buzzerPhoneStatus" class="buzzer-status">بانتظار الحكم يبدأ السؤال…</p>
     </section>
 
     <section id="resultScreen" class="card" hidden>
@@ -99,7 +132,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-4"></script>
-  <script src="script.js?v=20270101-4"></script>
+  <script src="questions.js?v=20270101-5"></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="script.js?v=20270101-5"></script>
 </body>
 </html>

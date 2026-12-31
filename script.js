@@ -165,6 +165,8 @@ function openQuestion(categoryIndex, rowIndex) {
   document.querySelector("#team2WinsBtn").textContent = `${teams[1].name} جاوب صح ✅`;
   renderJudgeWinner();
   showScreen("question");
+  if (category.id === "buzzer") setupBuzzerQuestion(item);
+  else teardownBuzzer();
 }
 
 function renderJudgeWinner() {
@@ -187,6 +189,7 @@ function markWinner(teamIndex) {
 
 function judgeAnswer() {
   if (!activeCell || judgeWinner === undefined) return;
+  teardownBuzzer();
   document.querySelector("#videoFrame").removeAttribute("src");
   document.querySelector("#videoWrap").hidden = true;
   if (judgeWinner !== null) teams[judgeWinner].score += activeCell.item.points;
@@ -232,3 +235,247 @@ document.querySelector("#noWinnerBtn").addEventListener("click", () => markWinne
 document.querySelector("#confirmJudgeBtn").addEventListener("click", judgeAnswer);
 document.querySelector("#finishBtn").addEventListener("click", showResult);
 document.querySelector("#restartBtn").addEventListener("click", () => showScreen("setup"));
+
+// ---------- فئة الجرس: باركود + جرس على تلفونات الكابتنين ----------
+const BUZZER_BROKER = "wss://broker.emqx.io:8084/mqtt";
+let buzzer = null;
+
+function buzzerTopic(room, kind) {
+  return `alabi-buzzer-v1/${room}/${kind}`;
+}
+
+function publishBuzzerState() {
+  if (!buzzer || !buzzer.client || !buzzer.client.connected) return;
+  buzzer.client.publish(
+    buzzerTopic(buzzer.room, "state"),
+    JSON.stringify({ phase: buzzer.phase, lockedTeam: buzzer.lockedTeam, buzzedTeam: buzzer.buzzedTeam }),
+    { retain: true }
+  );
+}
+
+function setBuzzerStatus(text) {
+  document.querySelector("#buzzerStatus").textContent = text;
+}
+
+function setupBuzzerQuestion(item) {
+  teardownBuzzer();
+  const room = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const words = item.question.replace(/^جرس:\s*/, "").split(/\s+/).filter(Boolean);
+  buzzer = {
+    room, words, shown: 0, phase: "waiting",
+    lockedTeam: null, buzzedTeam: null, joined: new Set(),
+    timer: null, client: null
+  };
+  document.querySelector("#buzzerPanel").hidden = false;
+  document.querySelector("#normalActions").hidden = true;
+  document.querySelector("#answerHint").hidden = true;
+  document.querySelector("#buzzerJoin").hidden = false;
+  document.querySelector("#buzzerManual").hidden = true;
+  document.querySelector("#buzzerJudge").hidden = true;
+  document.querySelector("#buzzerResumeBtn").hidden = true;
+  document.querySelector("#buzzerFinishBtn").hidden = true;
+  document.querySelector("#buzzerNoWinnerBtn").hidden = true;
+  document.querySelector("#questionText").textContent = "🔔 استعدوا… السؤال بيظهر كلمة كلمة بعد ما الحكم يبدأ.";
+  document.querySelector("#buzzerRoomCode").textContent = room;
+  document.querySelector("#buzzerJoined").textContent = "بانتظار دخول الكابتنين…";
+  setBuzzerStatus("");
+  const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}`;
+  document.querySelector("#buzzerQr").src =
+    `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
+  document.querySelector("#manualBuzz1Btn").textContent = `🔔 ${teams[0].name}`;
+  document.querySelector("#manualBuzz2Btn").textContent = `🔔 ${teams[1].name}`;
+
+  if (typeof mqtt === "undefined") {
+    document.querySelector("#buzzerJoined").textContent = "تعذر تحميل خدمة الجرس، استخدموا الجرس اليدوي تحت.";
+    return;
+  }
+  const client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
+  buzzer.client = client;
+  client.on("connect", () => {
+    client.subscribe([buzzerTopic(room, "buzz"), buzzerTopic(room, "join")]);
+    publishBuzzerState();
+  });
+  client.on("message", (topic, payload) => {
+    if (!buzzer || buzzer.client !== client) return;
+    let data;
+    try { data = JSON.parse(payload.toString()); } catch { return; }
+    if (topic.endsWith("/join") && (data.team === 0 || data.team === 1)) {
+      buzzer.joined.add(data.team);
+      const names = [...buzzer.joined].map((i) => teams[i].name).join(" و");
+      document.querySelector("#buzzerJoined").textContent =
+        buzzer.joined.size >= 2 ? `دخل الكابتنان: ${names} ✅ الحكم يقدر يبدأ.` : `دخل: ${names}… بانتظار الكابتن الثاني.`;
+    }
+    if (topic.endsWith("/buzz")) handleBuzz(data.team);
+  });
+  client.on("error", () => {
+    document.querySelector("#buzzerJoined").textContent = "مشكلة اتصال بخدمة الجرس، تقدرون تستخدمون الجرس اليدوي تحت.";
+  });
+}
+
+function teardownBuzzer() {
+  if (!buzzer) {
+    const panel = document.querySelector("#buzzerPanel");
+    if (panel) panel.hidden = true;
+    const normal = document.querySelector("#normalActions");
+    if (normal) normal.hidden = false;
+    return;
+  }
+  if (buzzer.timer) clearInterval(buzzer.timer);
+  if (buzzer.client) {
+    buzzer.phase = "done";
+    publishBuzzerState();
+    buzzer.client.end(true);
+  }
+  buzzer = null;
+  document.querySelector("#buzzerPanel").hidden = true;
+  document.querySelector("#normalActions").hidden = false;
+}
+
+function revealNextWord() {
+  if (!buzzer) return;
+  if (buzzer.shown < buzzer.words.length) buzzer.shown += 1;
+  document.querySelector("#questionText").textContent = buzzer.words.slice(0, buzzer.shown).join(" ");
+  if (buzzer.shown >= buzzer.words.length) {
+    clearInterval(buzzer.timer);
+    buzzer.timer = null;
+    setBuzzerStatus("اكتمل السؤال! اللي يعرف الإجابة يضغط الجرس 🔔");
+    document.querySelector("#buzzerNoWinnerBtn").hidden = false;
+  }
+}
+
+function startRevealing() {
+  if (!buzzer) return;
+  buzzer.phase = "revealing";
+  buzzer.buzzedTeam = null;
+  document.querySelector("#buzzerJoin").hidden = true;
+  document.querySelector("#buzzerManual").hidden = false;
+  document.querySelector("#buzzerJudge").hidden = true;
+  document.querySelector("#buzzerResumeBtn").hidden = true;
+  setBuzzerStatus(buzzer.lockedTeam === null
+    ? "السؤال يمشي… اللي يعرف يضغط الجرس 🔔"
+    : `يكمل السؤال لـ${teams[1 - buzzer.lockedTeam].name} بس 🔔`);
+  publishBuzzerState();
+  revealNextWord();
+  if (buzzer.shown < buzzer.words.length) {
+    buzzer.timer = setInterval(revealNextWord, 700);
+  }
+}
+
+function handleBuzz(team) {
+  if (!buzzer || buzzer.phase !== "revealing") return;
+  if (team !== 0 && team !== 1) return;
+  if (team === buzzer.lockedTeam) return;
+  buzzer.phase = "buzzed";
+  buzzer.buzzedTeam = team;
+  if (buzzer.timer) { clearInterval(buzzer.timer); buzzer.timer = null; }
+  setBuzzerStatus(`🔔 ${teams[team].name} ضغط الجرس! يجاوب الحين.`);
+  document.querySelector("#buzzerJudge").hidden = false;
+  document.querySelector("#buzzerNoWinnerBtn").hidden = true;
+  publishBuzzerState();
+  try { navigator.vibrate && navigator.vibrate(200); } catch {}
+}
+
+function buzzerJudged(isCorrect) {
+  if (!buzzer || buzzer.phase !== "buzzed") return;
+  const team = buzzer.buzzedTeam;
+  document.querySelector("#buzzerJudge").hidden = true;
+  if (isCorrect) {
+    judgeWinner = team;
+    buzzer.phase = "done";
+    setBuzzerStatus(`✅ ${teams[team].name} جاوب صح وياخذ ${activeCell.item.points} نقطة!`);
+    document.querySelector("#answerBox").hidden = false;
+    document.querySelector("#buzzerFinishBtn").hidden = false;
+    publishBuzzerState();
+    return;
+  }
+  if (buzzer.lockedTeam === null) {
+    buzzer.lockedTeam = team;
+    buzzer.phase = "waiting-resume";
+    setBuzzerStatus(`❌ ${teams[team].name} جاوب خطأ، ما ياخذ النقاط. السؤال بيكمل لـ${teams[1 - team].name}.`);
+    document.querySelector("#buzzerResumeBtn").hidden = false;
+    publishBuzzerState();
+    return;
+  }
+  judgeWinner = null;
+  buzzer.phase = "done";
+  setBuzzerStatus("❌ الإجابتان خطأ، ولا فريق ياخذ نقاط السؤال.");
+  document.querySelector("#answerBox").hidden = false;
+  document.querySelector("#buzzerFinishBtn").hidden = false;
+  publishBuzzerState();
+}
+
+document.querySelector("#buzzerStartBtn").addEventListener("click", startRevealing);
+document.querySelector("#buzzerResumeBtn").addEventListener("click", startRevealing);
+document.querySelector("#manualBuzz1Btn").addEventListener("click", () => handleBuzz(0));
+document.querySelector("#manualBuzz2Btn").addEventListener("click", () => handleBuzz(1));
+document.querySelector("#buzzerCorrectBtn").addEventListener("click", () => buzzerJudged(true));
+document.querySelector("#buzzerWrongBtn").addEventListener("click", () => buzzerJudged(false));
+document.querySelector("#buzzerFinishBtn").addEventListener("click", judgeAnswer);
+document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
+  if (!buzzer) return;
+  judgeWinner = null;
+  buzzer.phase = "done";
+  setBuzzerStatus("انتهى السؤال بدون نقاط.");
+  document.querySelector("#answerBox").hidden = false;
+  document.querySelector("#buzzerNoWinnerBtn").hidden = true;
+  document.querySelector("#buzzerFinishBtn").hidden = false;
+  publishBuzzerState();
+});
+
+// ---------- صفحة الجرس على تلفون الكابتن ----------
+(function initBuzzerPhone() {
+  const params = new URLSearchParams(location.search);
+  const room = params.get("buzzer");
+  if (!room) return;
+  const names = [params.get("t1") || "الفريق الأول", params.get("t2") || "الفريق الثاني"];
+  Object.values(screens).forEach((el) => { el.hidden = true; });
+  document.querySelector("#buzzerPhoneScreen").hidden = false;
+  const teamBtns = [document.querySelector("#phoneTeam1Btn"), document.querySelector("#phoneTeam2Btn")];
+  const buzzBtn = document.querySelector("#phoneBuzzBtn");
+  const status = document.querySelector("#buzzerPhoneStatus");
+  teamBtns[0].textContent = names[0];
+  teamBtns[1].textContent = names[1];
+  let myTeam = null;
+  let client = null;
+  let state = { phase: "waiting", lockedTeam: null, buzzedTeam: null };
+
+  function renderPhone() {
+    const canBuzz = myTeam !== null && state.phase === "revealing" && state.lockedTeam !== myTeam;
+    buzzBtn.disabled = !canBuzz;
+    if (myTeam === null) status.textContent = "اختر فريقك أول 👆";
+    else if (state.phase === "waiting" || state.phase === "waiting-resume") status.textContent = "بانتظار الحكم يبدأ السؤال…";
+    else if (state.phase === "revealing" && state.lockedTeam === myTeam) status.textContent = "أنت جاوبت خطأ، السؤال الحين للفريق الثاني.";
+    else if (state.phase === "revealing") status.textContent = "السؤال يمشي على الشاشة… إذا عرفت الإجابة اضغط الجرس! 🔔";
+    else if (state.phase === "buzzed") status.textContent = state.buzzedTeam === myTeam ? "أنت ضغطت الجرس أول! جاوب الحين 🎤" : `${names[state.buzzedTeam]} ضغط الجرس قبلك.`;
+    else if (state.phase === "done") status.textContent = "خلص السؤال ✅";
+  }
+
+  if (typeof mqtt !== "undefined") {
+    client = mqtt.connect(BUZZER_BROKER, { connectTimeout: 8000, reconnectPeriod: 3000 });
+    client.on("connect", () => client.subscribe(buzzerTopic(room, "state")));
+    client.on("message", (topic, payload) => {
+      try { state = JSON.parse(payload.toString()); } catch { return; }
+      renderPhone();
+    });
+  } else {
+    status.textContent = "تعذر تحميل خدمة الجرس، حدّث الصفحة.";
+  }
+
+  teamBtns.forEach((btn, team) => btn.addEventListener("click", () => {
+    myTeam = team;
+    teamBtns.forEach((b, i) => b.classList.toggle("selected", i === team));
+    document.querySelector("#buzzerPhoneHint").textContent = `أنت كابتن ${names[team]} 🔔`;
+    if (client) client.publish(buzzerTopic(room, "join"), JSON.stringify({ team }));
+    renderPhone();
+  }));
+
+  buzzBtn.addEventListener("click", () => {
+    if (myTeam === null || !client) return;
+    client.publish(buzzerTopic(room, "buzz"), JSON.stringify({ team: myTeam, at: Date.now() }));
+    buzzBtn.disabled = true;
+    try { navigator.vibrate && navigator.vibrate(150); } catch {}
+  });
+
+  renderPhone();
+})();
