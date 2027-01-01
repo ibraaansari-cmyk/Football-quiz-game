@@ -447,7 +447,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-23`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-24`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -723,7 +723,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-23`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-24`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
