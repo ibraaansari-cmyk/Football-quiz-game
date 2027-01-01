@@ -9,6 +9,7 @@ const CATEGORIES = [
     "icon": "🔨",
     "id": "auction",
     "name": "مزاد",
+    "img": "https://www.pngmart.com/files/15/Auction-Hammer-Transparent-PNG.png",
     "questions": [
       {
         "question": "مزاد: كم ناديًا تقدر تذكر من الأندية التي لم تهبط أبدًا من الدوري الإنجليزي الممتاز منذ انطلاقه عام 1992؟",
@@ -46,6 +47,7 @@ const CATEGORIES = [
     "icon": "🔔",
     "id": "buzzer",
     "name": "جرس",
+    "img": "https://pngimg.com/uploads/bell/bell_PNG53455.png",
     "questions": [
       {
         "question": "جرس: من صنع هدف فينيسيوس جونيور في نهائي دوري أبطال أوروبا 2022 ضد ليفربول؟",
@@ -91,6 +93,7 @@ const CATEGORIES = [
     "icon": "🇮🇹",
     "id": "italian-league",
     "name": "دوري إيطالي",
+    "img": "https://crystalpng.com/wp-content/uploads/2026/05/Serie-A-Logo-PNG-600x600.png",
     "questions": [
       {
         "question": "من سجّل هدف تعادل نابولي ضد أودينيزي عام 2023 الذي حسم لقب الدوري الإيطالي رسميًا؟",
@@ -134,6 +137,7 @@ const CATEGORIES = [
     "icon": "🏆",
     "id": "world-cup",
     "name": "كأس العالم",
+    "img": "https://shouldiwatchsports.com/static/img/sports/logo_FIFA%20World%20Cup.png",
     "questions": [
       {
         "question": "من صنع هدف فوز ألمانيا على الأرجنتين في نهائي كأس العالم 2014؟",
@@ -179,6 +183,7 @@ const CATEGORIES = [
     "icon": "🇪🇺",
     "id": "euros",
     "name": "اليورو",
+    "img": "https://i.pinimg.com/originals/7d/a3/ae/7da3ae511b3c2312953b60bd3e26340a.png",
     "questions": [
       {
         "question": "من كان حارس مرمى منتخب البرتغال الأساسي في نهائي يورو 2016 ضد فرنسا؟",
@@ -228,6 +233,7 @@ const CATEGORIES = [
     "icon": "🇪🇸",
     "id": "spanish-league",
     "name": "دوري إسباني",
+    "img": "https://img.sporekrani.com/leagues/mSf4z0sUCs2qkntqYzKnJwrsx9juxCSnIkQuvark.png",
     "questions": [
       {
         "question": "من سجل هدف تعادل أتلتيكو مدريد برأسه ضد برشلونة في كامب نو في الجولة الأخيرة من موسم 2013-2014، ليحسم أتلتيكو لقب الدوري؟",
@@ -275,6 +281,7 @@ const CATEGORIES = [
     "icon": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     "id": "english-football",
     "name": "كرة قدم إنجليزية",
+    "img": "https://images.seeklogo.com/logo-png/48/1/premier-league-logo-png_seeklogo-481554.png",
     "questions": [
       {
         "question": "من سجل برأسه هدف فوز ويغان أتلتيك على مانشستر سيتي في نهائي كأس الاتحاد الإنجليزي عام 2013؟",
@@ -322,6 +329,7 @@ const CATEGORIES = [
     "icon": "🎭",
     "id": "who-am-i",
     "name": "من أنا",
+    "img": "https://static.vecteezy.com/system/resources/thumbnails/082/485/566/small/silhouette-of-a-person-s-head-with-a-question-mark-in-place-of-the-face-silhouette-illustration-anonymous-uncertainty-identity-question-confusion-searching-guessing-pic-png.png",
     "questions": [
       {
         "question": "أنا لاعب وسط أرجنتيني، فزت بدوري أبطال أوروبا مع ريال مدريد عامي 1998 و2000، واشتهرت بلقطة كعب شهيرة ضد مانشستر يونايتد في أولد ترافورد. من أنا؟",
@@ -369,6 +377,7 @@ const CATEGORIES = [
     "icon": "⭐",
     "id": "champions-league",
     "name": "دوري أبطال",
+    "img": "https://1000logos.net/wp-content/uploads/2022/01/UEFA-Champions-League-logo.png",
     "questions": [
       {
         "question": "من صنع من ركلة ركنية هدف كريستيانو رونالدو برأسه لريال مدريد ضد مانشستر يونايتد في ذهاب دور الـ16 عام 2013؟",
@@ -418,6 +427,7 @@ const CATEGORIES = [
     "icon": "🛤️",
     "id": "player-career",
     "name": "مسيرة لاعب",
+    "img": "https://cdn.explorechannels.com/en/602/6026/transfermarkt.png",
     "questions": [
       {
         "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
@@ -755,6 +765,7 @@ const CATEGORIES = [
     "icon": "🔢",
     "id": "player-number",
     "name": "رقم لاعب",
+    "img": "https://images.fineartamerica.com/images/artworkimages/medium/3/vibrant-soccer-jersey-no-10-joanna-redesiuk-transparent.png",
     "questions": [
       {
         "question": "ما رقم القميص الذي ارتداه رونالدو «الظاهرة» في موسمه الأول مع ريال مدريد 2002-2003، قبل أن يأخذ الرقم 9؟",
@@ -804,6 +815,7 @@ const CATEGORIES = [
     "icon": "🇩🇪",
     "id": "german-league",
     "name": "دوري ألماني",
+    "img": "https://logospng.org/download/bundesliga/logo-bundesliga-2048.png",
     "questions": [
       {
         "question": "من اللاعب الذي صنع هدف فوز بايرن ميونخ في نهائي دوري أبطال أوروبا 2013 ضد بوروسيا دورتموند بتمريرة بالكعب؟",
@@ -849,6 +861,7 @@ const CATEGORIES = [
     "icon": "👑",
     "id": "legends",
     "name": "أساطير",
+    "img": "https://pngimg.com/uploads/golden_cup/golden_cup_PNG14571.png",
     "questions": [
       {
         "question": "من اللاعب الذي سجّل 13 هدفًا في نسخة واحدة من كأس العالم، وهو رقم قياسي لم يُكسر منذ عام 1958؟",
@@ -898,6 +911,7 @@ const CATEGORIES = [
     "icon": "📋",
     "id": "lineup",
     "name": "التشكيلة",
+    "img": "https://static.vecteezy.com/system/resources/thumbnails/080/770/908/small/3d-football-formation-tactical-coaching-board-icon-png.png",
     "questions": [
       {
         "answer": "فابيان بارتيز",
@@ -1377,6 +1391,7 @@ const CATEGORIES = [
     "icon": "🧠",
     "id": "managers",
     "name": "مدربين",
+    "img": "https://cdn3d.iconscout.com/3d/premium/thumb/sifflet-de-lentraineur-3d-icon-png-download-15143672.png",
     "questions": [
       {
         "answer": "إيميه جاكيه",
@@ -1424,6 +1439,7 @@ const CATEGORIES = [
     "icon": "💸",
     "id": "transfer-market",
     "name": "سوق انتقالات",
+    "img": "https://purepng.com/public/uploads/medium/purepng.com-money-bagobjectsmoney-bagmoney-cash-dollar-object-gold-currency-6315223256951zedn.png",
     "questions": [
       {
         "answer": "فولفسبورغ",
@@ -1463,6 +1479,7 @@ const CATEGORIES = [
     "icon": "🔢",
     "id": "match-score",
     "name": "نتيجة مباراة",
+    "img": "https://i.pinimg.com/originals/80/ea/82/80ea8223c8ba3a4dfc56a109aed108b2.jpg",
     "questions": [
       {
         "answer": "فوز اليونان 1-0",
@@ -1500,6 +1517,7 @@ const CATEGORIES = [
     "icon": "✔️",
     "id": "true-or-false",
     "name": "صح أو خطأ",
+    "img": "https://static.vecteezy.com/system/resources/thumbnails/017/197/456/small/red-and-green-check-marks-isolated-on-transparent-free-png.png",
     "questions": [
       {
         "answer": "صح",

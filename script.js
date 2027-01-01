@@ -26,6 +26,11 @@ function showScreen(name) {
   });
 }
 
+function categoryVisual(category, className) {
+  if (!category.img) return `<span aria-hidden="true">${category.icon}</span>`;
+  return `<img class="${className}" src="${category.img}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=&quot;true&quot;>${category.icon}</span>'">`;
+}
+
 function categoryById(id) {
   return CATEGORIES.find((category) => category.id === id);
 }
@@ -72,7 +77,7 @@ function renderPickScreen() {
     button.type = "button";
     button.className = `category-choice${isSelected ? " selected" : ""}${isTaken ? " taken" : ""}`;
     button.disabled = isTaken;
-    button.innerHTML = `<span aria-hidden="true">${category.icon}</span>${category.name}`;
+    button.innerHTML = `${categoryVisual(category, "category-img")}<span class="category-name">${category.name}</span>`;
     button.setAttribute("aria-pressed", String(isSelected));
     button.addEventListener("click", () => toggleCategory(category.id));
     container.append(button);
@@ -120,7 +125,7 @@ function renderBoard() {
   boardCategories.forEach((category) => {
     const header = document.createElement("div");
     header.className = `board-header owner-${category.ownerIndex === 0 ? "one" : "two"}`;
-    header.innerHTML = `<span>${category.icon} ${category.name}</span><small>فئة ${teams[category.ownerIndex].name}</small>`;
+    header.innerHTML = `${categoryVisual(category, "board-img")}<span>${category.name}</span><small>فئة ${teams[category.ownerIndex].name}</small>`;
     board.append(header);
   });
 
@@ -513,7 +518,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-31`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-32`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -789,7 +794,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-31`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-32`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
