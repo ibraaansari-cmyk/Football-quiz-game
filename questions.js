@@ -11407,5 +11407,301 @@ const CATEGORIES = [
         "answer": "خطأ: فاز لاودروب بكأس أوروبا مع برشلونة عام 1992، لا مع يوفنتوس"
       }
     ]
+  },
+  {
+    "icon": "🛡️",
+    "id": "club-logos",
+    "name": "شعارات أندية",
+    "img": "https://freepnglogo.com/images/all_img/1732594212_real-madrid-logo-transparent-png.png?w=186",
+    "questions": [
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ريال مدريد",
+        "logoImg": "https://freepnglogo.com/images/all_img/1732594212_real-madrid-logo-transparent-png.png?w=186"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "برشلونة",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/500px-FC_Barcelona_%28crest%29.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "مانشستر يونايتد",
+        "logoImg": "https://freepngimg.com/thumb/manchester_united/44951-manchester-united-logo.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ليفربول",
+        "logoImg": "https://www.pikpng.com/pngl/b/510-5103864_logo-liverpool-fc-vector-liverpool-logo-clipart.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بايرن ميونخ",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg/500px-FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "باريس سان جيرمان",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/500px-Paris_Saint-Germain_F.C..svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "يوفنتوس",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/500px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ميلان",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/500px-Logo_of_AC_Milan.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "إنتر ميلان",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/FC_Internazionale_Milano_2021.svg/500px-FC_Internazionale_Milano_2021.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أرسنال",
+        "logoImg": "https://static.vecteezy.com/system/resources/previews/066/118/595/non_2x/arsenal-fc-logo-transparent-background-football-club-icon-digital-download-free-png.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "تشيلسي",
+        "logoImg": "https://sagfutbol.com/images/clubs/inglaterra/chelsea.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "مانشستر سيتي",
+        "logoImg": "https://static.vecteezy.com/system/resources/previews/066/118/641/non_2x/manchester-city-fc-badge-logo-transparent-background-football-club-icon-digital-download-free-png.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بوروسيا دورتموند",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Borussia_Dortmund_logo.svg/500px-Borussia_Dortmund_logo.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أتلتيكو مدريد",
+        "logoImg": "https://www.pngitem.com/pimgs/m/192-1927886_atletico-madrid-hd-logo-png-logo-atletico-madrid.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أياكس",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Logo_AFC_Ajax_%281928-1991%2C_2025-%29.png/500px-Logo_AFC_Ajax_%281928-1991%2C_2025-%29.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بورتو",
+        "logoImg": "https://www.vhv.rs/dpng/d/567-5674342_fc-porto-logo-png-transparent-png.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بنفيكا",
+        "logoImg": "https://www.clipartmax.com/png/full/182-1829085_benfica-fc-logo-vector-free-download-s-l-benfica.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "سلتيك",
+        "logoImg": "https://imgs.fubo.tv/s/gracenote/assets/GNLZZGG00338WHH.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "رينجرز",
+        "logoImg": "https://www.seekpng.com/png/detail/178-1781607_rangers-fc-logo-png.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "نابولي",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/SSC_Napoli_2025_%28white_and_azure%29.svg/500px-SSC_Napoli_2025_%28white_and_azure%29.svg.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "روما",
+        "logoImg": "https://ball1stic.com/cdn/shop/collections/roma_logo_max_fit_transparent.png?v=1751671657&width=1500"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "توتنهام هوتسبير",
+        "logoImg": "https://flyclipart.com/thumb2/tottenham-hotspur-soccer-football-tottenham-350555.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "نيوكاسل يونايتد",
+        "logoImg": "https://e7.pngegg.com/pngimages/646/30/png-clipart-new-castle-united-logo-newcastle-united-logo-icons-logos-emojis-football.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "وست هام يونايتد",
+        "logoImg": "https://cdn.freebiesupply.com/logos/thumbs/2x/west-ham-united-fc-1-logo.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "إشبيلية",
+        "logoImg": "https://footballday.dk/wp-content/uploads/2026/01/sevilla-fc-seeklogo.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "فالنسيا",
+        "logoImg": "https://www.pngitem.com/pimgs/m/26-269858_valencia-cf-logo-png-transparent-png.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "باير ليفركوزن",
+        "logoImg": "https://e7.pngegg.com/pngimages/411/413/png-clipart-bayer-04-leverkusen-dream-league-soccer-bundesliga-uefa-champions-league-football-text-sport.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "لايبزيغ",
+        "logoImg": "https://cdn.freebiesupply.com/logos/thumbs/2x/red-bull-leipzig-logo.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "مارسيليا",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Olympique_de_Marseille_2026_logo.svg/500px-Olympique_de_Marseille_2026_logo.svg.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ليون",
+        "logoImg": "https://match-worn-shirt-storyblok.imgix.net/1080x1350/8b2b09ed5c/olympique-lyonnais.png?auto=format%2Ccompress&h=1000&fit=crop"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "آيندهوفن",
+        "logoImg": "https://www.rscommunications.nl/wp-content/uploads/2026/09/PSV-logo.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "سبورتينغ لشبونة",
+        "logoImg": "https://image.pngaaa.com/96/3694096-middle.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "نوتنغهام فورست",
+        "logoImg": "https://spng.pngfind.com/pngs/s/221-2212758_nottingham-forest-ndash-wikipedia-nottingham-forest-logo-png.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أستون فيلا",
+        "logoImg": "https://static.betbrain.com/s-images/participants/enetpulse/logos/10252_LOGO_SVG.svg"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "إيفرتون",
+        "logoImg": "https://tudosobrepaulista.com.br/wp-content/uploads/tsp-escudos/mundo-everton-football-club.png?v=1796180607"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ليدز يونايتد",
+        "logoImg": "https://image.pngaaa.com/655/2044655-middle.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "غلطة سراي",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Galatasaray_S.K._Logo_2026_5-stars.svg/500px-Galatasaray_S.K._Logo_2026_5-stars.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "فنربخشة",
+        "logoImg": "https://www.freepnglogos.com/uploads/fenerbahce-logo-png/fenerbahce-amblemi-png-4.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بشكتاش",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/BesiktasJK-Logo.svg/500px-BesiktasJK-Logo.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أولمبياكوس",
+        "logoImg": "https://www.ogol.com.br/img/logos/equipas/136_imgbank_1687267606.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "باناثينايكوس",
+        "logoImg": "https://logopngsvg.com/download/98709/png/"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "كلوب بروج",
+        "logoImg": "https://footbar.com/cdn/shop/t/52/assets/club-logo-club-brugge.png?v=26784962193801835861794586578"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أندرلخت",
+        "logoImg": "https://images.seeklogo.com/logo-png/21/1/rsc-anderlecht-logo-png_seeklogo-218346.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "فينورد",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Feyenoord_logo_since_2024.svg/500px-Feyenoord_logo_since_2024.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "شالكه",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/FC_Schalke_04_Logo.svg/500px-FC_Schalke_04_Logo.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "هامبورغ",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Hamburger_SV_logo.svg/500px-Hamburger_SV_logo.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "أتلتيك بيلباو",
+        "logoImg": "https://e7.pngegg.com/pngimages/604/236/png-clipart-athletic-bilbao-dream-league-soccer-copa-del-rey-real-madrid-c-f-athletic-bilbao-emblem-sport.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ريال سوسيداد",
+        "logoImg": "https://www.pngplay.com/wp-content/uploads/13/Real-Sociedad-Transparent-PNG.png"
+      }
+    ]
   }
 ];
