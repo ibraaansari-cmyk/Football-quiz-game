@@ -93,6 +93,18 @@ function toggleCategory(id) {
   renderPickScreen();
 }
 
+// بنك الأسئلة أكبر من أسئلة اللعبة الوحدة: نختار عشوائيًا سؤالين من كل مستوى
+// في كل لعبة، فتتغير الأسئلة من مرة لمرة.
+function pickQuestions(category) {
+  const picked = [];
+  for (const points of [200, 400, 600]) {
+    const pool = category.questions.filter((q) => q.points === points);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    picked.push(...shuffled.slice(0, 2));
+  }
+  return picked.sort((a, b) => a.points - b.points);
+}
+
 function confirmPick() {
   teams[pickingTeamIndex].categoryIds = [...selectedCategoryIds];
   selectedCategoryIds = [];
@@ -104,7 +116,7 @@ function confirmPick() {
   }
 
   boardCategories = teams.flatMap((team, ownerIndex) =>
-    team.categoryIds.map((id) => ({ ...categoryById(id), ownerIndex }))
+    team.categoryIds.map((id) => { const cat = categoryById(id); return { ...cat, questions: pickQuestions(cat), ownerIndex }; })
   );
   renderBoard();
   showScreen("board");
@@ -518,7 +530,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-32`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-33`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -794,7 +806,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-32`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-33`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
