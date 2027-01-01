@@ -193,6 +193,14 @@ function openQuestion(categoryIndex, rowIndex) {
   const videoWrap = document.querySelector("#videoWrap");
   const videoFrame = document.querySelector("#videoFrame");
   videoWrap.classList.remove("revealed");
+  const careerPanel = document.querySelector("#careerPanel");
+  if (item.career) {
+    document.querySelector("#careerTable").innerHTML = item.career.map((row) =>
+      `<div class="career-row"><span class="career-season">${row.season}</span><span class="career-club">${row.from}</span><span class="career-arrow">⬅</span><span class="career-club">${row.to}</span><span class="career-fee">${row.fee}</span></div>`).join("");
+    careerPanel.hidden = false;
+  } else {
+    careerPanel.hidden = true;
+  }
   const lineupPanel = document.querySelector("#lineupPanel");
   if (item.lineup) {
     document.querySelector("#lineupTitle").textContent = item.lineupTitle || "التشكيلة";
@@ -505,7 +513,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-30`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-31`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -781,7 +789,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-30`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-31`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");

@@ -221,3 +221,18 @@ body.judge-connected #auctionControls { display: none !important; }
 /* قميص من الخلف لفئة رقم لاعب */
 .jersey-wrap { display: block; }
 .jersey-wrap svg { width: min(320px, 76vw); height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.18)); }
+
+/* مسيرة لاعب بأسلوب Transfermarkt */
+.career-panel { width: min(820px, 100%); margin: 18px auto 6px; border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; text-align: right; background: #fff; }
+.career-head { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: #00193f; color: #fff; padding: 12px 16px; font-weight: 900; direction: ltr; }
+.career-head small { color: #9fd8ff; font-weight: 800; }
+.career-row { display: grid; grid-template-columns: 74px 1fr 28px 1fr 118px; gap: 8px; align-items: center;
+  padding: 11px 14px; border-top: 1px solid #e5edf5; font-size: 17px; }
+.career-row:nth-child(even) { background: #f2f7fc; }
+.career-season { font-weight: 900; color: #00193f; direction: ltr; text-align: center; }
+.career-club { font-weight: 800; }
+.career-arrow { text-align: center; color: #16a34a; font-weight: 950; }
+.career-fee { text-align: left; font-weight: 900; color: #00193f; direction: ltr; }
+@media (max-width: 640px) { .career-row { grid-template-columns: 54px 1fr 20px 1fr 82px; font-size: 14px; padding: 9px 8px; } }

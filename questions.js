@@ -420,46 +420,334 @@ const CATEGORIES = [
     "name": "مسيرة لاعب",
     "questions": [
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: ألباسيتي، ليفانتي، ريال مدريد، باريس سان جيرمان، نوتينغهام فورست، ثم نيولز أولد بويز. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "كيلور نافاس",
         "points": 200,
         "playerName": "كيلور نافاس",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Keylor_Navas_2018_%28cropped%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Keylor_Navas_2018_%28cropped%29.jpg",
+        "career": [
+          {
+            "fee": "انتقال حر",
+            "from": "سابريسا",
+            "season": "10/11",
+            "to": "ألباسيتي"
+          },
+          {
+            "fee": "إعارة (€150k)",
+            "from": "ألباسيتي",
+            "season": "11/12",
+            "to": "ليفانتي"
+          },
+          {
+            "fee": "نهاية إعارة",
+            "from": "ليفانتي",
+            "season": "12/13",
+            "to": "ألباسيتي"
+          },
+          {
+            "fee": "€150k",
+            "from": "ألباسيتي",
+            "season": "12/13",
+            "to": "ليفانتي"
+          },
+          {
+            "fee": "€10.00m",
+            "from": "ليفانتي",
+            "season": "14/15",
+            "to": "ريال مدريد"
+          },
+          {
+            "fee": "€15.00m",
+            "from": "ريال مدريد",
+            "season": "19/20",
+            "to": "باريس سان جيرمان"
+          },
+          {
+            "fee": "إعارة",
+            "from": "باريس سان جيرمان",
+            "season": "22/23",
+            "to": "نوتنغهام فورست"
+          },
+          {
+            "fee": "نهاية إعارة",
+            "from": "نوتنغهام فورست",
+            "season": "22/23",
+            "to": "باريس سان جيرمان"
+          },
+          {
+            "fee": "-",
+            "from": "باريس سان جيرمان",
+            "season": "24/25",
+            "to": "بدون نادٍ"
+          },
+          {
+            "fee": "-",
+            "from": "بدون نادٍ",
+            "season": "24/25",
+            "to": "نيولز أولد بويز"
+          },
+          {
+            "fee": "€1.63m",
+            "from": "نيولز أولد بويز",
+            "season": "25/26",
+            "to": "بوماس أونام"
+          }
+        ]
       },
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: ناسيونال، غرونينغن، أياكس، ليفربول، برشلونة، أتلتيكو مدريد، ثم غريميو. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "لويس سواريز",
         "points": 200,
         "playerName": "لويس سواريز",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Luis_Su%C3%A1rez_2026_%28cropped%29.jpg/500px-Luis_Su%C3%A1rez_2026_%28cropped%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Luis_Su%C3%A1rez_2026_%28cropped%29.jpg/500px-Luis_Su%C3%A1rez_2026_%28cropped%29.jpg",
+        "career": [
+          {
+            "fee": "€800k",
+            "from": "ناسيونال",
+            "season": "06/07",
+            "to": "غرونينغن"
+          },
+          {
+            "fee": "€7.50m",
+            "from": "غرونينغن",
+            "season": "07/08",
+            "to": "أياكس"
+          },
+          {
+            "fee": "€26.50m",
+            "from": "أياكس",
+            "season": "10/11",
+            "to": "ليفربول"
+          },
+          {
+            "fee": "€81.72m",
+            "from": "ليفربول",
+            "season": "14/15",
+            "to": "برشلونة"
+          },
+          {
+            "fee": "€9.00m",
+            "from": "برشلونة",
+            "season": "20/21",
+            "to": "أتلتيكو مدريد"
+          },
+          {
+            "fee": "-",
+            "from": "أتلتيكو مدريد",
+            "season": "22/23",
+            "to": "بدون نادٍ"
+          },
+          {
+            "fee": "-",
+            "from": "بدون نادٍ",
+            "season": "22/23",
+            "to": "ناسيونال"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "ناسيونال",
+            "season": "23/24",
+            "to": "غريميو"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "غريميو",
+            "season": "23/24",
+            "to": "إنتر ميامي"
+          }
+        ]
       },
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: لوهافر، مانشستر يونايتد، يوفنتوس، مانشستر يونايتد مجددًا، ثم يوفنتوس مجددًا. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "بول بوغبا",
         "points": 400,
         "playerName": "بول بوغبا",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Paul_Pogba_Cannes_2025.jpg/500px-Paul_Pogba_Cannes_2025.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Paul_Pogba_Cannes_2025.jpg/500px-Paul_Pogba_Cannes_2025.jpg",
+        "career": [
+          {
+            "fee": "انتقال حر",
+            "from": "مانشستر يونايتد",
+            "season": "12/13",
+            "to": "يوفنتوس"
+          },
+          {
+            "fee": "€105.00m",
+            "from": "يوفنتوس",
+            "season": "16/17",
+            "to": "مانشستر يونايتد"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "مانشستر يونايتد",
+            "season": "22/23",
+            "to": "يوفنتوس"
+          },
+          {
+            "fee": "-",
+            "from": "يوفنتوس",
+            "season": "24/25",
+            "to": "بدون نادٍ"
+          },
+          {
+            "fee": "-",
+            "from": "بدون نادٍ",
+            "season": "25/26",
+            "to": "موناكو"
+          }
+        ]
       },
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: أياكس، ميلان، يوفنتوس، برشلونة، إنتر ميلان، توتنهام هوتسبير، ثم أياكس مجددًا. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "إدغار دافيدز",
         "points": 400,
         "playerName": "إدغار دافيدز",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edgar_Davids_%28cropped%29.jpg/500px-Edgar_Davids_%28cropped%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edgar_Davids_%28cropped%29.jpg/500px-Edgar_Davids_%28cropped%29.jpg",
+        "career": [
+          {
+            "fee": "انتقال حر",
+            "from": "أياكس",
+            "season": "96/97",
+            "to": "ميلان"
+          },
+          {
+            "fee": "€8.00m",
+            "from": "ميلان",
+            "season": "97/98",
+            "to": "يوفنتوس"
+          },
+          {
+            "fee": "إعارة",
+            "from": "يوفنتوس",
+            "season": "03/04",
+            "to": "برشلونة"
+          },
+          {
+            "fee": "نهاية إعارة",
+            "from": "برشلونة",
+            "season": "03/04",
+            "to": "يوفنتوس"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "يوفنتوس",
+            "season": "04/05",
+            "to": "إنتر ميلان"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "إنتر ميلان",
+            "season": "05/06",
+            "to": "توتنهام هوتسبير"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "توتنهام هوتسبير",
+            "season": "06/07",
+            "to": "أياكس"
+          },
+          {
+            "fee": "-",
+            "from": "أياكس",
+            "season": "08/09",
+            "to": "توقف مؤقت"
+          },
+          {
+            "fee": "-",
+            "from": "توقف مؤقت",
+            "season": "10/11",
+            "to": "كريستال بالاس"
+          },
+          {
+            "fee": "-",
+            "from": "كريستال بالاس",
+            "season": "10/11",
+            "to": "توقف مؤقت"
+          },
+          {
+            "fee": "-",
+            "from": "توقف مؤقت",
+            "season": "12/13",
+            "to": "بارنت"
+          }
+        ]
       },
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: دينامو تبليسي، دينامو كييف، ميلان، ثم جنوى. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "كاخا كالادزه",
         "points": 600,
         "playerName": "كاخا كالادزه",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Kakha_Kaladze_2021.png"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Kakha_Kaladze_2021.png",
+        "career": [
+          {
+            "fee": "€280k",
+            "from": "دينامو تبليسي",
+            "season": "97/98",
+            "to": "دينامو كييف"
+          },
+          {
+            "fee": "€16.00m",
+            "from": "دينامو كييف",
+            "season": "00/01",
+            "to": "ميلان"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "ميلان",
+            "season": "10/11",
+            "to": "جنوى"
+          }
+        ]
       },
       {
-        "question": "أبرز محطات هذا اللاعب بالترتيب: نيويلز أولد بويز، ريفر بليت، بوكا جونيورز، فيورنتينا، روما، إنتر ميلان، ثم العربي القطري. من هو؟",
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
         "answer": "غابرييل باتيستوتا",
         "points": 600,
         "playerName": "غابرييل باتيستوتا",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/1/13/Omar_Batistuta_%282%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/1/13/Omar_Batistuta_%282%29.jpg",
+        "career": [
+          {
+            "fee": "انتقال حر",
+            "from": "نيولز أولد بويز",
+            "season": "89/90",
+            "to": "ريفر بليت"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "ريفر بليت",
+            "season": "90/91",
+            "to": "بوكا جونيورز"
+          },
+          {
+            "fee": "€2.50m",
+            "from": "بوكا جونيورز",
+            "season": "91/92",
+            "to": "فيورنتينا"
+          },
+          {
+            "fee": "€36.20m",
+            "from": "فيورنتينا",
+            "season": "00/01",
+            "to": "روما"
+          },
+          {
+            "fee": "إعارة",
+            "from": "روما",
+            "season": "02/03",
+            "to": "إنتر ميلان"
+          },
+          {
+            "fee": "نهاية إعارة",
+            "from": "إنتر ميلان",
+            "season": "02/03",
+            "to": "روما"
+          },
+          {
+            "fee": "انتقال حر",
+            "from": "روما",
+            "season": "03/04",
+            "to": "العربي"
+          }
+        ]
       }
     ]
   },
