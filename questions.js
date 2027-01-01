@@ -586,6 +586,320 @@ const CATEGORIES = [
         "answer": "هال روبسون-كانو",
         "playerName": "هال روبسون-كانو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/AUT_vs._WAL_2016-10-06_%28192%29.jpg/500px-AUT_vs._WAL_2016-10-06_%28192%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل هدف إسبانيا الوحيد ضد هولندا في نهائي كأس العالم 2010؟",
+        "answer": "أندريس إنييستا",
+        "playerName": "أندريس إنييستا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/500px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل هدف فوز البرتغال على فرنسا في نهائي يورو 2016؟",
+        "answer": "إيدر",
+        "playerName": "إيدر"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل هدفين لريال مدريد ضد ليفربول في نهائي دوري أبطال أوروبا 2018؟",
+        "answer": "غاريث بيل",
+        "playerName": "غاريث بيل",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل هدف ليفربول الأول من ركلة جزاء ضد توتنهام في نهائي دوري أبطال أوروبا 2019؟",
+        "answer": "محمد صلاح",
+        "playerName": "محمد صلاح",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg/500px-Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من صنع هدف أندريس إنييستا لإسبانيا ضد هولندا في نهائي كأس العالم 2010؟",
+        "answer": "سيسك فابريغاس",
+        "playerName": "سيسك فابريغاس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2023_-_Cesc_Fabregas_%28cropped%29.jpg/500px-2023_-_Cesc_Fabregas_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من سجّل هدف فوز بايرن ميونخ على بوروسيا دورتموند في نهائي دوري أبطال أوروبا 2013؟",
+        "answer": "آريين روبن",
+        "playerName": "آريين روبن",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_%28cropped%29.jpg/500px-2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من سجّل برأسه هدف فوز اليونان على البرتغال في نهائي يورو 2004؟",
+        "answer": "أنجيلوس خاريستياس",
+        "playerName": "أنجيلوس خاريستياس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Charisteas_2008.jpg/500px-Charisteas_2008.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من حارس مانشستر يونايتد الذي صدّ ركلة نيكولا أنيلكا الحاسمة ضد تشيلسي في نهائي دوري أبطال أوروبا 2008؟",
+        "answer": "إدوين فان دير سار",
+        "playerName": "إدوين فان دير سار",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Van_der_Sar.png/500px-Van_der_Sar.png"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من سجّل الهدف الثاني للدنمارك ضد ألمانيا في نهائي يورو 1992؟",
+        "answer": "كيم فيلفورت",
+        "playerName": "كيم فيلفورت",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Kim_vilfort-2006.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من سجّل أربعة أهداف لريال مدريد ضد آينتراخت فرانكفورت في نهائي كأس أوروبا 1960؟",
+        "answer": "فيرينتس بوشكاش",
+        "playerName": "فيرينتس بوشكاش",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ferenc_Puskas_en_1965.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من سجّل هدف تعادل ألمانيا الغربية 2-2 ضد إنجلترا في الدقيقة الأخيرة من نهائي كأس العالم 1966؟",
+        "answer": "فولفغانغ فيبر",
+        "playerName": "فولفغانغ فيبر",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Wolfgang_Weber_%281968%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من لاعب ألمانيا الغربية الوحيد الذي أضاع ركلته في ركلات ترجيح نهائي يورو 1976 ضد تشيكوسلوفاكيا؟",
+        "answer": "أولي هونيس",
+        "playerName": "أولي هونيس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Uli_Hoene%C3%9F_2019.jpg/500px-Uli_Hoene%C3%9F_2019.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من الهدّاف التاريخي للدوري الإسباني برصيد 474 هدفًا؟",
+        "answer": "ليونيل ميسي",
+        "playerName": "ليونيل ميسي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: أي نادٍ فاز بأول نسخة من الدوري الإنجليزي الممتاز موسم 1992-1993؟",
+        "answer": "مانشستر يونايتد"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل خمسة أهداف في تسع دقائق لبايرن ميونخ ضد فولفسبورغ عام 2015؟",
+        "answer": "روبرت ليفاندوفسكي",
+        "playerName": "روبرت ليفاندوفسكي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg/500px-Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: أي نادٍ إيطالي لم يهبط أبدًا من الدرجة الأولى منذ تأسيس الدوري بنظامه الحالي؟",
+        "answer": "إنتر ميلان"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من صنع هدف سيرخيو أغويرو الشهير في الدقيقة 93:20 ضد كوينز بارك رينجرز عام 2012؟",
+        "answer": "ماريو بالوتيلي",
+        "playerName": "ماريو بالوتيلي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mario-Balotelli-Al-Ittifaq-2026.jpg/500px-Mario-Balotelli-Al-Ittifaq-2026.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من صاحب الرقم القياسي لأهداف موسم واحد في الدوري الإنجليزي الممتاز برصيد 36 هدفًا؟",
+        "answer": "إرلينغ هالاند",
+        "playerName": "إرلينغ هالاند",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: أي نادٍ فرنسي فاز بالدوري موسم 2011-2012 قبل بداية هيمنة باريس سان جيرمان؟",
+        "answer": "مونبلييه"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من سجّل في 11 مباراة متتالية بالدوري الإنجليزي الممتاز مع ليستر سيتي عام 2015؟",
+        "answer": "جيمي فاردي",
+        "playerName": "جيمي فاردي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Jamie_Vardy_2018_%28cropped%29.jpg/500px-Jamie_Vardy_2018_%28cropped%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من سجّل هدف بلاكبيرن روفرز الوحيد ضد ليفربول في يوم حسم لقب الدوري عام 1995 رغم الخسارة 2-1؟",
+        "answer": "آلان شيرر",
+        "playerName": "آلان شيرر",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Alan_Shearer_2008.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من هدّاف الدوري الإيطالي موسم 1950-1951 برصيد 38 هدفًا مع ميلان؟",
+        "answer": "غونار نوردال",
+        "playerName": "غونار نوردال",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/0/09/Gunnar_Nordahl_-_AC_Milan.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من صاحب أسرع هدف في تاريخ الدوري الإسباني، وسجّله بعد نحو سبع ثوانٍ مع بلد الوليد عام 2008؟",
+        "answer": "خوسيبا يورينتي",
+        "playerName": "خوسيبا يورينتي",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Joseba_Llorente_en_Valladolid.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: أي نادٍ فاز بالدوري الفرنسي موسم 1997-1998 بفارق الأهداف عن ميتز؟",
+        "answer": "لانس"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من انتقل من برشلونة إلى باريس سان جيرمان عام 2017 في أغلى صفقة في تاريخ كرة القدم؟",
+        "answer": "نيمار",
+        "playerName": "نيمار",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/500px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من درّب ريال مدريد للفوز بدوري أبطال أوروبا ثلاث مرات متتالية بين 2016 و2018؟",
+        "answer": "زين الدين زيدان",
+        "playerName": "زين الدين زيدان",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من فاز بالكرة الذهبية عام 2023 بعد قيادته الأرجنتين لكأس العالم؟",
+        "answer": "ليونيل ميسي",
+        "playerName": "ليونيل ميسي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من انتقل من بوروسيا دورتموند إلى مانشستر سيتي عام 2022؟",
+        "answer": "إيرلينغ هالاند",
+        "playerName": "إيرلينغ هالاند",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من انتقل من أياكس إلى برشلونة عام 1973 في صفقة قياسية عالمية وقتها؟",
+        "answer": "يوهان كرويف",
+        "playerName": "يوهان كرويف",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Johan_Cruijff_%281974%29.jpg/500px-Johan_Cruijff_%281974%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من أول مدرب فاز بدوري أبطال أوروبا مع ثلاثة أندية مختلفة؟",
+        "answer": "كارلو أنشيلوتي",
+        "playerName": "كارلو أنشيلوتي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg/500px-Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من فاز بالكرة الذهبية عام 2007، آخر فائز بها قبل عصر ميسي ورونالدو؟",
+        "answer": "كاكا",
+        "playerName": "كاكا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Kak%C3%A1_visited_Stadium_St._Petersburg.jpg/500px-Kak%C3%A1_visited_Stadium_St._Petersburg.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من انتقل من ليفربول إلى تشيلسي في يناير 2011 مقابل خمسين مليون جنيه إسترليني؟",
+        "answer": "فرناندو توريس",
+        "playerName": "فرناندو توريس",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fernando_Torres_2017.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من أول لاعب انتقل بمليون جنيه إسترليني في إنجلترا، من برمنغهام سيتي إلى نوتنغهام فورست عام 1979؟",
+        "answer": "تريفور فرانسيس",
+        "playerName": "تريفور فرانسيس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Nottingham_Forest_FC_%28Amsterdam%2C_1980%29_-_Trevor_Francis.jpg/500px-Nottingham_Forest_FC_%28Amsterdam%2C_1980%29_-_Trevor_Francis.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من فاز بكأس العالم مع ألمانيا لاعبًا عام 1974 ومدربًا عام 1990؟",
+        "answer": "فرانز بيكنباور",
+        "playerName": "فرانز بيكنباور",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Franz_Beckenbauer_%281975%29.jpg/500px-Franz_Beckenbauer_%281975%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من فاز بأول نسخة من جائزة أفضل لاعب في العالم من فيفا عام 1991؟",
+        "answer": "لوثار ماتيوس",
+        "playerName": "لوثار ماتيوس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/2019_Lothar_Matth%C3%A4us.jpg/500px-2019_Lothar_Matth%C3%A4us.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من حارس المرمى الوحيد الفائز بالكرة الذهبية، وكان ذلك عام 1963؟",
+        "answer": "ليف ياشين",
+        "playerName": "ليف ياشين",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/LevYashin.JPG/500px-LevYashin.JPG"
+      },
+      {
+        "points": 200,
+        "question": "جرس: أي منتخب هو الأكثر تتويجًا بلقب كوبا أمريكا عبر التاريخ؟",
+        "answer": "الأرجنتين"
+      },
+      {
+        "points": 200,
+        "question": "جرس: أي منتخب هو الأكثر تتويجًا بلقب كأس آسيا؟",
+        "answer": "اليابان"
+      },
+      {
+        "points": 200,
+        "question": "جرس: أي منتخب هو الأكثر تتويجًا بلقب كأس أمم أفريقيا؟",
+        "answer": "مصر"
+      },
+      {
+        "points": 200,
+        "question": "جرس: من سجّل هدف فوز الأرجنتين على البرازيل في نهائي كوبا أمريكا 2021؟",
+        "answer": "أنخيل دي ماريا",
+        "playerName": "أنخيل دي ماريا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/NIG-ARG_%285%29.jpg/500px-NIG-ARG_%285%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من هو الهدّاف التاريخي لكأس أمم أفريقيا برصيد 18 هدفًا؟",
+        "answer": "صامويل إيتو",
+        "playerName": "صامويل إيتو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sammuel_Eto%27o_Fils_02.jpg/500px-Sammuel_Eto%27o_Fils_02.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: أي منتخب فاز بأول نسخة من كأس آسيا عام 1956؟",
+        "answer": "كوريا الجنوبية"
+      },
+      {
+        "points": 400,
+        "question": "جرس: من سجّل هدف فوز العراق على السعودية في نهائي كأس آسيا 2007؟",
+        "answer": "يونس محمود",
+        "playerName": "يونس محمود",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Younis_Mahmoud_2012_2.jpg/500px-Younis_Mahmoud_2012_2.jpg"
+      },
+      {
+        "points": 400,
+        "question": "جرس: أي منتخب فاز بذهبية كرة القدم في أولمبياد باريس 2024؟",
+        "answer": "إسبانيا"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من سجّل أول هدف في تاريخ كأس أمم أفريقيا، وكان لمصر ضد السودان عام 1957؟",
+        "answer": "رأفت عطية",
+        "playerName": "رأفت عطية",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Raafat_Attia.jpg/500px-Raafat_Attia.jpg"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من هو اللاعب الأرجنتيني الذي يتقاسم صدارة هدّافي كوبا أمريكا التاريخيين برصيد 17 هدفًا؟",
+        "answer": "نوربرتو مينديز",
+        "playerName": "نوربرتو مينديز"
+      },
+      {
+        "points": 600,
+        "question": "جرس: أي منتخب فاز بأول ذهبية رسمية لكرة القدم في أولمبياد لندن 1908؟",
+        "answer": "بريطانيا العظمى"
+      },
+      {
+        "points": 600,
+        "question": "جرس: من هو الهدّاف التاريخي لكأس آسيا برصيد 14 هدفًا؟",
+        "answer": "علي دائي",
+        "playerName": "علي دائي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Ali_Daei%2C_Saipa_vs._Al-Rayyan_pre-match_conference.jpg/500px-Ali_Daei%2C_Saipa_vs._Al-Rayyan_pre-match_conference.jpg"
       }
     ]
   },
