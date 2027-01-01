@@ -187,3 +187,11 @@ body.judge-connected #auctionControls { display: none !important; }
 /* مقاطع الأهداف: اللاعب مغبّش لين تطلع الإجابة */
 .video-wrap iframe { filter: blur(14px) saturate(1.2); transform: scale(1.06); }
 .video-wrap.revealed iframe { filter: none; transform: none; }
+
+/* فئة التشكيلة */
+.lineup-panel { margin: 18px auto 6px; width: min(880px, 100%); text-align: center; }
+.lineup-title { font-weight: 900; font-size: clamp(19px, 3.5vw, 26px); margin: 0 0 12px; }
+.lineup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.lineup-player { padding: 14px 10px; border-radius: 14px; background: #f4fbf6; border: 1px solid var(--border); font-weight: 800; font-size: 18px; }
+.lineup-player.hidden-player { background: #fff7e6; color: var(--team-two); font-size: 24px; }
+.lineup-player.revealed-player { background: rgba(22,163,74,.16); border-color: var(--team-one); color: var(--team-one); }

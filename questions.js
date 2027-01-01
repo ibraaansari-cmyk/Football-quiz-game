@@ -614,44 +614,128 @@ const CATEGORIES = [
       {
         "answer": "فابيان بارتيز",
         "points": 200,
-        "question": "من كان حارس مرمى منتخب فرنسا الأساسي في نهائي كأس العالم 2006 ضد إيطاليا؟",
+        "question": "من كان حارس مرمى منتخب فرنسا الأساسي في نهائي كأس العالم 2006 ضد إيطاليا؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "فابيان بارتيز",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Fabien_Barthez_at_OM.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Fabien_Barthez_at_OM.jpg",
+        "lineupTitle": "تشكيلة فرنسا في نهائي كأس العالم 2006",
+        "lineup": [
+          "؟؟؟",
+          "ويلي سانيول",
+          "ليليان تورام",
+          "ويليام غالاس",
+          "إريك أبيدال",
+          "فرانك ريبيري",
+          "باتريك فييرا",
+          "كلود ماكيليلي",
+          "فلوران مالودا",
+          "زين الدين زيدان",
+          "تييري هنري"
+        ]
       },
       {
         "answer": "نيكولاس تاغليافيكو",
         "points": 200,
-        "question": "من كان الظهير الأيسر الأساسي لمنتخب الأرجنتين في نهائي كأس العالم 2022 ضد فرنسا؟",
+        "question": "من كان الظهير الأيسر الأساسي لمنتخب الأرجنتين في نهائي كأس العالم 2022 ضد فرنسا؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "نيكولاس تاغليافيكو",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg/500px-Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg/500px-Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg",
+        "lineupTitle": "تشكيلة الأرجنتين في نهائي كأس العالم 2022",
+        "lineup": [
+          "إيميليانو مارتينيز",
+          "ناهويل مولينا",
+          "كريستيان روميرو",
+          "نيكولاس أوتامندي",
+          "؟؟؟",
+          "رودريغو دي بول",
+          "إنزو فرنانديز",
+          "أليكسيس ماك أليستر",
+          "ليونيل ميسي",
+          "خوليان ألفاريز",
+          "أنخيل دي ماريا"
+        ]
       },
       {
         "answer": "ستيف فينان",
         "points": 400,
-        "question": "من كان الظهير الأيمن الأساسي لليفربول في نهائي دوري أبطال أوروبا 2005 ضد ميلان؟",
+        "question": "من كان الظهير الأيمن الأساسي لليفربول في نهائي دوري أبطال أوروبا 2005 ضد ميلان؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "ستيف فينان",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/0/04/Finnan.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/0/04/Finnan.jpg",
+        "lineupTitle": "تشكيلة ليفربول في نهائي دوري أبطال أوروبا 2005",
+        "lineup": [
+          "يرزي دوديك",
+          "؟؟؟",
+          "جيمي كاراغر",
+          "سامي هيبيا",
+          "جيمي تراوري",
+          "لويس غارسيا",
+          "ستيفن جيرارد",
+          "تشابي ألونسو",
+          "يون آرنه ريسه",
+          "هاري كيويل",
+          "ميلان باروش"
+        ]
       },
       {
         "answer": "لوكا توني",
         "points": 400,
-        "question": "من كان المهاجم الصريح الأساسي لمنتخب إيطاليا في نهائي كأس العالم 2006 ضد فرنسا؟",
+        "question": "من كان المهاجم الصريح الأساسي لمنتخب إيطاليا في نهائي كأس العالم 2006 ضد فرنسا؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "لوكا توني",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/FC_Zenit_Saint_Petersburg_vs._Juventus%2C_20_October_2021_33_%28Luca_Toni%29.jpg/500px-FC_Zenit_Saint_Petersburg_vs._Juventus%2C_20_October_2021_33_%28Luca_Toni%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/FC_Zenit_Saint_Petersburg_vs._Juventus%2C_20_October_2021_33_%28Luca_Toni%29.jpg/500px-FC_Zenit_Saint_Petersburg_vs._Juventus%2C_20_October_2021_33_%28Luca_Toni%29.jpg",
+        "lineupTitle": "تشكيلة إيطاليا في نهائي كأس العالم 2006",
+        "lineup": [
+          "جانلويجي بوفون",
+          "جانلوكا زامبروتا",
+          "فابيو كانافارو",
+          "ماركو ماتيراتزي",
+          "فابيو غروسو",
+          "ماورو كامورانيزي",
+          "جينارو غاتوزو",
+          "أندريا بيرلو",
+          "سيموني بيروتا",
+          "فرانشيسكو توتي",
+          "؟؟؟"
+        ]
       },
       {
         "answer": "أندرياس بريمه",
         "points": 600,
-        "question": "من كان الظهير الأيسر الأساسي لمنتخب ألمانيا الغربية في نهائي كأس العالم 1990 ضد الأرجنتين، وسجل هدف الفوز من ركلة جزاء؟",
+        "question": "من كان الظهير الأيسر الأساسي لمنتخب ألمانيا الغربية في نهائي كأس العالم 1990 ضد الأرجنتين، وسجل هدف الفوز من ركلة جزاء؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "أندرياس بريمه",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/6/65/Andreas_Brehme_2008.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/6/65/Andreas_Brehme_2008.jpg",
+        "lineupTitle": "تشكيلة ألمانيا الغربية في نهائي كأس العالم 1990",
+        "lineup": [
+          "بودو إيلغنر",
+          "توماس برتهولد",
+          "غيدو بوخفالد",
+          "يورغن كولر",
+          "كلاوس أوغنتالر",
+          "؟؟؟",
+          "توماس هاسلر",
+          "لوتار ماتيوس",
+          "بيير ليتبارسكي",
+          "رودي فولر",
+          "يورغن كلينسمان"
+        ]
       },
       {
         "answer": "إدوين فان دير سار",
         "points": 600,
-        "question": "من كان حارس مرمى أياكس الأساسي في نهائي دوري أبطال أوروبا 1995 ضد ميلان؟",
+        "question": "من كان حارس مرمى أياكس الأساسي في نهائي دوري أبطال أوروبا 1995 ضد ميلان؟ التشكيلة قدّامكم والاسم المطلوب مخفي.",
         "playerName": "إدوين فان دير سار",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Van_der_Sar.png/500px-Van_der_Sar.png"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Van_der_Sar.png/500px-Van_der_Sar.png",
+        "lineupTitle": "تشكيلة أياكس في نهائي دوري أبطال أوروبا 1995",
+        "lineup": [
+          "؟؟؟",
+          "ميشائيل رايزيغر",
+          "داني بليند",
+          "فرانك ريكارد",
+          "فرانك دي بور",
+          "كلارنس سيدورف",
+          "إدغار دافيدز",
+          "رونالد دي بور",
+          "فينيدي جورج",
+          "ياري ليتمانن",
+          "مارك أوفرمارس"
+        ]
       }
     ]
   },

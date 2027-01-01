@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>العابي | لعبة أسئلة كرة القدم</title>
   <meta name="description" content="لعبة أسئلة كرة قدم بين فريقين: كل فريق يختار ثلاث فئات، والأسئلة بـ200 و400 و600 نقطة.">
-  <link rel="stylesheet" href="styles.css?v=20270101-24">
+  <link rel="stylesheet" href="styles.css?v=20270101-25">
 </head>
 <body>
   <main class="app">
@@ -74,6 +74,10 @@
     <section id="questionScreen" class="card" hidden>
       <p id="questionMeta" class="category"></p>
       <h2 id="questionText" class="question"></h2>
+      <div id="lineupPanel" class="lineup-panel" hidden>
+        <p id="lineupTitle" class="lineup-title"></p>
+        <div id="lineupGrid" class="lineup-grid"></div>
+      </div>
       <div id="videoWrap" class="video-wrap" hidden>
         <iframe id="videoFrame" title="مقطع الهدف" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="video-cover" aria-hidden="true">🎬 من سجّل هذا الهدف؟</div>
@@ -178,8 +182,8 @@
     </section>
   </main>
 
-  <script src="questions.js?v=20270101-24"></script>
+  <script src="questions.js?v=20270101-25"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-  <script src="script.js?v=20270101-24"></script>
+  <script src="script.js?v=20270101-25"></script>
 </body>
 </html>
