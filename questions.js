@@ -473,42 +473,48 @@ const CATEGORIES = [
         "answer": "11",
         "points": 200,
         "playerName": "رونالدو الظاهرة",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg/500px-12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Ronaldo_Real_Madrid.jpg/960px-Ronaldo_Real_Madrid.jpg",
+        "shirtNumber": "11"
       },
       {
         "question": "ما أول رقم قميص ارتداه ليونيل ميسي مع الفريق الأول لبرشلونة عند ظهوره عام 2004؟",
         "answer": "30",
         "points": 200,
         "playerName": "ليونيل ميسي",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Leo_messi_barce_2005.jpg/960px-Leo_messi_barce_2005.jpg",
+        "shirtNumber": "30"
       },
       {
         "question": "ما رقم قميص أندريس إنييستا مع منتخب إسبانيا في كأس العالم 2010؟",
         "answer": "6",
         "points": 400,
         "playerName": "أندريس إنييستا",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/500px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Spain_and_Portugal_match_at_the_FIFA_World_Cup_2010-06-29.jpg",
+        "shirtNumber": "6"
       },
       {
         "question": "ما رقم القميص الذي ارتداه رونالدينيو مع ميلان بعد انتقاله من برشلونة عام 2008؟",
         "answer": "80",
         "points": 400,
         "playerName": "رونالدينيو",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg/500px-2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Milan_ga%C3%BAcho.jpg/960px-Milan_ga%C3%BAcho.jpg",
+        "shirtNumber": "80"
       },
       {
         "question": "ما رقم القميص الذي ارتداه رونالدو «الظاهرة» مع ميلان عند انضمامه إليه عام 2007؟",
         "answer": "99",
         "points": 600,
         "playerName": "رونالدو الظاهرة",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg/500px-12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/AC_Milan_team_celebrate.jpg/960px-AC_Milan_team_celebrate.jpg",
+        "shirtNumber": "99"
       },
       {
         "question": "ما رقم القميص الشهير الذي ارتداه المهاجم التشيلي إيفان زامورانو مع إنتر ميلان، وكيف كان مكتوبًا على ظهره؟",
         "answer": "18، وكان مكتوبًا بصيغة 1+8 لأن الرقم 9 كان مع رونالدو",
         "points": 600,
         "playerName": "إيفان زامورانو",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Iv%C3%A1n_Zamorano.jpg"
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jerseys_of_Zamorano.jpg/960px-Jerseys_of_Zamorano.jpg",
+        "shirtNumber": "1+8"
       }
     ]
   },

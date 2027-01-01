@@ -155,10 +155,14 @@ function openQuestion(categoryIndex, rowIndex) {
     playerImg.hidden = false;
     playerName.textContent = item.playerName || "";
     playerName.hidden = !item.playerName;
+    const badge = document.querySelector("#shirtNumberBadge");
+    badge.textContent = item.shirtNumber || "";
+    badge.hidden = !item.shirtNumber;
   } else {
     playerImg.removeAttribute("src");
     playerImg.hidden = true;
     playerName.hidden = true;
+    document.querySelector("#shirtNumberBadge").hidden = true;
   }
   const videoWrap = document.querySelector("#videoWrap");
   const videoFrame = document.querySelector("#videoFrame");
@@ -475,7 +479,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-27`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-28`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -751,7 +755,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-27`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-28`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
