@@ -474,7 +474,15 @@ const CATEGORIES = [
         "points": 200,
         "playerName": "رونالدو الظاهرة",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Ronaldo_Real_Madrid.jpg/960px-Ronaldo_Real_Madrid.jpg",
-        "shirtNumber": "11"
+        "shirtNumber": "11",
+        "jersey": {
+          "name": "RONALDO",
+          "number": "11",
+          "base": "#ffffff",
+          "trim": "#1e3a5f",
+          "text": "#1e3a5f",
+          "stripes": null
+        }
       },
       {
         "question": "ما أول رقم قميص ارتداه ليونيل ميسي مع الفريق الأول لبرشلونة عند ظهوره عام 2004؟",
@@ -482,7 +490,15 @@ const CATEGORIES = [
         "points": 200,
         "playerName": "ليونيل ميسي",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Leo_messi_barce_2005.jpg/960px-Leo_messi_barce_2005.jpg",
-        "shirtNumber": "30"
+        "shirtNumber": "30",
+        "jersey": {
+          "name": "MESSI",
+          "number": "30",
+          "base": "#a50044",
+          "trim": "#004d98",
+          "text": "#ffed02",
+          "stripes": "#004d98"
+        }
       },
       {
         "question": "ما رقم قميص أندريس إنييستا مع منتخب إسبانيا في كأس العالم 2010؟",
@@ -490,7 +506,15 @@ const CATEGORIES = [
         "points": 400,
         "playerName": "أندريس إنييستا",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Spain_and_Portugal_match_at_the_FIFA_World_Cup_2010-06-29.jpg",
-        "shirtNumber": "6"
+        "shirtNumber": "6",
+        "jersey": {
+          "name": "A. INIESTA",
+          "number": "6",
+          "base": "#c60b1e",
+          "trim": "#ffc400",
+          "text": "#ffc400",
+          "stripes": null
+        }
       },
       {
         "question": "ما رقم القميص الذي ارتداه رونالدينيو مع ميلان بعد انتقاله من برشلونة عام 2008؟",
@@ -498,7 +522,15 @@ const CATEGORIES = [
         "points": 400,
         "playerName": "رونالدينيو",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Milan_ga%C3%BAcho.jpg/960px-Milan_ga%C3%BAcho.jpg",
-        "shirtNumber": "80"
+        "shirtNumber": "80",
+        "jersey": {
+          "name": "RONALDINHO",
+          "number": "80",
+          "base": "#fb090b",
+          "trim": "#000000",
+          "text": "#ffffff",
+          "stripes": "#000000"
+        }
       },
       {
         "question": "ما رقم القميص الذي ارتداه رونالدو «الظاهرة» مع ميلان عند انضمامه إليه عام 2007؟",
@@ -506,7 +538,15 @@ const CATEGORIES = [
         "points": 600,
         "playerName": "رونالدو الظاهرة",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/AC_Milan_team_celebrate.jpg/960px-AC_Milan_team_celebrate.jpg",
-        "shirtNumber": "99"
+        "shirtNumber": "99",
+        "jersey": {
+          "name": "RONALDO",
+          "number": "99",
+          "base": "#fb090b",
+          "trim": "#000000",
+          "text": "#ffffff",
+          "stripes": "#000000"
+        }
       },
       {
         "question": "ما رقم القميص الشهير الذي ارتداه المهاجم التشيلي إيفان زامورانو مع إنتر ميلان، وكيف كان مكتوبًا على ظهره؟",
@@ -514,7 +554,15 @@ const CATEGORIES = [
         "points": 600,
         "playerName": "إيفان زامورانو",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jerseys_of_Zamorano.jpg/960px-Jerseys_of_Zamorano.jpg",
-        "shirtNumber": "1+8"
+        "shirtNumber": "1+8",
+        "jersey": {
+          "name": "ZAMORANO",
+          "number": "1+8",
+          "base": "#0068a8",
+          "trim": "#000000",
+          "text": "#ffffff",
+          "stripes": "#000000"
+        }
       }
     ]
   },

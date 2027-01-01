@@ -147,9 +147,35 @@ function openQuestion(categoryIndex, rowIndex) {
     `${category.icon} ${category.name} • ${item.points} نقطة • ${difficultyFor(item.points)} • يختار ويجاوب أولًا: ${teams[currentTeamIndex].name}، وبعده ${teams[1 - currentTeamIndex].name}`;
   document.querySelector("#questionText").textContent = item.question;
   document.querySelector("#answerText").textContent = item.answer;
+  const jerseyWrap = document.querySelector("#jerseyWrap");
+  if (item.jersey) {
+    const j = item.jersey;
+    const stripes = j.stripes ? [70,130,190,250].map((x) =>
+      `<rect x="${x}" y="40" width="34" height="330" fill="${j.stripes}"/>`).join("") : "";
+    jerseyWrap.innerHTML = `<svg viewBox="0 0 360 390" role="img" aria-label="قميص ${j.name} رقم ${j.number}">
+      <defs><clipPath id="jerseyClip"><path d="M118 38 L64 58 L28 150 L86 176 L86 356 Q86 372 102 372 L258 372 Q274 372 274 356 L274 176 L332 150 L296 58 L242 38 Q226 66 180 66 Q134 66 118 38 Z"/></clipPath></defs>
+      <path d="M118 38 L64 58 L28 150 L86 176 L86 356 Q86 372 102 372 L258 372 Q274 372 274 356 L274 176 L332 150 L296 58 L242 38 Q226 66 180 66 Q134 66 118 38 Z" fill="${j.base}"/>
+      <g clip-path="url(#jerseyClip)">${stripes}
+        <rect x="86" y="330" width="188" height="42" fill="rgba(0,0,0,.08)"/></g>
+      <path d="M118 38 Q134 66 180 66 Q226 66 242 38 L228 30 Q214 52 180 52 Q146 52 132 30 Z" fill="${j.trim}"/>
+      <path d="M28 150 L86 176 L92 152 L40 128 Z" fill="${j.trim}"/>
+      <path d="M332 150 L274 176 L268 152 L320 128 Z" fill="${j.trim}"/>
+      <text x="180" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="${j.name.length > 8 ? 27 : 34}" font-weight="800" letter-spacing="3" fill="${j.text}">${j.name}</text>
+      <text x="180" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="${j.number.length > 2 ? 118 : 150}" font-weight="900" fill="${j.text}">${j.number}</text>
+    </svg>`;
+    jerseyWrap.hidden = false;
+  } else {
+    jerseyWrap.hidden = true;
+    jerseyWrap.innerHTML = "";
+  }
   const playerImg = document.querySelector("#answerPlayerImg");
   const playerName = document.querySelector("#answerPlayerName");
-  if (item.playerImg) {
+  if (item.jersey) {
+    playerImg.hidden = true;
+    playerName.textContent = item.playerName || "";
+    playerName.hidden = !item.playerName;
+    document.querySelector("#shirtNumberBadge").hidden = true;
+  } else if (item.playerImg) {
     playerImg.src = item.playerImg;
     playerImg.alt = item.playerName || "";
     playerImg.hidden = false;
@@ -479,7 +505,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-28`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-29`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -755,7 +781,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-28`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-29`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");
