@@ -31,11 +31,6 @@ const CATEGORIES = [
         "points": 400
       },
       {
-        "question": "مزاد: كم ناديًا إنجليزيًا تقدر تذكر من الأندية التي فازت ببطولة أوروبية كبرى (كأس أوروبا/دوري الأبطال، أو كأس الاتحاد الأوروبي/الدوري الأوروبي، أو كأس الكؤوس الأوروبية)؟",
-        "answer": "أمثلة صحيحة: مانشستر يونايتد، ليفربول، نوتنغهام فورست، أستون فيلا، تشيلسي، مانشستر سيتي، توتنهام هوتسبير، إيبسويتش تاون، أرسنال، وست هام يونايتد، إيفرتون. يقيّم الحكّام القائمة يدويًا.",
-        "points": 600
-      },
-      {
         "question": "مزاد: كم حارس مرمى تقدر تذكر من الحراس الذين فازوا بكأس العالم وهم الحراس الأساسيون لمنتخباتهم في النهائي؟",
         "answer": "أمثلة صحيحة: إنريكي باييستيروس، جيانبييرو كومبي، ألدو أوليفييري، توني توريك، جيلمار، غوردون بانكس، فيليكس، سيب ماير، أوبالدو فيلول، دينو زوف، نيري بومبيدو، بودو إيلغنر، كلاوديو تافاريل، فابيان بارتيز، ماركوس، جانلويجي بوفون، إيكر كاسياس، مانويل نوير، هوغو لوريس، إيميليانو مارتينيز. يقيّم الحكّام القائمة يدويًا.",
         "points": 600
@@ -54,11 +49,6 @@ const CATEGORIES = [
         "points": 400,
         "question": "مزاد: كم منتخبًا تقدر تذكر من المنتخبات التي فازت بكأس القارات قبل إلغاء البطولة؟",
         "answer": "الأرجنتين، الدنمارك، البرازيل، فرنسا، المكسيك، ألمانيا. يقيّم الحكّام القائمة يدويًا."
-      },
-      {
-        "points": 400,
-        "question": "مزاد: كم ناديًا تقدر تذكر من الأندية التي فازت بكأس أوروبا/دوري أبطال أوروبا أكثر من مرة حتى عام 2025؟",
-        "answer": "ريال مدريد، ميلان، بايرن ميونخ، ليفربول، برشلونة، أياكس، مانشستر يونايتد، إنتر ميلان، يوفنتوس، بنفيكا، بورتو، نوتنغهام فورست، تشيلسي. يقيّم الحكّام القائمة يدويًا."
       },
       {
         "points": 600,
@@ -106,29 +96,14 @@ const CATEGORIES = [
         "answer": "إيران، السعودية، اليابان، كوريا الجنوبية، العراق، قطر، أستراليا، إسرائيل، الكويت. يقيّم الحكّام القائمة يدويًا."
       },
       {
-        "points": 400,
-        "question": "مزاد: كم ناديًا تقدر تذكر من الأندية التي فازت بكأس أوروبا/دوري أبطال أوروبا مرة واحدة فقط حتى عام 2025؟",
-        "answer": "سيلتيك، فينورد، أستون فيلا، هامبورغ، ستيوا بوخارست، آيندهوفن، النجم الأحمر بلغراد، أولمبيك مارسيليا، بوروسيا دورتموند، مانشستر سيتي، باريس سان جيرمان. يقيّم الحكّام القائمة يدويًا."
-      },
-      {
         "points": 600,
         "question": "مزاد: كم دولة تقدر تذكر من الدول التي استضافت كأس العالم حتى نسخة 2022؟",
         "answer": "أوروغواي، إيطاليا، فرنسا، البرازيل، سويسرا، السويد، تشيلي، إنجلترا، المكسيك، ألمانيا الغربية، الأرجنتين، إسبانيا، الولايات المتحدة، كوريا الجنوبية، اليابان، ألمانيا، جنوب أفريقيا، روسيا، قطر. يقيّم الحكّام القائمة يدويًا."
       },
       {
         "points": 600,
-        "question": "مزاد: كم مدربًا تقدر تذكر من المدربين الذين فازوا بكأس أوروبا/دوري أبطال أوروبا مع ناديين مختلفين حتى عام 2025؟",
-        "answer": "إرنست هابل، أوتمار هيتسفيلد، جوزيه مورينيو، يوب هاينكس، كارلو أنشيلوتي، بيب غوارديولا، لويس إنريكي. يقيّم الحكّام القائمة يدويًا."
-      },
-      {
-        "points": 600,
         "question": "مزاد: كم منتخبًا تقدر تذكر من المنتخبات التي وصلت إلى نصف نهائي كأس العالم ولم تصل إلى النهائي أبدًا حتى نسخة 2022؟",
         "answer": "الولايات المتحدة، يوغوسلافيا، النمسا، البرتغال، الاتحاد السوفيتي، تشيلي، بولندا، بلجيكا، بلغاريا، كوريا الجنوبية، تركيا، المغرب. يقيّم الحكّام القائمة يدويًا."
-      },
-      {
-        "points": 600,
-        "question": "مزاد: كم لاعبًا أفريقيًا تقدر تذكر من اللاعبين الذين فازوا بكأس أوروبا/دوري أبطال أوروبا حتى عام 2025؟",
-        "answer": "أمثلة صحيحة: عبيدي بيليه، فينيدي جورج، نوانكو كانو، جيريمي، صامويل إيتو، مايكل إيسيان، جون أوبي ميكل، سالومون كالو، ديدييه دروغبا، سيدو كيتا، يايا توريه، محمد صلاح، ساديو ماني، جويل ماتيب، إدوار ميندي، رياض محرز، أشرف حكيمي. يقيّم الحكّام القائمة يدويًا."
       },
       {
         "answer": "نانت، ليون، بوردو، مارسيليا، ليل، مونبلييه، باريس سان جيرمان، موناكو. يقيّم الحكّام القائمة يدويًا.",
@@ -226,11 +201,6 @@ const CATEGORIES = [
         "question": "مزاد: كم لاعبًا تقدر تذكر من اللاعبين الذين فازوا بالحذاء الذهبي الأوروبي أكثر من مرة حتى عام 2025؟"
       },
       {
-        "answer": "ستاد ريمس، فيورنتينا، آينتراخت فرانكفورت، بارتيزان بلغراد، باناثينايكوس، أتلتيكو مدريد، كلوب بروج، مالمو، روما، سامبدوريا، فالنسيا، باير ليفركوزن، موناكو، أرسنال، توتنهام هوتسبير. يقيّم الحكّام القائمة يدويًا.",
-        "points": 600,
-        "question": "مزاد: كم ناديًا تقدر تذكر من الأندية التي وصلت إلى نهائي كأس أوروبا أو دوري أبطال أوروبا وخسرت كل نهائياتها حتى عام 2025؟"
-      },
-      {
         "answer": "أندي كول، آلان شيرر، جيرمين ديفو، ديميتار برباتوف، سيرخيو أغويرو. يقيّم الحكّام القائمة يدويًا.",
         "points": 600,
         "question": "مزاد: كم لاعبًا تقدر تذكر من اللاعبين الذين سجّلوا خمسة أهداف في مباراة واحدة بالدوري الإنجليزي الممتاز حتى موسم 2024-2025؟"
@@ -244,11 +214,6 @@ const CATEGORIES = [
         "answer": "غافريل كاتشالين، خوسيه فيلالونغا، فيروتشو فالكاريجي، هيلموت شون، فاتسلاف ييجيك، يوب ديرفال، ميشيل هيدالغو، رينوس ميشيلز، ريتشارد مولر نيلسن، بيرتي فوغتس، روجيه لومير، أوتو ريهاغل، لويس أراغونيس، فيسنتي ديل بوسكي، فرناندو سانتوس، روبرتو مانشيني، لويس دي لا فوينتي. يقيّم الحكّام القائمة يدويًا.",
         "points": 600,
         "question": "مزاد: كم مدربًا تقدر تذكر من المدربين الذين فازوا ببطولة أمم أوروبا (اليورو) حتى نسخة 2024؟"
-      },
-      {
-        "answer": "أمثلة صحيحة: سيب ماير، فرانتس بكنباور، هانز جورج شوارزنبيك، بول برايتنر، أولي هونيس، غيرد مولر (1974)، كريستيان كاريمبو (1998)، روبرتو كارلوس (2002)، سامي خضيرة (2014)، رافائيل فاران (2018). يقيّم الحكّام القائمة يدويًا.",
-        "points": 600,
-        "question": "مزاد: كم لاعبًا تقدر تذكر من اللاعبين الذين فازوا بكأس العالم وكأس أوروبا أو دوري أبطال أوروبا في السنة نفسها حتى عام 2025؟"
       }
     ]
   },
@@ -562,12 +527,6 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "جرس: من سجّل أول هدف في تاريخ كأس أوروبا عام 1955، وكان مع سبورتينغ لشبونة ضد بارتيزان؟",
-        "answer": "جواو بابتيستا مارتينز",
-        "playerName": "جواو بابتيستا مارتينز"
-      },
-      {
-        "points": 600,
         "question": "جرس: من سجّل بتسديدة ساقطة هدف بوروسيا دورتموند الثالث ضد يوفنتوس في نهائي دوري أبطال أوروبا 1997؟",
         "answer": "لارس ريكن",
         "playerName": "لارس ريكن",
@@ -648,13 +607,6 @@ const CATEGORIES = [
         "answer": "كيم فيلفورت",
         "playerName": "كيم فيلفورت",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Kim_vilfort-2006.jpg"
-      },
-      {
-        "points": 600,
-        "question": "جرس: من سجّل أربعة أهداف لريال مدريد ضد آينتراخت فرانكفورت في نهائي كأس أوروبا 1960؟",
-        "answer": "فيرينتس بوشكاش",
-        "playerName": "فيرينتس بوشكاش",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ferenc_Puskas_en_1965.jpg"
       },
       {
         "points": 600,
@@ -2908,18 +2860,6 @@ const CATEGORIES = [
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Sammuel_Eto%27o_Fils_02.jpg/500px-Sammuel_Eto%27o_Fils_02.jpg"
       },
       {
-        "question": "أنا حارس مرمى روماني، صدت ركلات الترجيح الأربع كلها في نهائي كأس أوروبا عام 1986، لأقود ستيوا بوخارست للفوز على برشلونة. من أنا؟",
-        "answer": "هيلموت دوكادام",
-        "points": 600
-      },
-      {
-        "question": "أنا مهاجم مجري، سجلت 84 هدفًا في 85 مباراة دولية، وفزت بكأس أوروبا ثلاث مرات مع ريال مدريد. من أنا؟",
-        "answer": "فيرينتس بوشكاش",
-        "points": 600,
-        "playerName": "فيرينتس بوشكاش",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ferenc_Puskas_en_1965.jpg"
-      },
-      {
         "points": 200,
         "question": "أنا مهاجم فرنسي، الهدّاف التاريخي لأرسنال، فزت بكأس العالم 1998 ويورو 2000 مع منتخب بلادي، وبدوري أبطال أوروبا مع برشلونة عام 2009. من أنا؟",
         "answer": "تييري هنري",
@@ -2946,13 +2886,6 @@ const CATEGORIES = [
         "answer": "ديكو",
         "playerName": "ديكو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Deco_com_o_Fluminense_em_2013_%28cropped%29.jpg/500px-Deco_com_o_Fluminense_em_2013_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "أنا صانع ألعاب صربي، فزت بكأس أوروبا مع النجم الأحمر بلغراد عام 1991 رغم أنني أضعت ركلة ترجيح في النهائي، ثم فزت بدوري الأبطال مع أولمبيك مارسيليا عام 1993. من أنا؟",
-        "answer": "دراغان ستويكوفيتش",
-        "playerName": "دراغان ستويكوفيتش",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Dragan_Stojkovic_Piksi_2024.png/500px-Dragan_Stojkovic_Piksi_2024.png"
       },
       {
         "points": 600,
@@ -3016,13 +2949,6 @@ const CATEGORIES = [
         "answer": "هيرنان كريسبو",
         "playerName": "هيرنان كريسبو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Chelsea_Legends_1_Inter_Forever_4_%2827457022797%29.jpg/500px-Chelsea_Legends_1_Inter_Forever_4_%2827457022797%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "أنا جناح إسباني، قضيت مسيرتي كلها مع ريال مدريد، وفزت بكأس أوروبا ست مرات، وهو رقم لم يشاركني فيه إلا قلة من اللاعبين. من أنا؟",
-        "answer": "فرانسيسكو خينتو",
-        "playerName": "فرانسيسكو خينتو",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/V.l.n.r._Amancio%2C_Miguel_Mu%C3%B1oz_%28trainer%29%2C_Gento%2C_Bestanddeelnr_924-4486_%28Gento_cropped%29.jpg/500px-V.l.n.r._Amancio%2C_Miguel_Mu%C3%B1oz_%28trainer%29%2C_Gento%2C_Bestanddeelnr_924-4486_%28Gento_cropped%29.jpg"
       },
       {
         "points": 600,
@@ -3274,27 +3200,6 @@ const CATEGORIES = [
         "answer": "ليف ياشين",
         "playerName": "ليف ياشين",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/LevYashin.JPG/500px-LevYashin.JPG"
-      },
-      {
-        "points": 600,
-        "question": "أنا جناح من أيرلندا الشمالية، فزت بكأس أوروبا والكرة الذهبية مع مانشستر يونايتد عام 1968، لكنني لم ألعب أبدًا في كأس العالم لأن منتخب بلادي لم يتأهل في عهدي. من أنا؟",
-        "answer": "جورج بست",
-        "playerName": "جورج بست",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/George_best_1976.jpg/500px-George_best_1976.jpg"
-      },
-      {
-        "points": 600,
-        "question": "أنا مهاجم ألماني، سجّلت هدف الفوز في نهائي كأس العالم 1974 ضد هولندا، وفزت بكأس أوروبا ثلاث مرات متتالية مع بايرن ميونخ. من أنا؟",
-        "answer": "غيرد مولر",
-        "playerName": "غيرد مولر",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Gerd_M%C3%BCller_c1973_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "أنا لاعب وسط إنجليزي، نجوت من كارثة ميونخ الجوية عام 1958، ثم فزت بكأس العالم 1966 وكأس أوروبا 1968 مع مانشستر يونايتد. من أنا؟",
-        "answer": "بوبي تشارلتون",
-        "playerName": "بوبي تشارلتون",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/LondonHouseAmsterdam1966_Bobby_Charlton.jpg/500px-LondonHouseAmsterdam1966_Bobby_Charlton.jpg"
       }
     ]
   },
@@ -3375,20 +3280,6 @@ const CATEGORIES = [
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Jerzy_Dudek_%28cropped%29.jpg/500px-Jerzy_Dudek_%28cropped%29.jpg"
       },
       {
-        "points": 600,
-        "question": "من سجّل الهدف الوحيد لهامبورغ في فوزه على يوفنتوس في نهائي كأس أوروبا عام 1983؟",
-        "answer": "فيليكس ماغات",
-        "playerName": "فيليكس ماغات",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Felix_Magath_-_Kicken_mit_Herz_2024_01.jpg/500px-Felix_Magath_-_Kicken_mit_Herz_2024_01.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل ركلة الترجيح الحاسمة لريد ستار بلغراد ضد أولمبيك مارسيليا في نهائي كأس أوروبا عام 1991؟",
-        "answer": "داركو بانشيف",
-        "playerName": "داركو بانشيف",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%D0%94%D0%B0%D1%80%D0%BA%D0%BE_%D0%9F%D0%B0%D0%BD%D1%87%D0%B5%D0%B2_2020.png/500px-%D0%94%D0%B0%D1%80%D0%BA%D0%BE_%D0%9F%D0%B0%D0%BD%D1%87%D0%B5%D0%B2_2020.png"
-      },
-      {
         "points": 200,
         "question": "من صنع هدف رودري الذي منح مانشستر سيتي الفوز على إنتر ميلان في نهائي دوري أبطال أوروبا 2023؟",
         "answer": "برناردو سيلفا",
@@ -3418,12 +3309,6 @@ const CATEGORIES = [
       },
       {
         "points": 400,
-        "question": "من سجّل هدف فوز سيلتيك على إنتر ميلان في نهائي كأس أوروبا عام 1967؟",
-        "answer": "ستيفي تشالمرز",
-        "playerName": "ستيفي تشالمرز"
-      },
-      {
-        "points": 400,
         "question": "من حارس مرمى بايرن ميونخ الذي صدّ ثلاث ركلات ترجيح ضد فالنسيا في نهائي دوري أبطال أوروبا 2001؟",
         "answer": "أوليفر كان",
         "playerName": "أوليفر كان",
@@ -3437,37 +3322,11 @@ const CATEGORIES = [
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Lucio_2019_%28cropped%29.jpg/500px-Lucio_2019_%28cropped%29.jpg"
       },
       {
-        "points": 400,
-        "question": "من سجّل أول هدف لأياكس في فوزه على باناثينايكوس في نهائي كأس أوروبا عام 1971؟",
-        "answer": "ديك فان دايك",
-        "playerName": "ديك فان دايك",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Training_Nederlands_elftal_in_trainingscentrum_te_Zeist_nr._7_Dik_van_Dijk_%2C_k%2C_Bestanddeelnr_922-1917.jpg/500px-Training_Nederlands_elftal_in_trainingscentrum_te_Zeist_nr._7_Dik_van_Dijk_%2C_k%2C_Bestanddeelnr_922-1917.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل أول هدف في تاريخ نهائيات كأس أوروبا، لريمس ضد ريال مدريد في نهائي عام 1956؟",
-        "answer": "ميشيل لوبلون",
-        "playerName": "ميشيل لوبلون"
-      },
-      {
         "points": 600,
         "question": "من أول لاعب طُرد في نهائي دوري أبطال أوروبا، وكان حارس أرسنال ضد برشلونة عام 2006؟",
         "answer": "ينس ليمان",
         "playerName": "ينس ليمان",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Jens_Lehmann_-_2019202184453_2019-07-21_Champions_for_Charity_-_3017_-_B70I3052_%28cropped%29.jpg/500px-Jens_Lehmann_-_2019202184453_2019-07-21_Champions_for_Charity_-_3017_-_B70I3052_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل بكعب القدم هدف تعادل بورتو ضد بايرن ميونخ في نهائي كأس أوروبا عام 1987؟",
-        "answer": "رابح ماجر",
-        "playerName": "رابح ماجر",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rabah_Madjer%2C_May_2018.png/500px-Rabah_Madjer%2C_May_2018.png"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل هدف فوز نوتنغهام فورست الوحيد على هامبورغ في نهائي كأس أوروبا عام 1980؟",
-        "answer": "جون روبرتسون",
-        "playerName": "جون روبرتسون"
       },
       {
         "points": 200,
@@ -3553,20 +3412,6 @@ const CATEGORIES = [
       },
       {
         "points": 400,
-        "question": "من سجّل هدف ميلان الوحيد ضد بنفيكا في نهائي كأس أوروبا عام 1990؟",
-        "answer": "فرانك ريكارد",
-        "playerName": "فرانك ريكارد",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/4/4a/FrankRijkaard2.jpg"
-      },
-      {
-        "points": 400,
-        "question": "من سجّل هدف ليفربول الوحيد ضد كلوب بروج في نهائي كأس أوروبا عام 1978؟",
-        "answer": "كيني دالغليش",
-        "playerName": "كيني دالغليش",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/6/64/Kenny_Dalglish_2009_Singapore.jpg"
-      },
-      {
-        "points": 400,
         "question": "من نفّذ الركلة الركنية التي جاء منها هدف تعادل ريال مدريد القاتل ضد أتلتيكو مدريد في نهائي دوري أبطال أوروبا 2014؟",
         "answer": "لوكا مودريتش",
         "playerName": "لوكا مودريتش",
@@ -3581,54 +3426,6 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "من سجّل هدفي برشلونة في خسارته أمام بنفيكا في نهائي كأس أوروبا عام 1961؟",
-        "answer": "ساندور كوتشيش",
-        "playerName": "ساندور كوتشيش",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Kocsis_S%C3%A1ndor_Fortepan_261526.jpg/500px-Kocsis_S%C3%A1ndor_Fortepan_261526.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل في الوقت الإضافي هدف فوز فينورد على سيلتيك في نهائي كأس أوروبا عام 1970؟",
-        "answer": "أوفي كيندفال",
-        "playerName": "أوفي كيندفال",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Selectie_Zweedse_elftal_voor_WK_voetbal_in_trainingskamp_in_M%C3%B6nchen_Gladblach_n%2C_Bestanddeelnr_927-2498.jpg/500px-Selectie_Zweedse_elftal_voor_WK_voetbal_in_trainingskamp_in_M%C3%B6nchen_Gladblach_n%2C_Bestanddeelnr_927-2498.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل من بعيد هدف تعادل بايرن ميونخ القاتل ضد أتلتيكو مدريد في نهائي كأس أوروبا عام 1974، ليفرض مباراة إعادة؟",
-        "answer": "غيورغ شوارزنبيك",
-        "playerName": "غيورغ شوارزنبيك",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/75/Hans-Georg_Schwarzenbeck.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل من ركلة حرة هدف بايرن ميونخ الوحيد ضد سانت إتيان في نهائي كأس أوروبا عام 1976؟",
-        "answer": "فرانز روث",
-        "playerName": "فرانز روث",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/FranzBulleRoth001.jpg/500px-FranzBulleRoth001.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل هدف أستون فيلا الوحيد ضد بايرن ميونخ في نهائي كأس أوروبا عام 1982؟",
-        "answer": "بيتر ويث",
-        "playerName": "بيتر ويث",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Peter_Withe_%281982%29.jpg/500px-Peter_Withe_%281982%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل ركلة الترجيح الحاسمة لآيندهوفن ضد بنفيكا في نهائي كأس أوروبا عام 1988؟",
-        "answer": "أنتون يانسن",
-        "playerName": "أنتون يانسن"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل من ركلة حرة هدف برشلونة الوحيد ضد سامبدوريا في نهائي كأس أوروبا عام 1992؟",
-        "answer": "رونالد كومان",
-        "playerName": "رونالد كومان",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/2/29/%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0%C2%BB_0-4._24_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1166990_%28Ronald_Koeman%29.jpg"
-      },
-      {
-        "points": 600,
         "question": "من سجّل ركلة الترجيح الحاسمة ليوفنتوس ضد أياكس في نهائي دوري أبطال أوروبا عام 1996؟",
         "answer": "فلاديمير يوغوفيتش",
         "playerName": "فلاديمير يوغوفيتش",
@@ -3640,11 +3437,6 @@ const CATEGORIES = [
         "answer": "كريستيانو رونالدو",
         "playerName": "كريستيانو رونالدو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg"
-      },
-      {
-        "points": 200,
-        "question": "أي نادٍ فاز بأول خمس نسخ من كأس أوروبا بين عامي 1956 و1960؟",
-        "answer": "ريال مدريد"
       },
       {
         "points": 200,
@@ -3687,33 +3479,6 @@ const CATEGORIES = [
         "answer": "دييغو غودين",
         "playerName": "دييغو غودين",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Diego_God%C3%ADn_2018_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل أربعة أهداف لريال مدريد في فوزه 7-3 على آينتراخت فرانكفورت في نهائي كأس أوروبا عام 1960؟",
-        "answer": "فيرينتس بوشكاش",
-        "playerName": "فيرينتس بوشكاش",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ferenc_Puskas_en_1965.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل آخر هدفين لبنفيكا في فوزه 5-3 على ريال مدريد في نهائي كأس أوروبا عام 1962؟",
-        "answer": "أوزيبيو",
-        "playerName": "أوزيبيو",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Eusebio_en_1973.jpg/500px-Eusebio_en_1973.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من المدرب الذي قاد بورتو للفوز بكأس أوروبا عام 1987 ضد بايرن ميونخ؟",
-        "answer": "أرتور جورجي",
-        "playerName": "أرتور جورجي"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل برأسه هدف فوز أياكس الوحيد على يوفنتوس في نهائي كأس أوروبا عام 1973؟",
-        "answer": "جوني ريب",
-        "playerName": "جوني ريب",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Johnny_Rep_1974.jpg/500px-Johnny_Rep_1974.jpg"
       }
     ]
   },
@@ -7548,13 +7313,6 @@ const CATEGORIES = [
       },
       {
         "points": 200,
-        "question": "من سجّل هدف فوز هامبورغ على يوفنتوس في نهائي كأس أوروبا عام 1983؟",
-        "answer": "فيليكس ماغات",
-        "playerName": "فيليكس ماغات",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Felix_Magath_-_Kicken_mit_Herz_2024_01.jpg/500px-Felix_Magath_-_Kicken_mit_Herz_2024_01.jpg"
-      },
-      {
-        "points": 200,
         "question": "من سجّل هدفين لبوروسيا دورتموند في نهائي دوري أبطال أوروبا 1997 ضد يوفنتوس؟",
         "answer": "كارل هاينز ريدله",
         "playerName": "كارل هاينز ريدله",
@@ -7742,13 +7500,6 @@ const CATEGORIES = [
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Manoel_Francisco_dos_Santos-Garrincha.jpg/500px-Manoel_Francisco_dos_Santos-Garrincha.jpg"
       },
       {
-        "points": 200,
-        "question": "من قائد بايرن ميونخ الذي قاده للفوز بكأس أوروبا ثلاث مرات متتالية أعوام 1974 و1975 و1976، ولُقّب بـ«القيصر»؟",
-        "answer": "فرانز بيكنباور",
-        "playerName": "فرانز بيكنباور",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Franz_Beckenbauer_%281975%29.jpg/500px-Franz_Beckenbauer_%281975%29.jpg"
-      },
-      {
         "points": 400,
         "question": "من أول حارس مرمى يفوز بالكرة الذهبية، وكان ذلك عام 1963؟",
         "answer": "ليف ياشين، حارس الاتحاد السوفيتي ودينامو موسكو",
@@ -7797,13 +7548,6 @@ const CATEGORIES = [
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Johan_Cruijff_%281974%29.jpg/500px-Johan_Cruijff_%281974%29.jpg"
       },
       {
-        "points": 200,
-        "question": "من اللاعب الذي سجّل في خمس مباريات نهائية متتالية لكأس أوروبا مع ريال مدريد بين عامي 1956 و1960؟",
-        "answer": "ألفريدو دي ستيفانو",
-        "playerName": "ألفريدو دي ستيفانو",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Alfredo_Di_Stefano_River_Plate.jpg/500px-Alfredo_Di_Stefano_River_Plate.jpg"
-      },
-      {
         "points": 400,
         "question": "من أول مدافع يفوز بالكرة الذهبية، وكان ذلك عام 1972؟",
         "answer": "فرانز بيكنباور",
@@ -7850,13 +7594,6 @@ const CATEGORIES = [
         "answer": "ريفيلينو",
         "playerName": "ريفيلينو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Rivellino_1970.jpg/500px-Rivellino_1970.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من اللاعب الذي فاز بكأس أوروبا ست مرات مع ريال مدريد، وهو رقم قياسي مشترك في البطولة؟",
-        "answer": "فرانسيسكو خينتو",
-        "playerName": "فرانسيسكو خينتو",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/V.l.n.r._Amancio%2C_Miguel_Mu%C3%B1oz_%28trainer%29%2C_Gento%2C_Bestanddeelnr_924-4486_%28Gento_cropped%29.jpg/500px-V.l.n.r._Amancio%2C_Miguel_Mu%C3%B1oz_%28trainer%29%2C_Gento%2C_Bestanddeelnr_924-4486_%28Gento_cropped%29.jpg"
       },
       {
         "points": 200,
@@ -8004,13 +7741,6 @@ const CATEGORIES = [
         "answer": "دينيس لو",
         "playerName": "دينيس لو",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Denis_Law_%284x5_cropped%29.jpg/500px-Denis_Law_%284x5_cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من سجّل لمانشستر يونايتد في الوقت الإضافي ضد بنفيكا في نهائي كأس أوروبا 1968، بعد مراوغة الحارس؟",
-        "answer": "جورج بيست",
-        "playerName": "جورج بيست",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/George_best_1976.jpg/500px-George_best_1976.jpg"
       },
       {
         "points": 600,
@@ -11832,11 +11562,6 @@ const CATEGORIES = [
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Otto_Rehhagel_01-2.jpg/500px-Otto_Rehhagel_01-2.jpg"
       },
       {
-        "answer": "أرتور جورجي",
-        "points": 600,
-        "question": "من كان مدرب بورتو الفائز بكأس أوروبا عام 1987 ضد بايرن ميونخ؟"
-      },
-      {
         "answer": "سيزار لويس مينوتي",
         "points": 600,
         "question": "من كان مدرب منتخب الأرجنتين الفائز بكأس العالم عام 1978؟",
@@ -11865,25 +11590,11 @@ const CATEGORIES = [
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Richard_M%C3%B8ller_Nielsen_2010-10-01.JPG"
       },
       {
-        "points": 400,
-        "question": "من أول مدرب فاز بكأس أوروبا مع ناديين مختلفين: فينورد عام 1970 وهامبورغ عام 1983؟",
-        "answer": "إرنست هابل",
-        "playerName": "إرنست هابل",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ernst-Happel-01_%28cropped%29.jpg/500px-Ernst-Happel-01_%28cropped%29.jpg"
-      },
-      {
         "points": 600,
         "question": "من كان مدرب منتخب أوروغواي الفائز بأول نسخة من كأس العالم عام 1930؟",
         "answer": "ألبرتو سوبيتشي",
         "playerName": "ألبرتو سوبيتشي",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Suppici.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب ريد ستار بلغراد الفائز بكأس أوروبا عام 1991 ضد أولمبيك مارسيليا؟",
-        "answer": "ليوبكو بتروفيتش",
-        "playerName": "ليوبكو بتروفيتش",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Lupko_petrovich_in_2019.jpg/500px-Lupko_petrovich_in_2019.jpg"
       },
       {
         "points": 200,
@@ -11934,38 +11645,10 @@ const CATEGORIES = [
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Roberto_Mancini_Saudi_Arabia-South_Korea_match_2023_AFC_Asian_Cup.jpg"
       },
       {
-        "points": 400,
-        "question": "من كان مدرب سيلتيك الفائز بكأس أوروبا عام 1967 ضد إنتر ميلان؟",
-        "answer": "جوك ستاين",
-        "playerName": "جوك ستاين",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Trainer_Jock_Stein_van_Celtic_in_het_Hiltonhotel%2C_Bestanddeelnr_924-3395.jpg/500px-Trainer_Jock_Stein_van_Celtic_in_het_Hiltonhotel%2C_Bestanddeelnr_924-3395.jpg"
-      },
-      {
         "points": 600,
         "question": "من كان مدرب منتخب أوروغواي الفائز بكأس العالم عام 1950؟",
         "answer": "خوان لوبيز",
         "playerName": "خوان لوبيز"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب بنفيكا الفائز بكأس أوروبا عامي 1961 و1962؟",
-        "answer": "بيلا غوتمان",
-        "playerName": "بيلا غوتمان",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Guttmann_1953_%28cropped%29.JPG"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب ستيوا بوخارست الفائز بكأس أوروبا عام 1986 ضد برشلونة؟",
-        "answer": "إيميريش ييني",
-        "playerName": "إيميريش ييني",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Emerich_Jenei.jpg/500px-Emerich_Jenei.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب آيندهوفن الفائز بكأس أوروبا عام 1988 ضد بنفيكا؟",
-        "answer": "غوس هيدينك",
-        "playerName": "غوس هيدينك",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Guus_Hiddink_2012.jpg/500px-Guus_Hiddink_2012.jpg"
       },
       {
         "points": 200,
@@ -12025,26 +11708,6 @@ const CATEGORIES = [
       },
       {
         "points": 400,
-        "question": "من كان مدرب نوتنغهام فورست الفائز بكأس أوروبا عامي 1979 و1980؟",
-        "answer": "براين كلاف",
-        "playerName": "براين كلاف",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Aankomst_Nottingham_Forrest_op_Schiphol%2C_Ajax_1_tegenstanders_voor_de_Europa_Cup%2C_Bestanddeelnr_930-7831.jpg/500px-Aankomst_Nottingham_Forrest_op_Schiphol%2C_Ajax_1_tegenstanders_voor_de_Europa_Cup%2C_Bestanddeelnr_930-7831.jpg"
-      },
-      {
-        "points": 400,
-        "question": "من أول مدرب يفوز بكأس أوروبا ثلاث مرات، وحققها مع ليفربول أعوام 1977 و1978 و1981؟",
-        "answer": "بوب بايزلي",
-        "playerName": "بوب بايزلي"
-      },
-      {
-        "points": 400,
-        "question": "من كان مدرب ميلان الفائز بكأس أوروبا عامي 1989 و1990؟",
-        "answer": "أريغو ساكي",
-        "playerName": "أريغو ساكي",
-        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/5/58/Arrigo_Sacchi_2007_%28cropped%29.jpg"
-      },
-      {
-        "points": 400,
         "question": "من كان مدرب ميلان الذي فاز بدوري أبطال أوروبا عام 1994 بعد الفوز على برشلونة برباعية نظيفة في النهائي؟",
         "answer": "فابيو كابيلو",
         "playerName": "فابيو كابيلو",
@@ -12056,13 +11719,6 @@ const CATEGORIES = [
         "answer": "مارتشيلو ليبي",
         "playerName": "مارتشيلو ليبي",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Marcello_Lippi_at_China-Iran_press_conference_20190123.jpg"
-      },
-      {
-        "points": 400,
-        "question": "من كان مدرب برشلونة الفائز بأول كأس أوروبا في تاريخ النادي عام 1992 ضد سامبدوريا؟",
-        "answer": "يوهان كرويف",
-        "playerName": "يوهان كرويف",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Johan_Cruijff_%281974%29.jpg/500px-Johan_Cruijff_%281974%29.jpg"
       },
       {
         "points": 400,
@@ -12080,13 +11736,6 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "من كان مدرب إنتر ميلان الفائز بكأس أوروبا عامي 1964 و1965، وصاحب فريق «الغراندي إنتر»؟",
-        "answer": "هيلينيو هيريرا",
-        "playerName": "هيلينيو هيريرا",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/1973%E2%80%9374_Inter_Milan_-_Helenio_Herrera_%28cropped%29.jpg/500px-1973%E2%80%9374_Inter_Milan_-_Helenio_Herrera_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
         "question": "من كان مدرب منتخب هولندا الفائز ببطولة أمم أوروبا عام 1988، وهو لقبه الكبير الوحيد؟",
         "answer": "رينوس ميشيلز",
         "playerName": "رينوس ميشيلز",
@@ -12094,45 +11743,10 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "من كان مدرب يوفنتوس الفائز بكأس أوروبا عام 1985، ليكمل فوزه بالبطولات الأوروبية الثلاث الكبرى مع النادي نفسه؟",
-        "answer": "جيوفاني تراباتوني",
-        "playerName": "جيوفاني تراباتوني",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/FIFA_WC-qualification_2014_-_Austria_vs_Ireland_2013-09-10_-_Giovanni_Trapattoni_03_%28cropped%29.JPG/500px-FIFA_WC-qualification_2014_-_Austria_vs_Ireland_2013-09-10_-_Giovanni_Trapattoni_03_%28cropped%29.JPG"
-      },
-      {
-        "points": 600,
         "question": "من كان مدرب دينامو كييف الفائز بكأس الكؤوس الأوروبية عامي 1975 و1986؟",
         "answer": "فاليري لوبانوفسكي",
         "playerName": "فاليري لوبانوفسكي",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Valeri_Lobanovsky.jpg/500px-Valeri_Lobanovsky.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب أياكس الفائز بكأس أوروبا عامي 1972 و1973 بعد رحيل رينوس ميشيلز؟",
-        "answer": "شتيفان كوفاتش",
-        "playerName": "شتيفان كوفاتش",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Stefan_Kovacs.jpg/500px-Stefan_Kovacs.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب ميلان الفائز بأول كأس أوروبا في تاريخ النادي عام 1963 ضد بنفيكا؟",
-        "answer": "نيريو روكو",
-        "playerName": "نيريو روكو",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/1967%E2%80%9368_Milan_AC_-_Nereo_Rocco_%28cropped%29.jpg/500px-1967%E2%80%9368_Milan_AC_-_Nereo_Rocco_%28cropped%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من كان مدرب ريال مدريد الفائز بكأس أوروبا عامي 1960 و1966؟",
-        "answer": "ميغيل مونيوز",
-        "playerName": "ميغيل مونيوز",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Training_Real_Madrid_in_Amsterdam%2C_trainer_Munoz_%28kop%29.jpg/500px-Training_Real_Madrid_in_Amsterdam%2C_trainer_Munoz_%28kop%29.jpg"
-      },
-      {
-        "points": 600,
-        "question": "من أول مدرب يفوز بالبطولات الأوروبية الثلاث الكبرى للأندية: كأس أوروبا مع بايرن ميونخ 1974، وكأس الاتحاد الأوروبي مع بوروسيا مونشنغلادباخ 1979، وكأس الكؤوس مع برشلونة 1982؟",
-        "answer": "أودو لاتيك",
-        "playerName": "أودو لاتيك",
-        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Udo_Lattek.jpg/500px-Udo_Lattek.jpg"
       }
     ]
   },
@@ -12441,11 +12055,6 @@ const CATEGORIES = [
         "question": "ما نتيجة مباراة ألمانيا وإنجلترا في ميونخ بتصفيات كأس العالم عام 2001، التي سجل فيها مايكل أوين ثلاثية؟"
       },
       {
-        "answer": "فوز ريال مدريد 7-3",
-        "points": 600,
-        "question": "ما نتيجة نهائي كأس أوروبا عام 1960 بين ريال مدريد وآينتراخت فرانكفورت، التي سجل فيها فيرينتس بوشكاش أربعة أهداف؟"
-      },
-      {
         "answer": "فوز أستراليا 31-0",
         "points": 600,
         "question": "ما نتيجة مباراة أستراليا وساموا الأمريكية في تصفيات كأس العالم عام 2001، وهي أكبر نتيجة في مباراة دولية رسمية؟"
@@ -12474,11 +12083,6 @@ const CATEGORIES = [
         "points": 600,
         "question": "ما نتيجة نصف نهائي كأس العالم 1970 بين إيطاليا وألمانيا الغربية، المعروفة باسم «مباراة القرن»؟",
         "answer": "فوز إيطاليا 4-3 بعد الوقت الإضافي"
-      },
-      {
-        "points": 600,
-        "question": "ما نتيجة نهائي كأس أوروبا عام 1988 بين آيندهوفن وبنفيكا؟",
-        "answer": "التعادل 0-0، وفاز آيندهوفن بركلات الترجيح 6-5"
       },
       {
         "points": 200,
@@ -12524,11 +12128,6 @@ const CATEGORIES = [
         "points": 600,
         "question": "ما نتيجة مباراة أوروغواي والبرازيل الحاسمة في كأس العالم 1950 في ملعب ماراكانا؟",
         "answer": "فوز أوروغواي 2-1"
-      },
-      {
-        "points": 600,
-        "question": "ما نتيجة نهائي كأس أوروبا عام 1962 بين بنفيكا وريال مدريد؟",
-        "answer": "فوز بنفيكا 5-3"
       },
       {
         "points": 600,
@@ -12622,16 +12221,6 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "ما نتيجة نهائي كأس أوروبا عام 1967 بين سيلتيك وإنتر ميلان؟",
-        "answer": "فوز سيلتيك 2-1"
-      },
-      {
-        "points": 600,
-        "question": "ما نتيجة نهائي كأس أوروبا عام 1986 بين ستيوا بوخارست وبرشلونة؟",
-        "answer": "التعادل 0-0، وفاز ستيوا بوخارست بركلات الترجيح 2-0"
-      },
-      {
-        "points": 600,
         "question": "ما نتيجة نهائي كأس العالم 1966 بين إنجلترا وألمانيا الغربية؟",
         "answer": "فوز إنجلترا 4-2 بعد الوقت الإضافي"
       },
@@ -12689,11 +12278,6 @@ const CATEGORIES = [
         "question": "صح أو خطأ: فاز جيانلويجي بوفون بدوري أبطال أوروبا مرة واحدة مع يوفنتوس."
       },
       {
-        "answer": "صح",
-        "points": 600,
-        "question": "صح أو خطأ: فاز نوتنغهام فورست بكأس أوروبا مرتين متتاليتين عامي 1979 و1980."
-      },
-      {
         "answer": "خطأ، لم يسجل؛ أهداف فرنسا الثلاثة سجلها زين الدين زيدان (هدفان) وإيمانويل بيتي",
         "points": 600,
         "question": "صح أو خطأ: سجل رونالدو الظاهرة هدفًا لمنتخب البرازيل في نهائي كأس العالم 1998 ضد فرنسا."
@@ -12717,11 +12301,6 @@ const CATEGORIES = [
         "points": 400,
         "question": "صح أو خطأ: سجّل ليونيل ميسي هدفًا لبرشلونة في نهائي دوري أبطال أوروبا 2006 ضد أرسنال.",
         "answer": "خطأ: لم يلعب ميسي النهائي بسبب الإصابة، وسجّل هدفي برشلونة صامويل إيتو وجوليانو بيليتي"
-      },
-      {
-        "points": 600,
-        "question": "صح أو خطأ: فاز سيلتيك بكأس أوروبا عام 1967 بتشكيلة أساسية جميع لاعبيها اسكتلنديون.",
-        "answer": "صح"
       },
       {
         "points": 600,
@@ -12750,16 +12329,6 @@ const CATEGORIES = [
       },
       {
         "points": 400,
-        "question": "صح أو خطأ: فاز أياكس بكأس أوروبا ثلاث مرات متتالية أعوام 1971 و1972 و1973.",
-        "answer": "صح"
-      },
-      {
-        "points": 400,
-        "question": "صح أو خطأ: فاز دييغو مارادونا بكأس أوروبا مع نابولي.",
-        "answer": "خطأ: لم يفز مارادونا بكأس أوروبا؛ لقبه الأوروبي مع نابولي كان كأس الاتحاد الأوروبي عام 1989"
-      },
-      {
-        "points": 400,
         "question": "صح أو خطأ: فازت اليونان على البرتغال مرتين في يورو 2004: في مباراة الافتتاح وفي النهائي.",
         "answer": "صح"
       },
@@ -12777,11 +12346,6 @@ const CATEGORIES = [
         "points": 600,
         "question": "صح أو خطأ: لعب ألفريدو دي ستيفانو في كأس العالم مع الأرجنتين.",
         "answer": "خطأ: لم يلعب دي ستيفانو في كأس العالم أبدًا رغم لعبه للأرجنتين وكولومبيا وإسبانيا"
-      },
-      {
-        "points": 600,
-        "question": "صح أو خطأ: فاز النجم الأحمر بلغراد بكأس أوروبا عام 1991 بركلات الترجيح على أولمبيك مارسيليا.",
-        "answer": "صح"
       },
       {
         "points": 600,
@@ -12870,22 +12434,7 @@ const CATEGORIES = [
       },
       {
         "points": 600,
-        "question": "صح أو خطأ: فاز هامبورغ بكأس أوروبا عام 1983 على حساب يوفنتوس.",
-        "answer": "صح"
-      },
-      {
-        "points": 600,
-        "question": "صح أو خطأ: فاز فينورد بكأس أوروبا عام 1970 ليكون أول نادٍ هولندي يفوز بها.",
-        "answer": "صح"
-      },
-      {
-        "points": 600,
         "question": "صح أو خطأ: فازت تشيكوسلوفاكيا بيورو 1976 بركلة بانينكا الشهيرة في ركلات الترجيح ضد ألمانيا الغربية.",
-        "answer": "صح"
-      },
-      {
-        "points": 600,
-        "question": "صح أو خطأ: فاز أستون فيلا بكأس أوروبا عام 1982 على حساب بايرن ميونخ.",
         "answer": "صح"
       },
       {
@@ -12902,11 +12451,6 @@ const CATEGORIES = [
         "points": 600,
         "question": "صح أو خطأ: فاز ماركو فان باستن بكأس العالم مع هولندا.",
         "answer": "خطأ: لم يفز فان باستن بكأس العالم، ولقبه الكبير مع هولندا كان يورو 1988"
-      },
-      {
-        "points": 600,
-        "question": "صح أو خطأ: فاز مايكل لاودروب بكأس أوروبا مع يوفنتوس.",
-        "answer": "خطأ: فاز لاودروب بكأس أوروبا مع برشلونة عام 1992، لا مع يوفنتوس"
       }
     ]
   },
