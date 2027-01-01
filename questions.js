@@ -915,6 +915,83 @@ const CATEGORIES = [
         "answer": "جيوفاني تراباتوني",
         "playerName": "جيوفاني تراباتوني",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/FIFA_WC-qualification_2014_-_Austria_vs_Ireland_2013-09-10_-_Giovanni_Trapattoni_03_%28cropped%29.JPG/500px-FIFA_WC-qualification_2014_-_Austria_vs_Ireland_2013-09-10_-_Giovanni_Trapattoni_03_%28cropped%29.JPG"
+      },
+      {
+        "points": 200,
+        "question": "أي نادٍ هو الأكثر فوزًا بلقب الدوري الإيطالي عبر التاريخ؟",
+        "answer": "يوفنتوس"
+      },
+      {
+        "points": 200,
+        "question": "من المدافع الإيطالي الذي قضى مسيرته الاحترافية كاملة بقميص ميلان واعتزل عام 2009؟",
+        "answer": "باولو مالديني",
+        "playerName": "باولو مالديني",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Paolo_Maldini_AC_Milan_Technical_director_2018.jpg/500px-Paolo_Maldini_AC_Milan_Technical_director_2018.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من الهدّاف التاريخي لنادي يوفنتوس في جميع البطولات؟",
+        "answer": "أليساندرو دل بييرو",
+        "playerName": "أليساندرو دل بييرو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/25th_Laureus_World_Sports_Awards_-_Alessandro_Del_Piero_-_240421_155220_%28cropped%29_%28cropped%29.jpg/500px-25th_Laureus_World_Sports_Awards_-_Alessandro_Del_Piero_-_240421_155220_%28cropped%29_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "ما اسم الدرع الصغير الذي يضعه بطل الدوري الإيطالي على قميصه في الموسم التالي لفوزه باللقب؟",
+        "answer": "السكوديتو"
+      },
+      {
+        "points": 400,
+        "question": "من كان هدّاف الدوري الإيطالي في موسم 2006-2007 برصيد 26 هدفًا مع روما، وهو الموسم الذي غاب فيه يوفنتوس عن البطولة بسبب هبوطه إلى الدرجة الثانية؟",
+        "answer": "فرانشيسكو توتي",
+        "playerName": "فرانشيسكو توتي",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/4/42/KL-2018_%284%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من كان مدرب ميلان الفائز بلقب الدوري الإيطالي في موسم 2003-2004؟",
+        "answer": "كارلو أنشيلوتي",
+        "playerName": "كارلو أنشيلوتي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg/500px-Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من المدرب الذي فاز بلقب الدوري الإيطالي مع ثلاثة أندية مختلفة، آخرها نابولي في موسم 2024-2025 بعد يوفنتوس وإنتر ميلان؟",
+        "answer": "أنطونيو كونتي",
+        "playerName": "أنطونيو كونتي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/20150616_Antonio_Conte.jpg/500px-20150616_Antonio_Conte.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من المهاجم الهولندي الذي تصدّر هدّافي الدوري الإيطالي في موسم 1991-1992 برصيد 25 هدفًا مع ميلان؟",
+        "answer": "ماركو فان باستن",
+        "playerName": "ماركو فان باستن",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Marco_van_Basten_%282%29_%28cropped%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من المهاجم الألماني الذي سجّل خمسة أهداف في مباراة واحدة للاتسيو ضد بولونيا في الدوري الإيطالي عام 2013؟",
+        "answer": "ميروسلاف كلوزه",
+        "playerName": "ميروسلاف كلوزه",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg/500px-2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من المهاجم الأرجنتيني الذي سجّل في أول 11 مباراة متتالية من موسم 1994-1995 مع فيورنتينا، وهو رقم قياسي لبداية موسم في الدوري الإيطالي؟",
+        "answer": "غابرييل باتيستوتا",
+        "playerName": "غابرييل باتيستوتا",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/1/13/Omar_Batistuta_%282%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من أصغر لاعب شارك في مباراة بالدوري الإيطالي عبر التاريخ، بعمر 15 عامًا و274 يومًا مع بولونيا ضد جنوى عام 2021؟",
+        "answer": "ويزدوم أمي",
+        "playerName": "ويزدوم أمي"
+      },
+      {
+        "points": 600,
+        "question": "أي نادٍ حقق أكبر فوز في تاريخ الدوري الإيطالي بفوزه 10-0 على أليساندريا عام 1948؟",
+        "answer": "تورينو"
       }
     ]
   },
@@ -1251,6 +1328,82 @@ const CATEGORIES = [
         "answer": "باولو روسي",
         "playerName": "باولو روسي",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Paolo_Rossi_Vicenza.jpg/500px-Paolo_Rossi_Vicenza.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أي منتخب فاز بأول نسخة من كأس العالم عام 1930؟",
+        "answer": "أوروغواي"
+      },
+      {
+        "points": 200,
+        "question": "من الهدّاف التاريخي لكأس العالم برصيد 16 هدفًا؟",
+        "answer": "ميروسلاف كلوزه",
+        "playerName": "ميروسلاف كلوزه",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg/500px-2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أي منتخب هو الأكثر فوزًا بكأس العالم برصيد خمسة ألقاب؟",
+        "answer": "البرازيل"
+      },
+      {
+        "points": 200,
+        "question": "في أي دولة أُقيمت كأس العالم عام 2018؟",
+        "answer": "روسيا"
+      },
+      {
+        "points": 400,
+        "question": "من سجّل هدف فوز ألمانيا على الأرجنتين في الوقت الإضافي لنهائي كأس العالم 2014؟",
+        "answer": "ماريو غوتزه",
+        "playerName": "ماريو غوتزه",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Mario_G%C3%B6tze%2C_Germany_national_football_team_%2807%29.jpg/500px-Mario_G%C3%B6tze%2C_Germany_national_football_team_%2807%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من حارس مرمى الأرجنتين الذي تصدّى لركلتين في ركلات ترجيح نهائي كأس العالم 2022 ضد فرنسا؟",
+        "answer": "إيميليانو مارتينيز",
+        "playerName": "إيميليانو مارتينيز",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Emiliano_Martinez_Argentina_v_Spain_19_July_2026-269.jpg/500px-Emiliano_Martinez_Argentina_v_Spain_19_July_2026-269.jpg"
+      },
+      {
+        "points": 400,
+        "question": "أي منتخب كان أول منتخب آسيوي يصل إلى نصف نهائي كأس العالم، وكان ذلك عام 2002؟",
+        "answer": "كوريا الجنوبية"
+      },
+      {
+        "points": 400,
+        "question": "من كان قائد منتخب فرنسا الذي رفع كأس العالم عام 2018؟",
+        "answer": "هوغو لوريس",
+        "playerName": "هوغو لوريس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Hugo_Lloris_NYCFC_v_LAFC_17_October_2026-053_%28cropped%29.jpg/500px-Hugo_Lloris_NYCFC_v_LAFC_17_October_2026-053_%28cropped%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل من ركلة جزاء أسرع هدف في تاريخ نهائيات كأس العالم، بعد دقيقة واحدة فقط من بداية نهائي 1974؟",
+        "answer": "يوهان نيسكنز",
+        "playerName": "يوهان نيسكنز",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Johan_Neeskens_1974.jpg/500px-Johan_Neeskens_1974.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من أول لاعب سجّل أهدافًا في مباراتين نهائيتين متتاليتين لكأس العالم، عامي 1958 و1962؟",
+        "answer": "فافا",
+        "playerName": "فافا",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Vav%C3%A1_en_1962.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل هدف تعادل ألمانيا الغربية ضد إيطاليا في نهائي كأس العالم 1982 قبل أن تخسر 3-1؟",
+        "answer": "كارل هاينز رومينيغه",
+        "playerName": "كارل هاينز رومينيغه",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2015-02-06_Rummenigge_0370_%28cropped%29.JPG/500px-2015-02-06_Rummenigge_0370_%28cropped%29.JPG"
+      },
+      {
+        "points": 600,
+        "question": "من كان مدرب منتخب البرازيل الفائز بكأس العالم عام 2002؟",
+        "answer": "لويز فيليبي سكولاري",
+        "playerName": "لويز فيليبي سكولاري",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Felip%C3%A3o_cropped.jpg/500px-Felip%C3%A3o_cropped.jpg"
       }
     ]
   },
@@ -1918,6 +2071,82 @@ const CATEGORIES = [
         "points": 600,
         "question": "ناديان فقط وصلا إلى 100 نقطة في موسم واحد بالدوري الإسباني: ريال مدريد في 2011-2012؛ من النادي الآخر وفي أي موسم؟",
         "answer": "برشلونة في موسم 2012-2013"
+      },
+      {
+        "points": 200,
+        "question": "أي نادٍ هو الأكثر فوزًا بلقب الدوري الإسباني عبر التاريخ؟",
+        "answer": "ريال مدريد"
+      },
+      {
+        "points": 200,
+        "question": "من الهدّاف التاريخي للدوري الإسباني برصيد 474 هدفًا؟",
+        "answer": "ليونيل ميسي",
+        "playerName": "ليونيل ميسي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من كان قائد برشلونة عندما فاز بلقب الدوري الإسباني في موسم 2008-2009 ضمن ثلاثيته التاريخية؟",
+        "answer": "كارليس بويول",
+        "playerName": "كارليس بويول",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Premios_Goya_2020_-_Carles_Pujol.jpg/500px-Premios_Goya_2020_-_Carles_Pujol.jpg"
+      },
+      {
+        "points": 200,
+        "question": "ثلاثة أندية فقط لم تهبط أبدًا من الدوري الإسباني: ريال مدريد وبرشلونة؛ من النادي الثالث؟",
+        "answer": "أتلتيك بلباو"
+      },
+      {
+        "points": 400,
+        "question": "جائزة هدّاف الدوري الإسباني تحمل اسم «بيتشيتشي»؛ ما الاسم الحقيقي للمهاجم الذي لُقّب بهذا اللقب؟",
+        "answer": "رافائيل مورينو أرانزادي",
+        "playerName": "رافائيل مورينو أرانزادي"
+      },
+      {
+        "points": 400,
+        "question": "من المهاجم البرازيلي الذي تصدّر هدّافي الدوري الإسباني في موسمه الوحيد مع برشلونة 1996-1997 برصيد 34 هدفًا؟",
+        "answer": "رونالدو نازاريو",
+        "playerName": "رونالدو نازاريو"
+      },
+      {
+        "points": 400,
+        "question": "من كان مدرب أتلتيكو مدريد الفائز بثنائية الدوري الإسباني وكأس الملك في موسم 1995-1996؟",
+        "answer": "رادومير أنتيتش",
+        "playerName": "رادومير أنتيتش",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Radomir_Anti%C4%87.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من مدافع ديبورتيفو لاكورونيا الذي أضاع ركلة جزاء في الوقت بدل الضائع ضد فالنسيا في الجولة الأخيرة من موسم 1993-1994، ليذهب لقب الدوري إلى برشلونة؟",
+        "answer": "ميروسلاف دوكيتش",
+        "playerName": "ميروسلاف دوكيتش",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Miroslav_%C4%90uki%C4%87.jpg/500px-Miroslav_%C4%90uki%C4%87.jpg"
+      },
+      {
+        "points": 600,
+        "question": "أي نادٍ حقق أكبر فوز في تاريخ الدوري الإسباني بفوزه 12-1 على برشلونة عام 1931؟",
+        "answer": "أتلتيك بلباو"
+      },
+      {
+        "points": 600,
+        "question": "من اللاعب الذي سجّل في 21 مباراة متتالية بالدوري الإسباني خلال موسم 2012-2013، وهو رقم قياسي في تاريخ البطولة؟",
+        "answer": "ليونيل ميسي",
+        "playerName": "ليونيل ميسي",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من المهاجم الكولومبي الذي سجّل خمسة أهداف في مباراة واحدة لأتلتيكو مدريد ضد ديبورتيفو لاكورونيا في الدوري الإسباني عام 2012؟",
+        "answer": "راداميل فالكاو",
+        "playerName": "راداميل فالكاو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Radamel_Falcao_Garc%C3%ADa_en_Millonarios.jpg/500px-Radamel_Falcao_Garc%C3%ADa_en_Millonarios.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من المدرب الذي فاز بلقب الدوري الإسباني مع أتلتيكو مدريد في مطلع الخمسينيات، ثم مع برشلونة في أواخر الخمسينيات؟",
+        "answer": "هيلينيو هيريرا",
+        "playerName": "هيلينيو هيريرا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/1973%E2%80%9374_Inter_Milan_-_Helenio_Herrera_%28cropped%29.jpg/500px-1973%E2%80%9374_Inter_Milan_-_Helenio_Herrera_%28cropped%29.jpg"
       }
     ]
   },
@@ -2247,6 +2476,86 @@ const CATEGORIES = [
         "answer": "تيدي شيرينغهام",
         "playerName": "تيدي شيرينغهام",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Teddy_Sheringham_-_53492983124_%28original%29.jpg/500px-Teddy_Sheringham_-_53492983124_%28original%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من المدرب الذي قاد تشيلسي للفوز بأول لقب له في الدوري الإنجليزي الممتاز موسم 2004-2005؟",
+        "answer": "جوزيه مورينيو",
+        "playerName": "جوزيه مورينيو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jos%C3%A9_Mourinho_20250206_%281%29.jpg/500px-Jos%C3%A9_Mourinho_20250206_%281%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من كان قائد مانشستر يونايتد في موسم الثلاثية التاريخية 1998-1999؟",
+        "answer": "روي كين",
+        "playerName": "روي كين",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Roy_keane_2014.jpg/500px-Roy_keane_2014.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من سجّل هدفي أرسنال في فوزه على تشيلسي بنهائي كأس الاتحاد الإنجليزي عام 2020؟",
+        "answer": "بيير إيميريك أوباميانغ",
+        "playerName": "بيير إيميريك أوباميانغ",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg/500px-1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من المدرب الذي قاد ليفربول للفوز بالدوري الإنجليزي موسم 2019-2020 بعد غياب 30 عامًا عن اللقب؟",
+        "answer": "يورغن كلوب",
+        "playerName": "يورغن كلوب",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/2022-07-21_Fu%C3%9Fball%2C_M%C3%A4nner%2CFreundschaftsspiel%2C_RB_Leipzig_-_FC_Liverpool_1DX_2243_by_Stepro_%28cropped%29_%28cropped%29.jpg/500px-2022-07-21_Fu%C3%9Fball%2C_M%C3%A4nner%2CFreundschaftsspiel%2C_RB_Leipzig_-_FC_Liverpool_1DX_2243_by_Stepro_%28cropped%29_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من أول لاعب أفريقي يفوز بجائزة أفضل لاعب في إنجلترا من رابطة اللاعبين المحترفين، وذلك عام 2016 مع ليستر سيتي؟",
+        "answer": "رياض محرز",
+        "playerName": "رياض محرز",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mahrez_2021.jpg/500px-Mahrez_2021.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من أول لاعب وصل إلى 100 هدف في تاريخ الدوري الإنجليزي الممتاز؟",
+        "answer": "آلان شيرر",
+        "playerName": "آلان شيرر",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Alan_Shearer_2008.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من مهاجم توتنهام الذي سجّل خمسة أهداف في الفوز الشهير 9-1 على ويغان أتلتيك في الدوري الإنجليزي عام 2009؟",
+        "answer": "جيرمين ديفو",
+        "playerName": "جيرمين ديفو",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Jermain-Defoe_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من حارس سندرلاند صاحب التصدي المزدوج الشهير ضد ليدز يونايتد في نهائي كأس الاتحاد الإنجليزي عام 1973؟",
+        "answer": "جيم مونتغومري",
+        "playerName": "جيم مونتغومري"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل هاتريك لبلاكبول في نهائي كأس الاتحاد الإنجليزي عام 1953 الشهير بـ«نهائي ماثيوز» ضد بولتون واندررز؟",
+        "answer": "ستان مورتينسن",
+        "playerName": "ستان مورتينسن"
+      },
+      {
+        "points": 600,
+        "question": "من أول لاعب طُرد في تاريخ نهائيات كأس الاتحاد الإنجليزي، وكان مدافع مانشستر يونايتد ضد إيفرتون عام 1985؟",
+        "answer": "كيفن موران",
+        "playerName": "كيفن موران"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل هدف فوز لوتون تاون القاتل على أرسنال في نهائي كأس الرابطة الإنجليزية عام 1988؟",
+        "answer": "برايان شتاين",
+        "playerName": "برايان شتاين"
+      },
+      {
+        "points": 600,
+        "question": "من المدرب الذي قاد وولفرهامبتون واندررز للفوز بثلاثة ألقاب في الدوري الإنجليزي خلال الخمسينيات؟",
+        "answer": "ستان كوليس",
+        "playerName": "ستان كوليس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/StanCullisStatue.jpg/500px-StanCullisStatue.jpg"
       }
     ]
   },
@@ -2588,6 +2897,90 @@ const CATEGORIES = [
         "points": 600,
         "question": "أنا حارس مرمى سويدي، قُدت منتخب بلادي للمركز الثالث في كأس العالم 1994 وتصدّيت لركلات ترجيح حاسمة ضد رومانيا في ربع النهائي، واعتزلت وأنا صاحب الرقم القياسي لعدد المباريات الدولية مع السويد. من أنا؟",
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/4/41/Thomas_Ravelli_in_January_2014.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أنا مهاجم برازيلي، بدأت مع سانتوس ثم لعبت لبرشلونة، وانتقلت إلى باريس سان جيرمان عام 2017 في أغلى صفقة في تاريخ كرة القدم، ثم لعبت للهلال السعودي. من أنا؟",
+        "answer": "نيمار",
+        "playerName": "نيمار",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/500px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أنا مهاجم نرويجي، تألقت مع بوروسيا دورتموند ثم انتقلت إلى مانشستر سيتي عام 2022 وحققت معه الثلاثية في موسمي الأول. من أنا؟",
+        "answer": "إرلينغ هالاند",
+        "playerName": "إرلينغ هالاند",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أنا مهاجم فرنسي، لعبت لليون ثم قضيت 14 عامًا مع ريال مدريد، وفزت بالكرة الذهبية عام 2022 قبل انتقالي إلى الاتحاد السعودي. من أنا؟",
+        "answer": "كريم بنزيما",
+        "playerName": "كريم بنزيما",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Karim_Benzema_wearing_Real_Madrid_home_kit_2021-2022.jpg/500px-Karim_Benzema_wearing_Real_Madrid_home_kit_2021-2022.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أنا لاعب وسط إنجليزي، لعبت لبوروسيا دورتموند ثم انتقلت إلى ريال مدريد عام 2023 وفزت معه بدوري أبطال أوروبا في موسمي الأول. من أنا؟",
+        "answer": "جود بيلينغهام",
+        "playerName": "جود بيلينغهام",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/500px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "أنا جناح فرنسي، لعبت لمارسيليا ثم قضيت 12 عامًا مع بايرن ميونخ فزت فيها بدوري أبطال أوروبا عام 2013، ووصلت مع منتخب بلادي إلى نهائي كأس العالم 2006. من أنا؟",
+        "answer": "فرانك ريبيري",
+        "playerName": "فرانك ريبيري",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Franck_Ribery_2019_%28cropped%29.jpg/500px-Franck_Ribery_2019_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "أنا صانع ألعاب إسباني، لعبت لفالنسيا ثم صرت أسطورة في مانشستر سيتي، وفزت مع منتخب بلادي بكأس العالم 2010 وباليورو عامي 2008 و2012. من أنا؟",
+        "answer": "دافيد سيلفا",
+        "playerName": "دافيد سيلفا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/David_Silva_2017.jpg/500px-David_Silva_2017.jpg"
+      },
+      {
+        "points": 400,
+        "question": "أنا مدافع إسباني، بدأت مع برشلونة ثم لعبت لمانشستر يونايتد وفزت معه بدوري أبطال أوروبا 2008، ثم عدت لبرشلونة وفزت معه بالبطولة ثلاث مرات أخرى وبكأس العالم 2010. من أنا؟",
+        "answer": "جيرارد بيكيه",
+        "playerName": "جيرارد بيكيه",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg"
+      },
+      {
+        "points": 400,
+        "question": "أنا مهاجم كولومبي، فزت بالدوري الأوروبي مع بورتو عام 2011 ثم مع أتلتيكو مدريد عام 2012، ولعبت أيضًا لموناكو ومانشستر يونايتد وتشيلسي. من أنا؟",
+        "answer": "راداميل فالكاو",
+        "playerName": "راداميل فالكاو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Radamel_Falcao_Garc%C3%ADa_en_Millonarios.jpg/500px-Radamel_Falcao_Garc%C3%ADa_en_Millonarios.jpg"
+      },
+      {
+        "points": 600,
+        "question": "أنا حارس مرمى سوفيتي قضيت مسيرتي كلها مع دينامو موسكو، وأنا الحارس الوحيد في التاريخ الذي فاز بالكرة الذهبية، وكان ذلك عام 1963. من أنا؟",
+        "answer": "ليف ياشين",
+        "playerName": "ليف ياشين",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/LevYashin.JPG/500px-LevYashin.JPG"
+      },
+      {
+        "points": 600,
+        "question": "أنا جناح من أيرلندا الشمالية، فزت بكأس أوروبا والكرة الذهبية مع مانشستر يونايتد عام 1968، لكنني لم ألعب أبدًا في كأس العالم لأن منتخب بلادي لم يتأهل في عهدي. من أنا؟",
+        "answer": "جورج بست",
+        "playerName": "جورج بست",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/George_best_1976.jpg/500px-George_best_1976.jpg"
+      },
+      {
+        "points": 600,
+        "question": "أنا مهاجم ألماني، سجّلت هدف الفوز في نهائي كأس العالم 1974 ضد هولندا، وفزت بكأس أوروبا ثلاث مرات متتالية مع بايرن ميونخ. من أنا؟",
+        "answer": "غيرد مولر",
+        "playerName": "غيرد مولر",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Gerd_M%C3%BCller_c1973_%28cropped%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "أنا لاعب وسط إنجليزي، نجوت من كارثة ميونخ الجوية عام 1958، ثم فزت بكأس العالم 1966 وكأس أوروبا 1968 مع مانشستر يونايتد. من أنا؟",
+        "answer": "بوبي تشارلتون",
+        "playerName": "بوبي تشارلتون",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/LondonHouseAmsterdam1966_Bobby_Charlton.jpg/500px-LondonHouseAmsterdam1966_Bobby_Charlton.jpg"
       }
     ]
   },
@@ -2926,6 +3319,87 @@ const CATEGORIES = [
         "answer": "فلاديمير يوغوفيتش",
         "playerName": "فلاديمير يوغوفيتش",
         "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Jugovic_2019.jpg/500px-Jugovic_2019.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من سجّل ركلة الترجيح الحاسمة لريال مدريد ضد أتلتيكو مدريد في نهائي دوري أبطال أوروبا عام 2016؟",
+        "answer": "كريستيانو رونالدو",
+        "playerName": "كريستيانو رونالدو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "أي نادٍ فاز بأول خمس نسخ من كأس أوروبا بين عامي 1956 و1960؟",
+        "answer": "ريال مدريد"
+      },
+      {
+        "points": 200,
+        "question": "من مدرب برشلونة الفائز بدوري أبطال أوروبا عام 2009 ضد مانشستر يونايتد في موسم السداسية؟",
+        "answer": "بيب غوارديولا",
+        "playerName": "بيب غوارديولا",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Josep_Guardiola_2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2797_%28cropped%29.jpg/500px-Josep_Guardiola_2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2797_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "من كان قائد ليفربول الذي رفع كأس دوري أبطال أوروبا عام 2019 بعد الفوز على توتنهام؟",
+        "answer": "جوردان هندرسون",
+        "playerName": "جوردان هندرسون",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Jordan_Henderson_England_v_Ghana_23_June_2026-029_%28cropped%29.jpg/500px-Jordan_Henderson_England_v_Ghana_23_June_2026-029_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من سجّل أسرع هدف في تاريخ نهائيات دوري أبطال أوروبا، بعد 52 ثانية لميلان ضد ليفربول عام 2005؟",
+        "answer": "باولو مالديني",
+        "playerName": "باولو مالديني",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Paolo_Maldini_AC_Milan_Technical_director_2018.jpg/500px-Paolo_Maldini_AC_Milan_Technical_director_2018.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من اللاعب الوحيد الفائز بدوري أبطال أوروبا مع ثلاثة أندية مختلفة: أياكس وريال مدريد وميلان؟",
+        "answer": "كلارنس سيدورف",
+        "playerName": "كلارنس سيدورف",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg/500px-Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من حارس تشيلسي الذي تصدى لركلة جزاء أريين روبن في الوقت الإضافي لنهائي دوري أبطال أوروبا عام 2012 ضد بايرن ميونخ؟",
+        "answer": "بيتر تشيك",
+        "playerName": "بيتر تشيك",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg"
+      },
+      {
+        "points": 400,
+        "question": "من سجّل برأسه هدف تقدّم أتلتيكو مدريد على ريال مدريد في نهائي دوري أبطال أوروبا عام 2014؟",
+        "answer": "دييغو غودين",
+        "playerName": "دييغو غودين",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Diego_God%C3%ADn_2018_%28cropped%29.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل أربعة أهداف لريال مدريد في فوزه 7-3 على آينتراخت فرانكفورت في نهائي كأس أوروبا عام 1960؟",
+        "answer": "فيرينتس بوشكاش",
+        "playerName": "فيرينتس بوشكاش",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ferenc_Puskas_en_1965.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل آخر هدفين لبنفيكا في فوزه 5-3 على ريال مدريد في نهائي كأس أوروبا عام 1962؟",
+        "answer": "أوزيبيو",
+        "playerName": "أوزيبيو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Eusebio_en_1973.jpg/500px-Eusebio_en_1973.jpg"
+      },
+      {
+        "points": 600,
+        "question": "من المدرب الذي قاد بورتو للفوز بكأس أوروبا عام 1987 ضد بايرن ميونخ؟",
+        "answer": "أرتور جورجي",
+        "playerName": "أرتور جورجي"
+      },
+      {
+        "points": 600,
+        "question": "من سجّل برأسه هدف فوز أياكس الوحيد على يوفنتوس في نهائي كأس أوروبا عام 1973؟",
+        "answer": "جوني ريب",
+        "playerName": "جوني ريب",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Johnny_Rep_1974.jpg/500px-Johnny_Rep_1974.jpg"
       }
     ]
   },
@@ -5512,6 +5986,720 @@ const CATEGORIES = [
           }
         ],
         "playerImg": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Ivan_Rakiti%C4%87_2020_%28cropped%29.jpg"
+      },
+      {
+        "points": 200,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "تييري هنري",
+        "playerName": "تييري هنري",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg/500px-Thierry_Henry_%2851649035951%29_%28cropped%29.jpg",
+        "career": [
+          {
+            "season": "98/99",
+            "from": "موناكو",
+            "to": "يوفنتوس",
+            "fee": "-"
+          },
+          {
+            "season": "99/00",
+            "from": "يوفنتوس",
+            "to": "أرسنال",
+            "fee": "€16.10m"
+          },
+          {
+            "season": "07/08",
+            "from": "أرسنال",
+            "to": "برشلونة",
+            "fee": "€24.00m"
+          },
+          {
+            "season": "10/11",
+            "from": "برشلونة",
+            "to": "نيويورك ريد بولز",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "11/12",
+            "from": "نيويورك ريد بولز",
+            "to": "أرسنال",
+            "fee": "إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "أرسنال",
+            "to": "نيويورك ريد بولز",
+            "fee": "عودة من إعارة"
+          }
+        ]
+      },
+      {
+        "points": 200,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "سيرخيو راموس",
+        "playerName": "سيرخيو راموس",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sergio_Ramos_Interview_2021_%28cropped%29.jpg",
+        "career": [
+          {
+            "season": "05/06",
+            "from": "إشبيلية",
+            "to": "ريال مدريد",
+            "fee": "€27.00m"
+          },
+          {
+            "season": "21/22",
+            "from": "ريال مدريد",
+            "to": "باريس سان جيرمان",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "23/24",
+            "from": "باريس سان جيرمان",
+            "to": "إشبيلية",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "24/25",
+            "from": "إشبيلية",
+            "to": "مونتيري",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 200,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "توني كروس",
+        "playerName": "توني كروس",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Toni_Kroos_Real_Madrid_2021.jpg/500px-Toni_Kroos_Real_Madrid_2021.jpg",
+        "career": [
+          {
+            "season": "08/09",
+            "from": "بايرن ميونخ",
+            "to": "باير ليفركوزن",
+            "fee": "إعارة"
+          },
+          {
+            "season": "10/11",
+            "from": "باير ليفركوزن",
+            "to": "بايرن ميونخ",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "14/15",
+            "from": "بايرن ميونخ",
+            "to": "ريال مدريد",
+            "fee": "€25.00m"
+          }
+        ]
+      },
+      {
+        "points": 200,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "هاري كين",
+        "playerName": "هاري كين",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg/500px-Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg",
+        "career": [
+          {
+            "season": "10/11",
+            "from": "توتنهام هوتسبير",
+            "to": "ليتون أورينت",
+            "fee": "إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "ليتون أورينت",
+            "to": "توتنهام هوتسبير",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "توتنهام هوتسبير",
+            "to": "ميلوول",
+            "fee": "إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "ميلوول",
+            "to": "توتنهام هوتسبير",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "توتنهام هوتسبير",
+            "to": "نورويتش سيتي",
+            "fee": "إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "نورويتش سيتي",
+            "to": "توتنهام هوتسبير",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "توتنهام هوتسبير",
+            "to": "ليستر سيتي",
+            "fee": "إعارة"
+          },
+          {
+            "season": "13/14",
+            "from": "ليستر سيتي",
+            "to": "توتنهام هوتسبير",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "23/24",
+            "from": "توتنهام هوتسبير",
+            "to": "بايرن ميونخ",
+            "fee": "€95.00m"
+          }
+        ]
+      },
+      {
+        "points": 400,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "روميلو لوكاكو",
+        "playerName": "روميلو لوكاكو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg/500px-Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg",
+        "career": [
+          {
+            "season": "11/12",
+            "from": "أندرلخت",
+            "to": "تشيلسي",
+            "fee": "€15.00m"
+          },
+          {
+            "season": "12/13",
+            "from": "تشيلسي",
+            "to": "وست بروميتش ألبيون",
+            "fee": "إعارة"
+          },
+          {
+            "season": "13/14",
+            "from": "وست بروميتش ألبيون",
+            "to": "تشيلسي",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "13/14",
+            "from": "تشيلسي",
+            "to": "إيفرتون",
+            "fee": "إعارة"
+          },
+          {
+            "season": "14/15",
+            "from": "تشيلسي",
+            "to": "إيفرتون",
+            "fee": "€35.36m"
+          },
+          {
+            "season": "17/18",
+            "from": "إيفرتون",
+            "to": "مانشستر يونايتد",
+            "fee": "€84.70m"
+          },
+          {
+            "season": "19/20",
+            "from": "مانشستر يونايتد",
+            "to": "إنتر ميلان",
+            "fee": "€74.00m"
+          },
+          {
+            "season": "21/22",
+            "from": "إنتر ميلان",
+            "to": "تشيلسي",
+            "fee": "€113.00m"
+          },
+          {
+            "season": "22/23",
+            "from": "تشيلسي",
+            "to": "إنتر ميلان",
+            "fee": "إعارة"
+          },
+          {
+            "season": "23/24",
+            "from": "إنتر ميلان",
+            "to": "تشيلسي",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "23/24",
+            "from": "تشيلسي",
+            "to": "روما",
+            "fee": "إعارة"
+          },
+          {
+            "season": "24/25",
+            "from": "روما",
+            "to": "تشيلسي",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "24/25",
+            "from": "تشيلسي",
+            "to": "نابولي",
+            "fee": "€30.00m"
+          }
+        ]
+      },
+      {
+        "points": 400,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "فيليبي كوتينيو",
+        "playerName": "فيليبي كوتينيو",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Philippe_Coutinho_850_1692.jpg/500px-20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Philippe_Coutinho_850_1692.jpg",
+        "career": [
+          {
+            "season": "10/11",
+            "from": "فاسكو دا غاما",
+            "to": "إنتر ميلان",
+            "fee": "€3.80m"
+          },
+          {
+            "season": "11/12",
+            "from": "إنتر ميلان",
+            "to": "إسبانيول",
+            "fee": "إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "إسبانيول",
+            "to": "إنتر ميلان",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "إنتر ميلان",
+            "to": "ليفربول",
+            "fee": "€13.00m"
+          },
+          {
+            "season": "17/18",
+            "from": "ليفربول",
+            "to": "برشلونة",
+            "fee": "€135.00m"
+          },
+          {
+            "season": "19/20",
+            "from": "برشلونة",
+            "to": "بايرن ميونخ",
+            "fee": "إعارة"
+          },
+          {
+            "season": "20/21",
+            "from": "بايرن ميونخ",
+            "to": "برشلونة",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "21/22",
+            "from": "برشلونة",
+            "to": "أستون فيلا",
+            "fee": "إعارة"
+          },
+          {
+            "season": "22/23",
+            "from": "برشلونة",
+            "to": "أستون فيلا",
+            "fee": "€20.00m"
+          },
+          {
+            "season": "23/24",
+            "from": "أستون فيلا",
+            "to": "الدحيل",
+            "fee": "إعارة"
+          },
+          {
+            "season": "24/25",
+            "from": "الدحيل",
+            "to": "أستون فيلا",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "24/25",
+            "from": "أستون فيلا",
+            "to": "فاسكو دا غاما",
+            "fee": "إعارة"
+          },
+          {
+            "season": "25/26",
+            "from": "أستون فيلا",
+            "to": "فاسكو دا غاما",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 400,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "إدينسون كافاني",
+        "playerName": "إدينسون كافاني",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/PALMEIRAS_X_BOCA_JUNIORS_-_COPA_LIBERTADORES_2023_-_53286889335_%28cropped_2%29.jpg/500px-PALMEIRAS_X_BOCA_JUNIORS_-_COPA_LIBERTADORES_2023_-_53286889335_%28cropped_2%29.jpg",
+        "career": [
+          {
+            "season": "06/07",
+            "from": "دانوبيو",
+            "to": "باليرمو",
+            "fee": "-"
+          },
+          {
+            "season": "10/11",
+            "from": "باليرمو",
+            "to": "نابولي",
+            "fee": "إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "باليرمو",
+            "to": "نابولي",
+            "fee": "€12.00m"
+          },
+          {
+            "season": "13/14",
+            "from": "نابولي",
+            "to": "باريس سان جيرمان",
+            "fee": "€64.50m"
+          },
+          {
+            "season": "20/21",
+            "from": "باريس سان جيرمان",
+            "to": "مانشستر يونايتد",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "22/23",
+            "from": "مانشستر يونايتد",
+            "to": "فالنسيا",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "23/24",
+            "from": "فالنسيا",
+            "to": "بوكا جونيورز",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 400,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "أليكسيس سانشيز",
+        "playerName": "أليكسيس سانشيز",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Alexis_S%C3%A1nchez_2017.jpg/500px-Alexis_S%C3%A1nchez_2017.jpg",
+        "career": [
+          {
+            "season": "06/07",
+            "from": "كوبريلوا",
+            "to": "أودينيزي",
+            "fee": "-"
+          },
+          {
+            "season": "06/07",
+            "from": "أودينيزي",
+            "to": "كولو كولو",
+            "fee": "إعارة"
+          },
+          {
+            "season": "07/08",
+            "from": "كولو كولو",
+            "to": "أودينيزي",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "07/08",
+            "from": "أودينيزي",
+            "to": "ريفر بليت",
+            "fee": "إعارة"
+          },
+          {
+            "season": "08/09",
+            "from": "ريفر بليت",
+            "to": "أودينيزي",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "أودينيزي",
+            "to": "برشلونة",
+            "fee": "€26.00m"
+          },
+          {
+            "season": "14/15",
+            "from": "برشلونة",
+            "to": "أرسنال",
+            "fee": "€42.50m"
+          },
+          {
+            "season": "17/18",
+            "from": "أرسنال",
+            "to": "مانشستر يونايتد",
+            "fee": "€34.00m"
+          },
+          {
+            "season": "19/20",
+            "from": "مانشستر يونايتد",
+            "to": "إنتر ميلان",
+            "fee": "إعارة"
+          },
+          {
+            "season": "20/21",
+            "from": "مانشستر يونايتد",
+            "to": "إنتر ميلان",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "22/23",
+            "from": "إنتر ميلان",
+            "to": "مارسيليا",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "23/24",
+            "from": "مارسيليا",
+            "to": "إنتر ميلان",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "25/26",
+            "from": "إنتر ميلان",
+            "to": "إشبيلية",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 600,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "كلارنس سيدورف",
+        "playerName": "كلارنس سيدورف",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg/500px-Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg",
+        "career": [
+          {
+            "season": "95/96",
+            "from": "أياكس",
+            "to": "سامبدوريا",
+            "fee": "-"
+          },
+          {
+            "season": "96/97",
+            "from": "سامبدوريا",
+            "to": "ريال مدريد",
+            "fee": "-"
+          },
+          {
+            "season": "99/00",
+            "from": "ريال مدريد",
+            "to": "إنتر ميلان",
+            "fee": "-"
+          },
+          {
+            "season": "02/03",
+            "from": "إنتر ميلان",
+            "to": "ميلان",
+            "fee": "-"
+          },
+          {
+            "season": "12/13",
+            "from": "ميلان",
+            "to": "بوتافوغو",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 600,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "ريفالدو",
+        "playerName": "ريفالدو",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Rivaldo.jpg",
+        "career": [
+          {
+            "season": "92/93",
+            "from": "سانتا كروز",
+            "to": "موغي ميريم",
+            "fee": "-"
+          },
+          {
+            "season": "93/94",
+            "from": "موغي ميريم",
+            "to": "كورينثيانز",
+            "fee": "إعارة"
+          },
+          {
+            "season": "94/95",
+            "from": "كورينثيانز",
+            "to": "موغي ميريم",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "94/95",
+            "from": "موغي ميريم",
+            "to": "بالميراس",
+            "fee": "-"
+          },
+          {
+            "season": "96/97",
+            "from": "بالميراس",
+            "to": "ديبورتيفو لاكورونيا",
+            "fee": "-"
+          },
+          {
+            "season": "97/98",
+            "from": "ديبورتيفو لاكورونيا",
+            "to": "برشلونة",
+            "fee": "-"
+          },
+          {
+            "season": "02/03",
+            "from": "برشلونة",
+            "to": "ميلان",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "04/05",
+            "from": "ميلان",
+            "to": "أولمبياكوس",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "07/08",
+            "from": "أولمبياكوس",
+            "to": "أيك أثينا",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "08/09",
+            "from": "أيك أثينا",
+            "to": "بونيودكور",
+            "fee": "-"
+          },
+          {
+            "season": "10/11",
+            "from": "بونيودكور",
+            "to": "ساو باولو",
+            "fee": "إعارة"
+          },
+          {
+            "season": "11/12",
+            "from": "ساو باولو",
+            "to": "بونيودكور",
+            "fee": "عودة من إعارة"
+          },
+          {
+            "season": "12/13",
+            "from": "بونيودكور",
+            "to": "كابوسكورب",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "13/14",
+            "from": "كابوسكورب",
+            "to": "ساو كايتانو",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "14/15",
+            "from": "ساو كايتانو",
+            "to": "موغي ميريم",
+            "fee": "انتقال حر"
+          }
+        ]
+      },
+      {
+        "points": 600,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "هنريك لارسون",
+        "playerName": "هنريك لارسون",
+        "playerImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Henrik_Larsson_in_Jan_2014.jpg/500px-Henrik_Larsson_in_Jan_2014.jpg",
+        "career": [
+          {
+            "season": "92/93",
+            "from": "هوغابورغ",
+            "to": "هلسينغبورغ",
+            "fee": "-"
+          },
+          {
+            "season": "93/94",
+            "from": "هلسينغبورغ",
+            "to": "فينورد",
+            "fee": "-"
+          },
+          {
+            "season": "97/98",
+            "from": "فينورد",
+            "to": "سلتيك",
+            "fee": "-"
+          },
+          {
+            "season": "04/05",
+            "from": "سلتيك",
+            "to": "برشلونة",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "06/07",
+            "from": "برشلونة",
+            "to": "هلسينغبورغ",
+            "fee": "انتقال حر"
+          },
+          {
+            "season": "06/07",
+            "from": "هلسينغبورغ",
+            "to": "مانشستر يونايتد",
+            "fee": "إعارة"
+          },
+          {
+            "season": "06/07",
+            "from": "مانشستر يونايتد",
+            "to": "هلسينغبورغ",
+            "fee": "عودة من إعارة"
+          }
+        ]
+      },
+      {
+        "points": 600,
+        "question": "هذا سجل انتقالات لاعب من Transfermarkt: من هو؟",
+        "answer": "خوان رومان ريكيلمي",
+        "playerName": "خوان رومان ريكيلمي",
+        "playerImg": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Juan_Rom%C3%A1n_Riquelme_-_2019.jpg",
+        "career": [
+          {
+            "season": "02/03",
+            "from": "بوكا جونيورز",
+            "to": "برشلونة",
+            "fee": "€11.00m"
+          },
+          {
+            "season": "03/04",
+            "from": "برشلونة",
+            "to": "فياريال",
+            "fee": "إعارة"
+          },
+          {
+            "season": "05/06",
+            "from": "برشلونة",
+            "to": "فياريال",
+            "fee": "€7.00m"
+          },
+          {
+            "season": "06/07",
+            "from": "فياريال",
+            "to": "بوكا جونيورز",
+            "fee": "إعارة"
+          },
+          {
+            "season": "07/08",
+            "from": "فياريال",
+            "to": "بوكا جونيورز",
+            "fee": "-"
+          },
+          {
+            "season": "14/15",
+            "from": "بوكا جونيورز",
+            "to": "أرجنتينوس جونيورز",
+            "fee": "انتقال حر"
+          }
+        ]
       }
     ]
   },
@@ -11701,6 +12889,78 @@ const CATEGORIES = [
         "question": "شعار أي نادٍ هذا؟",
         "answer": "ريال سوسيداد",
         "logoImg": "https://www.pngplay.com/wp-content/uploads/13/Real-Sociedad-Transparent-PNG.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "الهلال",
+        "logoImg": "https://www.pngmart.com/files/22/Al-Hilal-FC-PNG-Pic.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "إنتر ميامي",
+        "logoImg": "https://image.pngaaa.com/302/4972302-middle.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "بوكا جونيورز",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Boca_Juniors_logo18.svg/500px-Boca_Juniors_logo18.svg.png"
+      },
+      {
+        "points": 200,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "فلامنغو",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Clube_de_Regatas_do_Flamengo_logo.svg/500px-Clube_de_Regatas_do_Flamengo_logo.svg.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "لاتسيو",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Lazio_through_the_ages_2025.jpg/500px-Lazio_through_the_ages_2025.jpg"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "فيورنتينا",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg/500px-ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "موناكو",
+        "logoImg": "https://images.seeklogo.com/logo-png/31/1/monaco-logo-png_seeklogo-317400.png"
+      },
+      {
+        "points": 400,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "وولفرهامبتون واندررز",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Wolverhampton_Wanderers_FC_crest.svg/500px-Wolverhampton_Wanderers_FC_crest.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "ستيوا بوخارست",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fcsb-logo.svg/500px-Fcsb-logo.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "النجم الأحمر بلغراد",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c2/Red_Star_Belgrade_crest.svg/500px-Red_Star_Belgrade_crest.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "دينامو كييف",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Futbolny_Klub_Dynamo_Kyiv_logo.svg/500px-Futbolny_Klub_Dynamo_Kyiv_logo.svg.png"
+      },
+      {
+        "points": 600,
+        "question": "شعار أي نادٍ هذا؟",
+        "answer": "سانت إتيان",
+        "logoImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/St_Etienne_Stade_Geoffroy_Guichard.jpg/500px-St_Etienne_Stade_Geoffroy_Guichard.jpg"
       }
     ]
   }
