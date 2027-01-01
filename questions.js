@@ -678,16 +678,16 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "ويلي سانيول": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/%E1%83%95%E1%83%98%E1%83%9A%E1%83%98_%E1%83%A1%E1%83%90%E1%83%9C%E1%83%98%E1%83%9D%E1%83%9A%E1%83%98.jpg/250px-%E1%83%95%E1%83%98%E1%83%9A%E1%83%98_%E1%83%A1%E1%83%90%E1%83%9C%E1%83%98%E1%83%9D%E1%83%9A%E1%83%98.jpg",
-          "ليليان تورام": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lilian_Thuram_-_F%C3%A9vrier_2013.jpg/250px-Lilian_Thuram_-_F%C3%A9vrier_2013.jpg",
-          "ويليام غالاس": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/William_Gallas_2018_%282%29.jpg/250px-William_Gallas_2018_%282%29.jpg",
+          "ويلي سانيول": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Willy_Sagnol_2007.jpg/330px-Willy_Sagnol_2007.jpg",
+          "ليليان تورام": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Lilian_Thuram_-_001.jpg/330px-Lilian_Thuram_-_001.jpg",
+          "ويليام غالاس": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/William_Gallas.jpg/330px-William_Gallas.jpg",
           "إريك أبيدال": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/%C3%89ric_Abidal_-_001.jpg/250px-%C3%89ric_Abidal_-_001.jpg",
-          "فرانك ريبيري": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Franck_Ribery_2019_%28cropped%29.jpg/250px-Franck_Ribery_2019_%28cropped%29.jpg",
-          "باتريك فييرا": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Patrick_Vieira_NYCFC_%28cropped%29.JPG/250px-Patrick_Vieira_NYCFC_%28cropped%29.JPG",
-          "كلود ماكيليلي": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Claude_Mak%C3%A9l%C3%A9l%C3%A9_%2853557564951%29_%28cropped%29.jpg/250px-Claude_Mak%C3%A9l%C3%A9l%C3%A9_%2853557564951%29_%28cropped%29.jpg",
-          "فلوران مالودا": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Malouda2012.JPG/250px-Malouda2012.JPG",
-          "زين الدين زيدان": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg/250px-Zinedine_Zidane_by_Tasnim_03.jpg",
-          "تييري هنري": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg/250px-Thierry_Henry_%2851649035951%29_%28cropped%29.jpg"
+          "فرانك ريبيري": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Franck_Ribery_2008.jpg/330px-Franck_Ribery_2008.jpg",
+          "باتريك فييرا": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Patrick_Vieira_-_Inter_Mailand_%281%29.jpg/330px-Patrick_Vieira_-_Inter_Mailand_%281%29.jpg",
+          "كلود ماكيليلي": "https://upload.wikimedia.org/wikipedia/commons/0/03/Claude_Mak%C3%A9l%C3%A9l%C3%A9.jpg",
+          "فلوران مالودا": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Florent_Malouda_18-10-2008_1.jpg/330px-Florent_Malouda_18-10-2008_1.jpg",
+          "زين الدين زيدان": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Zinedine_zidane_wcf_2006-edit.jpg/330px-Zinedine_zidane_wcf_2006-edit.jpg",
+          "تييري هنري": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Thierry_Henry.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Thierry_Henry.jpg"
         }
       },
       {
@@ -757,15 +757,15 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "إيميليانو مارتينيز": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Emiliano_Martinez_Argentina_v_Spain_19_July_2026-269.jpg/250px-Emiliano_Martinez_Argentina_v_Spain_19_July_2026-269.jpg",
-          "ناهويل مولينا": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Nahuel_Molina_Argentina_v_Spain_19_July_2026-023.jpg/250px-Nahuel_Molina_Argentina_v_Spain_19_July_2026-023.jpg",
-          "كريستيان روميرو": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cristian_Romero_Argentina_v_Egypt_7_July_2026-108.jpg/250px-Cristian_Romero_Argentina_v_Egypt_7_July_2026-108.jpg",
-          "نيكولاس أوتامندي": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Nicolas_Otamendi_Argentina_v_Spain_19_July_2026-059_%28cropped%29.jpg/250px-Nicolas_Otamendi_Argentina_v_Spain_19_July_2026-059_%28cropped%29.jpg",
-          "رودريغو دي بول": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Rodrigo_De_Paul_Argentina_v_Spain_19_July_2026-159.jpg/250px-Rodrigo_De_Paul_Argentina_v_Spain_19_July_2026-159.jpg",
-          "إنزو فرنانديز": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_%28cropped%29.jpg/250px-Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_%28cropped%29.jpg",
-          "أليكسيس ماك أليستر": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-162_%28cropped%29.jpg/250px-Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-162_%28cropped%29.jpg",
-          "ليونيل ميسي": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/250px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
-          "خوليان ألفاريز": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg/250px-Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg",
+          "إيميليانو مارتينيز": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Emiliano_Mart%C3%ADnez_vs_Colombia%2C_1-2-2022.jpg/330px-Emiliano_Mart%C3%ADnez_vs_Colombia%2C_1-2-2022.jpg",
+          "ناهويل مولينا": "https://upload.wikimedia.org/wikipedia/commons/6/69/Nahuel_Molina_WC2022.jpg",
+          "كريستيان روميرو": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Cristian_Romero_WC2022.jpg/330px-Cristian_Romero_WC2022.jpg",
+          "نيكولاس أوتامندي": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Nicol%C3%A1s_Otamendi_Copa_del_Mundo_2022.jpg/330px-Nicol%C3%A1s_Otamendi_Copa_del_Mundo_2022.jpg",
+          "رودريغو دي بول": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Rodrigo_de_Paul_%282022%29.jpg/330px-Rodrigo_de_Paul_%282022%29.jpg",
+          "إنزو فرنانديز": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Enzo_Fern%C3%A1ndez_WC2022.jpg/330px-Enzo_Fern%C3%A1ndez_WC2022.jpg",
+          "أليكسيس ماك أليستر": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Alexis_Mac_Allister_WC_2022.jpg/330px-Alexis_Mac_Allister_WC_2022.jpg",
+          "ليونيل ميسي": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/330px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+          "خوليان ألفاريز": "https://upload.wikimedia.org/wikipedia/commons/0/03/Argentina_national_football_team_-_2_-_2022_%28Juli%C3%A1n_%C3%81lvarez%29.jpg",
           "أنخيل دي ماريا": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NIG-ARG_%285%29.jpg/250px-NIG-ARG_%285%29.jpg"
         }
       },
@@ -836,15 +836,15 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "يرزي دوديك": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jerzy_Dudek_%28cropped%29.jpg/250px-Jerzy_Dudek_%28cropped%29.jpg",
-          "جيمي كاراغر": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Football_against_poverty_2014_-_Jamie_Carragher_%28cropped%29.jpg/250px-Football_against_poverty_2014_-_Jamie_Carragher_%28cropped%29.jpg",
-          "سامي هيبيا": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sami_Hyypia_2012_%28cropped%29.jpg/250px-Sami_Hyypia_2012_%28cropped%29.jpg",
-          "لويس غارسيا": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Luis_Garc%C3%ADa_Sanz_-_53690670543.jpg/250px-Luis_Garc%C3%ADa_Sanz_-_53690670543.jpg",
-          "ستيفن جيرارد": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Steven_Gerrard_2018.jpg/250px-Steven_Gerrard_2018.jpg",
-          "تشابي ألونسو": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_%2839666778464%29_%28cropped%29.jpg/250px-Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_%2839666778464%29_%28cropped%29.jpg",
-          "يون آرنه ريسه": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/John_Arne_Riise_-_53492829703.jpg/250px-John_Arne_Riise_-_53492829703.jpg",
-          "هاري كيويل": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/HarryKewell.jpg/250px-HarryKewell.jpg",
-          "ميلان باروش": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Milan_Baro%C5%A13%2C_FCB-SLAVIA_30092018.jpg/250px-Milan_Baro%C5%A13%2C_FCB-SLAVIA_30092018.jpg"
+          "يرزي دوديك": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jerzy_Dudek_2006_%28rotated_and_cropped%29.jpg/330px-Jerzy_Dudek_2006_%28rotated_and_cropped%29.jpg",
+          "جيمي كاراغر": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jamie_Carragher_2005.jpg/330px-Jamie_Carragher_2005.jpg",
+          "سامي هيبيا": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Hyypia.jpg/330px-Hyypia.jpg",
+          "لويس غارسيا": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Luis_Garcia_Sanz_2010.jpg/330px-Luis_Garcia_Sanz_2010.jpg",
+          "ستيفن جيرارد": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Steven_Gerrard_2006.jpg/330px-Steven_Gerrard_2006.jpg",
+          "تشابي ألونسو": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Xabi_Alonso_2007.jpg/330px-Xabi_Alonso_2007.jpg",
+          "يون آرنه ريسه": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Riise_in_Liverpool_FC.jpg/330px-Riise_in_Liverpool_FC.jpg",
+          "هاري كيويل": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Harry_Kewell.jpg/330px-Harry_Kewell.jpg",
+          "ميلان باروش": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Milan_Baros.JPG/330px-Milan_Baros.JPG"
         }
       },
       {
@@ -914,16 +914,16 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "جانلويجي بوفون": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg/250px-Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg",
-          "جانلوكا زامبروتا": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Gianluca_Zambrotta_2019_%28cropped%29.jpg/250px-Gianluca_Zambrotta_2019_%28cropped%29.jpg",
-          "فابيو كانافارو": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Fabio_Cannavaro_2011.jpg/250px-Fabio_Cannavaro_2011.jpg",
-          "ماركو ماتيراتزي": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Marco_Materazzi_2020.jpg/250px-Marco_Materazzi_2020.jpg",
-          "فابيو غروسو": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Frosinone_Calcio_-_Benito_Stirpe_-_vs_Genoa_14_5_2023_-_Fabio_Grosso_pugno_1_LAZ_5590_%28cropped%29.jpg/250px-Frosinone_Calcio_-_Benito_Stirpe_-_vs_Genoa_14_5_2023_-_Fabio_Grosso_pugno_1_LAZ_5590_%28cropped%29.jpg",
-          "ماورو كامورانيزي": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Camoranesi_2016.jpg/250px-Camoranesi_2016.jpg",
-          "جينارو غاتوزو": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Lausanne_vs_Sion_27_february_2013_-_Gennaro_Gattuso.jpg/250px-Lausanne_vs_Sion_27_february_2013_-_Gennaro_Gattuso.jpg",
-          "أندريا بيرلو": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg/250px-20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg",
+          "جانلويجي بوفون": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gianluigi_Buffon.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gianluigi_Buffon.jpg",
+          "جانلوكا زامبروتا": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gianluca_Zambrotta.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gianluca_Zambrotta.jpg",
+          "فابيو كانافارو": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fabio_Cannavaro_in_world_cup_2006.jpg/330px-Fabio_Cannavaro_in_world_cup_2006.jpg",
+          "ماركو ماتيراتزي": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Club_Am%C3%A9rica_v_Inter_Milan_-_2009_-_Marco_Materazzi_%28edited%29.jpg/330px-Club_Am%C3%A9rica_v_Inter_Milan_-_2009_-_Marco_Materazzi_%28edited%29.jpg",
+          "فابيو غروسو": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Fabio_Grosso.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Fabio_Grosso.jpg",
+          "ماورو كامورانيزي": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mauro_Camoranesi_2010.jpg/330px-Mauro_Camoranesi_2010.jpg",
+          "جينارو غاتوزو": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gennaro_Gattuso.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Gennaro_Gattuso.jpg",
+          "أندريا بيرلو": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Andrea_Pirlo_in_2008.jpg/330px-Andrea_Pirlo_in_2008.jpg",
           "سيموني بيروتا": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Simone_Perrotta_-_Italia_-_2006_FIFA_World_Cup.jpg/250px-Simone_Perrotta_-_Italia_-_2006_FIFA_World_Cup.jpg",
-          "فرانشيسكو توتي": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/KL-2018_%284%29.jpg/250px-KL-2018_%284%29.jpg"
+          "فرانشيسكو توتي": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Francesco_Totti.jpg/330px-Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Francesco_Totti.jpg"
         }
       },
       {
@@ -993,16 +993,16 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "بودو إيلغنر": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/6640Bodo_Illgner.JPG/250px-6640Bodo_Illgner.JPG",
+          "بودو إيلغنر": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Bodo_Illgner.jpg/330px-Bodo_Illgner.jpg",
           "توماس برتهولد": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Thomas_Berthold_2014.JPG/250px-Thomas_Berthold_2014.JPG",
-          "غيدو بوخفالد": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/6309Guido_Buchwald.JPG/250px-6309Guido_Buchwald.JPG",
+          "غيدو بوخفالد": "https://upload.wikimedia.org/wikipedia/commons/5/58/Guido_Buchwald_cropped.jpg",
           "يورغن كولر": "https://upload.wikimedia.org/wikipedia/commons/1/10/J%C3%BCrgen_Kohler_2005.jpg",
-          "كلاوس أوغنتالر": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Klaus_Augenthaler_2021.jpg/250px-Klaus_Augenthaler_2021.jpg",
-          "توماس هاسلر": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Thomas_H%C3%A4%C3%9Fler_%282%29_%28cropped%29.JPG/250px-Thomas_H%C3%A4%C3%9Fler_%282%29_%28cropped%29.JPG",
-          "لوتار ماتيوس": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2019_Lothar_Matth%C3%A4us.jpg/250px-2019_Lothar_Matth%C3%A4us.jpg",
-          "بيير ليتبارسكي": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Pierre_Littbarski_-_2023141115947_2023-05-21_ZDF-Fernsehgarten_-_Sven_-_1D_X_MK_II_-_0304_-_B70I7727.jpg/250px-Pierre_Littbarski_-_2023141115947_2023-05-21_ZDF-Fernsehgarten_-_Sven_-_1D_X_MK_II_-_0304_-_B70I7727.jpg",
-          "رودي فولر": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Rudi_V%C3%B6ller_B%C3%BChne_%28cropped%29.jpg/250px-Rudi_V%C3%B6ller_B%C3%BChne_%28cropped%29.jpg",
-          "يورغن كلينسمان": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/J%C3%BCrgen_Klinsmann_14021113000678638425063004371092_64131.jpg/250px-J%C3%BCrgen_Klinsmann_14021113000678638425063004371092_64131.jpg"
+          "كلاوس أوغنتالر": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Klaus_Augenthaler.jpg/330px-Klaus_Augenthaler.jpg",
+          "توماس هاسلر": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/ThomasHaessler.jpg/330px-ThomasHaessler.jpg",
+          "لوتار ماتيوس": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Lothar_Matth%C3%A4us_1995.jpg/330px-Lothar_Matth%C3%A4us_1995.jpg",
+          "بيير ليتبارسكي": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Germany_v_chile_1982_02.jpg/330px-Germany_v_chile_1982_02.jpg",
+          "رودي فولر": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Rudi_Voeller_Stadtbuch_%28cropped%29.jpg",
+          "يورغن كلينسمان": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Bundesarchiv_Bild_183-1989-0419-044%2C_Uefa-Cup%2C_Dynamo_Dresden_-_VFB_Stuttgart_1-1.jpg/330px-Bundesarchiv_Bild_183-1989-0419-044%2C_Uefa-Cup%2C_Dynamo_Dresden_-_VFB_Stuttgart_1-1.jpg"
         }
       },
       {
@@ -1072,14 +1072,14 @@ const CATEGORIES = [
           ]
         ],
         "lineupImgs": {
-          "ميشائيل رايزيغر": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/GAE_-_Ajax_-_52788080171_%28Michael_Reiziger%29.jpg/250px-GAE_-_Ajax_-_52788080171_%28Michael_Reiziger%29.jpg",
-          "داني بليند": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Danny_Blind_looking_up.jpg/250px-Danny_Blind_looking_up.jpg",
-          "فرانك ريكارد": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/FrankRijkaard2.jpg/250px-FrankRijkaard2.jpg",
-          "فرانك دي بور": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/FrankBoer.JPG/250px-FrankBoer.JPG",
-          "كلارنس سيدورف": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg/250px-Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_%28cropped%29.jpg",
-          "إدغار دافيدز": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edgar_Davids_%28cropped%29.jpg/250px-Edgar_Davids_%28cropped%29.jpg",
-          "رونالد دي بور": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Ronald_de_Boer_2.jpg/250px-Ronald_de_Boer_2.jpg",
-          "ياري ليتمانن": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Jari_Litmanen_2015.jpg/250px-Jari_Litmanen_2015.jpg",
+          "ميشائيل رايزيغر": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Michael_Reiziger.JPG/330px-Michael_Reiziger.JPG",
+          "داني بليند": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Aankomst_Ajax_op_Schiphol_na_finale_Europa_Cup_II_in_Straatsburg_Danny_Blind%2C_Bestanddeelnr_934-2465.jpg/330px-Aankomst_Ajax_op_Schiphol_na_finale_Europa_Cup_II_in_Straatsburg_Danny_Blind%2C_Bestanddeelnr_934-2465.jpg",
+          "فرانك ريكارد": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Frank_Rijkaard_1988_crop.jpg",
+          "فرانك دي بور": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/De_kist_wordt_naar_het_graf_gedragen%2C_Bestanddeelnr_934-4731_%28Frank_de_Boer_cropped%29.jpg/330px-De_kist_wordt_naar_het_graf_gedragen%2C_Bestanddeelnr_934-4731_%28Frank_de_Boer_cropped%29.jpg",
+          "كلارنس سيدورف": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Clarence_Seedorf_Emirates_Cup_2010.jpg/330px-Clarence_Seedorf_Emirates_Cup_2010.jpg",
+          "إدغار دافيدز": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Edgar_Davids_2008.jpg",
+          "رونالد دي بور": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Ronald_de_Boer%2C_Bestanddeelnr_934-4783.jpg/330px-Ronald_de_Boer%2C_Bestanddeelnr_934-4783.jpg",
+          "ياري ليتمانن": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Jari_Litmanen.jpg/330px-Jari_Litmanen.jpg",
           "مارك أوفرمارس": "https://upload.wikimedia.org/wikipedia/commons/2/20/Marc_Overmars.jpg"
         }
       }
