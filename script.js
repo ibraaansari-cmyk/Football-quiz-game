@@ -166,10 +166,18 @@ function openQuestion(categoryIndex, rowIndex) {
   const lineupPanel = document.querySelector("#lineupPanel");
   if (item.lineup) {
     document.querySelector("#lineupTitle").textContent = item.lineupTitle || "التشكيلة";
-    document.querySelector("#lineupGrid").innerHTML = item.lineup.map((name) =>
-      name === "؟؟؟"
-        ? '<div class="lineup-player hidden-player" data-hidden-player>؟؟؟</div>'
-        : `<div class="lineup-player">${name}</div>`).join("");
+    const grid = document.querySelector("#lineupGrid");
+    grid.className = "lineup-pitch";
+    grid.innerHTML = item.lineup.map((name, i) => {
+      const pos = (item.lineupPositions && item.lineupPositions[i]) || [50, 50];
+      const style = `left:${pos[0]}%;top:${pos[1]}%`;
+      if (name === "؟؟؟") {
+        return `<div class="pitch-player hidden-player" data-hidden-player style="${style}"><div class="pitch-photo">؟</div><div class="pitch-name">؟؟؟</div></div>`;
+      }
+      const img = item.lineupImgs && item.lineupImgs[name];
+      const photo = img ? `<img class="pitch-photo" src="${img}" alt="">` : '<div class="pitch-photo">⚽</div>';
+      return `<div class="pitch-player" style="${style}">${photo}<div class="pitch-name">${name}</div></div>`;
+    }).join("");
     lineupPanel.hidden = false;
   } else {
     lineupPanel.hidden = true;
@@ -254,7 +262,10 @@ document.querySelector("#showAnswerBtn").addEventListener("click", () => {
   document.querySelector("#videoWrap").classList.add("revealed");
   const hiddenPlayer = document.querySelector("[data-hidden-player]");
   if (hiddenPlayer && activeCell && activeCell.item.playerName) {
-    hiddenPlayer.textContent = activeCell.item.playerName;
+    const photo = activeCell.item.playerImg
+      ? `<img class="pitch-photo" src="${activeCell.item.playerImg}" alt="">`
+      : '<div class="pitch-photo">⚽</div>';
+    hiddenPlayer.innerHTML = `${photo}<div class="pitch-name">${activeCell.item.playerName}</div>`;
     hiddenPlayer.classList.remove("hidden-player");
     hiddenPlayer.classList.add("revealed-player");
   }
@@ -464,7 +475,7 @@ function setupBuzzerQuestion(item) {
   setBuzzerStatus("");
   document.querySelector("#buzzerOrder").textContent = "";
   const buzzerUrl = `${location.origin}${location.pathname}?buzzer=${room}` +
-    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-25`;
+    `&t1=${encodeURIComponent(teams[0].name)}&t2=${encodeURIComponent(teams[1].name)}&v=20270101-26`;
   document.querySelector("#buzzerQr").src =
     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(buzzerUrl)}`;
   document.querySelector("#unlockTeam1Btn").textContent = `🔓 ${teams[0].name}`;
@@ -740,7 +751,7 @@ document.querySelector("#buzzerNoWinnerBtn").addEventListener("click", () => {
   }
 
   const room = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-25`;
+  const judgeUrl = `${location.origin}${location.pathname}?judge=${room}&v=20270101-26`;
   const roomCodeEl = document.querySelector("#judgeRoomCode");
   if (roomCodeEl) roomCodeEl.textContent = room;
   const qrImg = document.querySelector("#judgeQr");

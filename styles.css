@@ -195,3 +195,19 @@ body.judge-connected #auctionControls { display: none !important; }
 .lineup-player { padding: 14px 10px; border-radius: 14px; background: #f4fbf6; border: 1px solid var(--border); font-weight: 800; font-size: 18px; }
 .lineup-player.hidden-player { background: #fff7e6; color: var(--team-two); font-size: 24px; }
 .lineup-player.revealed-player { background: rgba(22,163,74,.16); border-color: var(--team-one); color: var(--team-one); }
+
+/* التشكيلة على شكل ملعب */
+.lineup-panel { width: min(760px, 100%); }
+.lineup-pitch { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, #14532d, #166534 55%, #14532d); }
+.lineup-pitch::before { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(255,255,255,.45); border-radius: 8px; }
+.lineup-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 130px; height: 130px;
+  border: 2px solid rgba(255,255,255,.45); border-radius: 50%; transform: translate(-50%,-50%); }
+.pitch-player { position: absolute; transform: translate(-50%,-50%); display: grid; justify-items: center; gap: 3px; width: 118px; z-index: 1; }
+.pitch-photo { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: top;
+  background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.7); display: grid; place-items: center;
+  color: #fff; font-size: 28px; font-weight: 950; }
+.pitch-name { color: #fff; font-weight: 800; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.7); line-height: 1.25; }
+.pitch-player.hidden-player .pitch-photo { background: #f59e0b; border-color: #fff; }
+.pitch-player.revealed-player .pitch-photo { border-color: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.55); }
+@media (max-width: 640px) { .pitch-player { width: 86px; } .pitch-photo { width: 46px; height: 46px; font-size: 22px; } .pitch-name { font-size: 11.5px; } }
